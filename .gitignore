@@ -1,0 +1,94 @@
+# ==============================================================================
+# Repositorio Institucional UNSA PIMS - Git Ignore
+# Ecosistema GESTITEL & AudiCode Workbench
+# ==============================================================================
+
+# ------------------------------------------------------------------------------
+# 1. Entornos virtuales de Python
+# ------------------------------------------------------------------------------
+**/.venv/
+**/venv/
+**/env/
+**/ENV/
+**/.env.local
+**/.direnv/
+
+# ------------------------------------------------------------------------------
+# 2. Node / JavaScript y empaquetadores
+# ------------------------------------------------------------------------------
+**/node_modules/
+**/.npm/
+**/.yarn/
+**/.pnpm-store/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# ------------------------------------------------------------------------------
+# 3. Compilados de Python, bytecodes y caches
+# ------------------------------------------------------------------------------
+**/__pycache__/
+**/*.py[cod]
+*$py.class
+**/.pytest_cache/
+**/.ruff_cache/
+**/.mypy_cache/
+**/.coverage
+**/htmlcov/
+**/.hypothesis/
+
+# ------------------------------------------------------------------------------
+# 4. Artefactos temporales, trazas, runtime local y logs
+# ------------------------------------------------------------------------------
+**/.git_backup/
+**/*.log
+**/.playwright-mcp/
+**/.system_generated/
+**/.DS_Store
+Thumbs.db
+ehthumbs.db
+[Dd]esktop.ini
+apps/audicode/temp/
+apps/audicode/data/.key
+apps/audicode/data/.app_key
+apps/audicode/data/*.db
+apps/audicode/data/*.json
+apps/gestitel/client/dist/
+
+# ------------------------------------------------------------------------------
+# 5. Archivos de configuracion de secretos y variables de entorno
+# ------------------------------------------------------------------------------
+**/.env
+**/.env.*
+!**/.env.example
+!**/.env.*.example
+
+# ------------------------------------------------------------------------------
+# 6. Bases de datos SQLite temporales y archivos WAL / Journal
+# (Se conservan scripts de seed .py y dumps de produccion .json)
+# ------------------------------------------------------------------------------
+**/*.sqlite3-journal
+**/*.sqlite3-wal
+**/*.sqlite3-shm
+**/*.sqlite-journal
+**/*.db-journal
+**/*.db-wal
+**/*.db-shm
+
+# ------------------------------------------------------------------------------
+# 7. Documentos temporales de oficina (Microsoft Office locks)
+# ------------------------------------------------------------------------------
+**/~$*
+**/~*.tmp
+
+# ------------------------------------------------------------------------------
+# 8. IDEs y editores de codigo
+# ------------------------------------------------------------------------------
+**/.vscode/*
+!**/.vscode/extensions.json
+**/.idea/
+*.sublime-project
+*.sublime-workspace
+*.swp
+*.swo
+*~

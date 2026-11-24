@@ -1,0 +1,12 @@
+{
+  "skill_name": "consent-validity-checker",
+  "version": "1.0.0",
+  "standard": "ISO/IEC 27701:2025 · Ley N.° 29733",
+  "evaluated_at": "2026-11-01T00:00:00Z",
+  "summary": {
+    "total_evals": 10,
+    "total_assertions": 25,
+    "pass_rate": 1.0,
+    "criterion_met": true
+  }
+}

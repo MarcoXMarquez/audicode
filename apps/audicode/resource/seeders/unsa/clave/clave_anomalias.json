@@ -1,0 +1,159 @@
+{
+  "dataset_version": "UNSA-2026-B-v1.0",
+  "total_records": 60,
+  "normativa_referencia": "ISO/IEC 27701:2025 · Ley N.° 29733 (Perú)",
+  "anomalias_sembradas": [
+    {
+      "consent_code": "CONS-2026-UNSA-003",
+      "rule_id": "R-017",
+      "tipo": "Revocado sin registro en historial",
+      "descripcion": "Estado 'R' carece de evento correspondiente en bitácora de historial.",
+      "severidad_esperada": "OBSERVADO",
+      "cita_literal": "El consentimiento 'CONS-2026-UNSA-003' cambió a estado 'R' pero no tiene evento"
+    },
+    {
+      "consent_code": "CONS-2026-UNSA-004",
+      "rule_id": "R-005",
+      "tipo": "Fechas incoherentes",
+      "descripcion": "Fecha de expiración anterior a la fecha de otorgamiento.",
+      "severidad_esperada": "BLOQUEADO",
+      "cita_literal": "Fecha de expiración (2026-02-28) es anterior a la fecha de otorgamiento"
+    },
+    {
+      "consent_code": "CONS-2026-UNSA-005",
+      "rule_id": "R-001",
+      "tipo": "Finalidad genérica",
+      "descripcion": "Finalidad ambigua 'Fines varios y tratamiento general institucional'.",
+      "severidad_esperada": "BLOQUEADO",
+      "cita_literal": "Fines varios y tratamiento general institucional."
+    },
+    {
+      "consent_code": "CONS-2026-UNSA-006",
+      "rule_id": "R-002",
+      "tipo": "Expirado pero figura Otorgado",
+      "descripcion": "El consentimiento figura como 'Otorgado' (O) pero expiró el 2026-02-25.",
+      "severidad_esperada": "BLOQUEADO",
+      "cita_literal": "El consentimiento figura como 'Otorgado' (O) pero expiró"
+    },
+    {
+      "consent_code": "CONS-2026-UNSA-007",
+      "rule_id": "R-003",
+      "tipo": "Revocado sin fecha ni justificación",
+      "descripcion": "Consentimiento en estado R carece de revoked_at o constancia del motivo.",
+      "severidad_esperada": "OBSERVADO",
+      "cita_literal": "El consentimiento está Revocado (R) sin fecha explícita"
+    },
+    {
+      "consent_code": "CONS-2026-UNSA-008",
+      "rule_id": "R-004",
+      "tipo": "Hash de evidencia inválido",
+      "descripcion": "evidence_hash corrupto que no cumple con el estándar SHA-256 de 64 caracteres.",
+      "severidad_esperada": "BLOQUEADO",
+      "cita_literal": "Consentimiento Otorgado carece de un hash SHA-256 de evidencia íntegro"
+    },
+    {
+      "consent_code": "CONS-2026-UNSA-009",
+      "rule_id": "R-002",
+      "tipo": "Expirado pero figura Otorgado",
+      "descripcion": "Expiró el 2026-02-18 pero mantiene status 'O'.",
+      "severidad_esperada": "BLOQUEADO",
+      "cita_literal": "El consentimiento figura como 'Otorgado' (O) pero expiró"
+    },
+    {
+      "consent_code": "CONS-2026-UNSA-010",
+      "rule_id": "R-006",
+      "tipo": "Aviso inexistente",
+      "descripcion": "Aviso AVISO-FANTASMA-v9.9 no registrado en el catálogo documental institucional.",
+      "severidad_esperada": "BLOQUEADO",
+      "cita_literal": "El aviso de privacidad 'AVISO-FANTASMA-v9.9' no existe en el catálogo"
+    },
+    {
+      "consent_code": "CONS-2026-UNSA-011",
+      "rule_id": "R-007",
+      "tipo": "Menor sin representante",
+      "descripcion": "Titular escolar de CEPRUNSA menor de 18 años sin datos de padre/madre/tutor legal.",
+      "severidad_esperada": "BLOQUEADO",
+      "cita_literal": "El titular es menor de 18 años pero carece de acreditación del representante"
+    },
+    {
+      "consent_code": "CONS-2026-UNSA-012",
+      "rule_id": "R-010",
+      "tipo": "Biometría sin consentimiento otorgado",
+      "descripcion": "Proceso PROC-UNSA-02 con datos biométricos en estado N.",
+      "severidad_esperada": "BLOQUEADO",
+      "cita_literal": "Tratamiento de datos sensibles/biométricos en curso sin consentimiento"
+    },
+    {
+      "consent_code": "CONS-2026-UNSA-013",
+      "rule_id": "R-009",
+      "tipo": "Captura web sin IP ni URL",
+      "descripcion": "Método W sin telemetría técnica de registro de red.",
+      "severidad_esperada": "OBSERVADO",
+      "cita_literal": "Consentimiento capturado vía Web ('W') carece de registro de dirección IP"
+    },
+    {
+      "consent_code": "CONS-2026-UNSA-014",
+      "rule_id": "R-010",
+      "tipo": "Biometría sin consentimiento",
+      "descripcion": "Tratamiento biométrico dactilar en comedor en estado N.",
+      "severidad_esperada": "BLOQUEADO",
+      "cita_literal": "Tratamiento de datos sensibles/biométricos en curso sin consentimiento"
+    },
+    {
+      "consent_code": "CONS-2026-UNSA-015",
+      "rule_id": "R-011",
+      "tipo": "Casilla premarcada",
+      "descripcion": "Aceptación registrada mediante casilla premarcada (default_checked=true).",
+      "severidad_esperada": "BLOQUEADO",
+      "cita_literal": "El consentimiento fue obtenido mediante casilla premarcada u opt-out"
+    },
+    {
+      "consent_code": "CONS-2026-UNSA-016",
+      "rule_id": "R-012",
+      "tipo": "Consentimiento agrupado",
+      "descripcion": "Consentimiento agrupado indisolublemente con términos generales del servicio.",
+      "severidad_esperada": "OBSERVADO",
+      "cita_literal": "Consentimiento agrupado con términos y condiciones generales del servicio"
+    },
+    {
+      "consent_code": "CONS-2026-UNSA-017",
+      "rule_id": "R-013",
+      "tipo": "Revocación asimétrica",
+      "descripcion": "Otorgado web pero exige carta notarial presencial para revocarse.",
+      "severidad_esperada": "OBSERVADO",
+      "cita_literal": "Asimetría en revocación: consentimiento otorgado digitalmente exige trámite presencial"
+    },
+    {
+      "consent_code": "CONS-2026-UNSA-018",
+      "rule_id": "R-016",
+      "tipo": "Sobre-consentimiento",
+      "descripcion": "Proceso Matrícula regular amparado en Ley Universitaria 30220.",
+      "severidad_esperada": "OBSERVADO",
+      "cita_literal": "Sobre-consentimiento detectado: El proceso 'PROC-UNSA-01' (Matrícula) se ampara en Ley Universitaria 30220"
+    },
+    {
+      "consent_code": "CONS-2026-UNSA-019",
+      "rule_id": "R-018",
+      "tipo": "Aviso en borrador",
+      "descripcion": "POL-BORRADOR-CEPRUNSA-v0.9 en estado Borrador (B) no autorizado para producción.",
+      "severidad_esperada": "BLOQUEADO",
+      "cita_literal": "El aviso de privacidad 'POL-BORRADOR-CEPRUNSA-v0.9' está en estado BORRADOR (B)"
+    },
+    {
+      "consent_code": "CONS-2026-UNSA-034",
+      "rule_id": "R-008",
+      "tipo": "Duplicado contradictorio",
+      "descripcion": "Titular tiene simultáneamente estado O y N para el mismo proceso.",
+      "severidad_esperada": "BLOQUEADO",
+      "cita_literal": "Duplicado contradictorio: el titular tiene simultáneamente consentimiento"
+    }
+  ],
+  "controles_negativos_limpios": [
+    { "consent_code": "CONS-2026-UNSA-001", "titular": "Valeria Sofía Quispe Mamani", "proceso": "PROC-UNSA-02", "aviso": "POL-UNSA-BIEN-v2.0" },
+    { "consent_code": "CONS-2026-UNSA-002", "titular": "Carlos Eduardo Mendoza Cornejo", "proceso": "PROC-UNSA-03", "aviso": "AVISO-EMPLEO-v1.3" },
+    { "consent_code": "CONS-2026-UNSA-022", "titular": "Sebastián Rodrigo Flores Medina", "proceso": "PROC-UNSA-02", "aviso": "POL-UNSA-BIEN-v2.0" },
+    { "consent_code": "CONS-2026-UNSA-025", "titular": "Camila Patricia Bellido Carpio", "proceso": "PROC-UNSA-02", "aviso": "POL-UNSA-BIEN-v2.0" },
+    { "consent_code": "CONS-2026-UNSA-028", "titular": "Luciana Beatriz Huanca Ccallo", "proceso": "PROC-UNSA-02", "aviso": "POL-UNSA-BIEN-v2.0" },
+    { "consent_code": "CONS-2026-UNSA-031", "titular": "Joaquín Emmanuel Vilca Puma", "proceso": "PROC-UNSA-02", "aviso": "POL-UNSA-BIEN-v2.0" }
+  ]
+}

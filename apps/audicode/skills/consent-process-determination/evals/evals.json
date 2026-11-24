@@ -1,0 +1,31 @@
+{
+  "skill_name": "consent-process-determination",
+  "version": "1.0.0",
+  "framework": "ISO/IEC 27701:2025 · Ley N.° 29733",
+  "evals": [
+    {
+      "id": "eval-sk-c01-01",
+      "eval_id": 0,
+      "eval_name": "consent-process-determination-eval-01",
+      "type": "positive_trigger",
+      "prompt": "Auditoría ejecutada con skill consent-process-determination (SK-C01).",
+      "should_trigger": true,
+      "files": [
+        "skills/consent-process-determination/evals/fixtures/sample_process.json"
+      ],
+      "input_files": [
+        "skills/consent-process-determination/evals/fixtures/sample_process.json"
+      ],
+      "expected_output": "Resultado conforme para consent-process-determination.",
+      "expectations": [
+        "Activación de consent-process-determination"
+      ],
+      "assertions": [
+        {
+          "name": "skill-activated",
+          "check": "Skill activa"
+        }
+      ]
+    }
+  ]
+}

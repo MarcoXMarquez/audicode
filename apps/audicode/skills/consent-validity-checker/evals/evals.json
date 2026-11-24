@@ -1,0 +1,31 @@
+{
+  "skill_name": "consent-validity-checker",
+  "version": "1.0.0",
+  "framework": "ISO/IEC 27701:2025 · Ley N.° 29733",
+  "evals": [
+    {
+      "id": "eval-sk-c02-01",
+      "eval_id": 0,
+      "eval_name": "consent-validity-checker-eval-01",
+      "type": "positive_trigger",
+      "prompt": "Auditoría ejecutada con skill consent-validity-checker (SK-C02).",
+      "should_trigger": true,
+      "files": [
+        "skills/consent-validity-checker/evals/fixtures/sample_validity.json"
+      ],
+      "input_files": [
+        "skills/consent-validity-checker/evals/fixtures/sample_validity.json"
+      ],
+      "expected_output": "Resultado conforme para consent-validity-checker.",
+      "expectations": [
+        "Activación de consent-validity-checker"
+      ],
+      "assertions": [
+        {
+          "name": "skill-activated",
+          "check": "Skill activa"
+        }
+      ]
+    }
+  ]
+}

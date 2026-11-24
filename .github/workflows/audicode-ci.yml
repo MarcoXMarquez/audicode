@@ -1,0 +1,37 @@
+name: AudiCode CI
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "apps/audicode/**"
+      - ".github/workflows/audicode-ci.yml"
+  pull_request:
+    paths:
+      - "apps/audicode/**"
+      - ".github/workflows/audicode-ci.yml"
+
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        working-directory: apps/audicode
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: apps/audicode/requirements-dev.txt
+      - run: python -m pip install --upgrade pip
+      - run: pip install -r requirements-dev.txt
+      - run: python -c "import audicode.app"
+        env:
+          PYTHONPATH: src
+          AUTH_ENABLED: "true"
+      - run: python -m pytest -q

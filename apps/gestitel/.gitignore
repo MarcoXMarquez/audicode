@@ -1,0 +1,27 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.venv/
+venv/
+env/
+
+# Node / Vite build
+node_modules/
+dist/
+client/dist/
+
+# Environment & runtime artifacts
+.env
+.env.*
+!.env.example
+*.log
+*.bak*
+consents.json
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

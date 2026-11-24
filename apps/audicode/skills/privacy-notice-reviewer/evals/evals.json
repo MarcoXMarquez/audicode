@@ -1,0 +1,31 @@
+{
+  "skill_name": "privacy-notice-reviewer",
+  "version": "1.0.0",
+  "framework": "ISO/IEC 27701:2025 · Ley N.° 29733",
+  "evals": [
+    {
+      "id": "eval-sk-c04-01",
+      "eval_id": 0,
+      "eval_name": "privacy-notice-reviewer-eval-01",
+      "type": "positive_trigger",
+      "prompt": "Auditoría ejecutada con skill privacy-notice-reviewer (SK-C04).",
+      "should_trigger": true,
+      "files": [
+        "skills/privacy-notice-reviewer/evals/fixtures/sample_notice.json"
+      ],
+      "input_files": [
+        "skills/privacy-notice-reviewer/evals/fixtures/sample_notice.json"
+      ],
+      "expected_output": "Resultado conforme para privacy-notice-reviewer.",
+      "expectations": [
+        "Activación de privacy-notice-reviewer"
+      ],
+      "assertions": [
+        {
+          "name": "skill-activated",
+          "check": "Skill activa"
+        }
+      ]
+    }
+  ]
+}

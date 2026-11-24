@@ -1,0 +1,57 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: gestitel-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: gestitel_db
+      POSTGRES_USER: gestitel
+      POSTGRES_PASSWORD: gestitel_password
+    volumes:
+      - ./apps/gestitel/database/migrations:/docker-entrypoint-initdb.d:ro
+      - gestitel_pgdata:/var/lib/postgresql/data
+    ports:
+      - "5433:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U gestitel -d gestitel_db"]
+      interval: 4s
+      timeout: 3s
+      retries: 10
+
+  gestitel:
+    build:
+      context: ./apps/gestitel/server
+      dockerfile: Dockerfile
+    container_name: gestitel-app
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgresql://gestitel:gestitel_password@postgres:5432/gestitel_db
+      PORT: 8000
+    ports:
+      - "8000:8000"
+
+  audicode:
+    build:
+      context: ./apps/audicode
+      dockerfile: Dockerfile
+    container_name: audicode-app
+    restart: unless-stopped
+    depends_on:
+      gestitel:
+        condition: service_started
+    environment:
+      APP_BIND: 0.0.0.0
+      APP_PORT: 7000
+      AUTH_ENABLED: "false"
+      GESTITEL_API_URL: http://gestitel:8000
+      DATABASE_URL: postgresql://gestitel:gestitel_password@postgres:5432/gestitel_db
+    ports:
+      - "7000:7000"
+    volumes:
+      - ./apps/audicode/temp:/app/temp
+
+volumes:
+  gestitel_pgdata:

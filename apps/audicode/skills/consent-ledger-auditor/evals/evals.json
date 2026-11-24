@@ -1,0 +1,31 @@
+{
+  "skill_name": "consent-ledger-auditor",
+  "version": "1.0.0",
+  "framework": "ISO/IEC 27701:2025 · Ley N.° 29733",
+  "evals": [
+    {
+      "id": "eval-sk-c03-01",
+      "eval_id": 0,
+      "eval_name": "consent-ledger-auditor-eval-01",
+      "type": "positive_trigger",
+      "prompt": "Auditoría ejecutada con skill consent-ledger-auditor (SK-C03).",
+      "should_trigger": true,
+      "files": [
+        "skills/consent-ledger-auditor/evals/fixtures/sample_ledger.json"
+      ],
+      "input_files": [
+        "skills/consent-ledger-auditor/evals/fixtures/sample_ledger.json"
+      ],
+      "expected_output": "Resultado conforme para consent-ledger-auditor.",
+      "expectations": [
+        "Activación de consent-ledger-auditor"
+      ],
+      "assertions": [
+        {
+          "name": "skill-activated",
+          "check": "Skill activa"
+        }
+      ]
+    }
+  ]
+}

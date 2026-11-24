@@ -1,0 +1,31 @@
+{
+  "skill_name": "consent-audit-on-write",
+  "version": "1.0.0",
+  "framework": "ISO/IEC 27701:2025 · Ley N.° 29733",
+  "evals": [
+    {
+      "id": "eval-sk-c06-01",
+      "eval_id": 0,
+      "eval_name": "consent-audit-on-write-eval-01",
+      "type": "positive_trigger",
+      "prompt": "Auditoría ejecutada con skill consent-audit-on-write (SK-C06).",
+      "should_trigger": true,
+      "files": [
+        "skills/consent-audit-on-write/evals/fixtures/sample_on_write.json"
+      ],
+      "input_files": [
+        "skills/consent-audit-on-write/evals/fixtures/sample_on_write.json"
+      ],
+      "expected_output": "Resultado conforme para consent-audit-on-write.",
+      "expectations": [
+        "Activación de consent-audit-on-write"
+      ],
+      "assertions": [
+        {
+          "name": "skill-activated",
+          "check": "Skill activa"
+        }
+      ]
+    }
+  ]
+}

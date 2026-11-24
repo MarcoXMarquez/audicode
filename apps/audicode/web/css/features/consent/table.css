@@ -1,0 +1,143 @@
+/* --------------------------------------------------------------------------
+   Table & Badges
+   -------------------------------------------------------------------------- */
+.pims-kpi-row {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--sp-4);
+  margin-bottom: var(--sp-5);
+}
+
+.pims-table-wrapper {
+  background: var(--surface-1);
+  border: 1px solid var(--border-default);
+  border-radius: var(--r-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-1);
+}
+
+.pims-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  text-align: left;
+  font-size: var(--fs-sm);
+  font-family: var(--pims-font-sans);
+}
+
+.pims-table th {
+  background: var(--surface-1);
+  padding: 12px 14px;
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  text-transform: uppercase;
+  color: var(--text-3);
+  border-bottom: 1px solid var(--border-default);
+  letter-spacing: 0.05em;
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  white-space: nowrap;
+}
+
+.pims-table td {
+  padding: 11px 14px;
+  border-bottom: 1px solid var(--border-subtle);
+  color: var(--text-1);
+  vertical-align: middle;
+}
+
+.pims-table tbody tr {
+  transition: background var(--dur-fast) var(--ease);
+}
+
+.pims-table tbody tr:hover td {
+  background: var(--surface-2);
+}
+
+.pims-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.pims-table-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 5px;
+}
+
+.pims-mono, .pims-font-mono {
+  font-family: var(--pims-font-mono);
+  font-size: var(--fs-xs);
+  color: var(--info);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.pims-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  height: 22px;
+  padding: 0 8px;
+  border-radius: var(--r-sm);
+  font-size: var(--fs-2xs);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  user-select: none;
+}
+
+.pims-badge-success {
+  background: var(--success-bg);
+  color: var(--success-fg);
+  border: 1px solid var(--success-border);
+}
+
+.pims-badge-warning {
+  background: var(--warning-bg);
+  color: var(--warning-fg);
+  border: 1px solid var(--warning-border);
+}
+
+.pims-badge-danger {
+  background: var(--danger-bg);
+  color: var(--danger-fg);
+  border: 1px solid var(--danger-border);
+}
+
+.pims-badge-neutral {
+  background: var(--surface-2);
+  color: var(--text-2);
+  border: 1px solid var(--border-default);
+}
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.pims-badge-success {
+  background: var(--pims-success-bg);
+  color: #34d399;
+  border: 1px solid rgba(16, 185, 129, 0.3);
+}
+
+.pims-badge-warning {
+  background: var(--pims-warning-bg);
+  color: #fbbf24;
+  border: 1px solid rgba(245, 158, 11, 0.3);
+}
+
+.pims-badge-danger {
+  background: var(--pims-danger-bg);
+  color: #f87171;
+  border: 1px solid rgba(239, 68, 68, 0.3);
+}
+
+.pims-badge-neutral {
+  background: #1e293b;
+  color: #cbd5e1;
+  border: 1px solid #475569;
+}
+

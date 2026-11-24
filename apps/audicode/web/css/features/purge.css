@@ -1,0 +1,37 @@
+/* AudiCode Consent PIMS UI Purge Stylesheet */
+body[data-mode="consent"] .nav-item[data-panel="email"],
+body[data-mode="consent"] .nav-item[data-panel="calendar"],
+body[data-mode="consent"] .nav-item[data-panel="notes"],
+body[data-mode="consent"] .nav-item[data-panel="cookbook"],
+body[data-mode="consent"] .nav-item[data-panel="gallery"],
+body[data-mode="consent"] .nav-item[data-panel="voice"],
+body[data-mode="consent"] .nav-item[data-panel="contacts"],
+body[data-mode="consent"] [data-action="open-email"],
+body[data-mode="consent"] [data-action="open-calendar"],
+body[data-mode="consent"] [data-action="open-cookbook"],
+body[data-mode="consent"] #sidebar-email-btn,
+body[data-mode="consent"] #sidebar-calendar-btn,
+body[data-mode="consent"] #sidebar-notes-btn,
+body[data-mode="consent"] #sidebar-cookbook-btn,
+body[data-mode="consent"] #sidebar-gallery-btn,
+body[data-mode="consent"] .sidebar-section-cookbook,
+body[data-mode="consent"] .sidebar-section-email,
+body[data-mode="consent"] .sidebar-section-calendar {
+  display: none !important;
+}
+
+/* Badge for PIMS mode in header */
+body[data-mode="consent"] .app-mode-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(37, 99, 235, 0.2);
+  color: #60a5fa;
+  border: 1px solid rgba(37, 99, 235, 0.4);
+  padding: 2px 10px;
+  border-radius: 9999px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}

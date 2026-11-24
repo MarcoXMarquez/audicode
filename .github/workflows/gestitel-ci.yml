@@ -1,0 +1,50 @@
+name: GESTITEL CI
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "apps/gestitel/**"
+      - ".github/workflows/gestitel-ci.yml"
+  pull_request:
+    paths:
+      - "apps/gestitel/**"
+      - ".github/workflows/gestitel-ci.yml"
+
+jobs:
+  server-test:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: apps/gestitel/server
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: apps/gestitel/server/requirements-dev.txt
+      - run: python -m pip install --upgrade pip
+      - run: pip install -r requirements-dev.txt
+      - run: python -m pytest -q
+
+  docker-build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -t gestitel-ci:latest ./apps/gestitel/server
+
+  client-build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: apps/gestitel/client
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: npm
+          cache-dependency-path: apps/gestitel/client/package-lock.json
+      - run: npm ci
+      - run: npm run build

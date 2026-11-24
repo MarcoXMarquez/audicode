@@ -1,0 +1,294 @@
+/* --------------------------------------------------------------------------
+   Modal: 4 Pestañas (Titular, Tratamiento, Evidencia, Historial)
+   -------------------------------------------------------------------------- */
+.pims-modal-backdrop,
+.pims-modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(3, 6, 12, 0.75);
+  backdrop-filter: blur(4px);
+  z-index: 10000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--sp-5);
+}
+
+.pims-modal,
+.pims-modal-content {
+  background: var(--surface-2);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--r-lg);
+  width: 780px;
+  max-width: 95vw;
+  max-height: 90vh;
+  display: flex;
+  flex-direction: column;
+  box-shadow: var(--shadow-2);
+  overflow: hidden;
+  animation: pimsModalIn 180ms var(--ease);
+}
+
+@keyframes pimsModalIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.99);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.pims-modal-header {
+  padding: var(--sp-4) var(--sp-5);
+  border-bottom: 1px solid var(--border-subtle);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.pims-modal-title {
+  font-size: var(--fs-md);
+  font-weight: 600;
+  color: var(--text-1);
+}
+
+.pims-modal-subtitle {
+  font-size: var(--fs-xs);
+  color: var(--text-3);
+  margin-top: 2px;
+}
+
+.pims-modal-tabs {
+  display: flex;
+  background: var(--surface-1);
+  padding: 4px;
+  border-bottom: 1px solid var(--border-subtle);
+  gap: 4px;
+}
+
+.pims-tab-btn {
+  flex: 1;
+  padding: var(--sp-2) var(--sp-3);
+  background: transparent;
+  border: none;
+  border-radius: var(--r-sm);
+  color: var(--text-3);
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.pims-tab-btn:hover {
+  color: var(--text-1);
+}
+
+.pims-tab-btn.active {
+  background: var(--surface-2);
+  color: var(--text-1);
+  box-shadow: var(--shadow-1);
+}
+
+.pims-modal-body {
+  padding: var(--sp-5);
+  overflow-y: auto;
+  flex: 1;
+  background: var(--surface-2);
+}
+
+.pims-form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--sp-4);
+}
+
+.pims-form-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-1);
+}
+
+.pims-form-label {
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  color: var(--text-3);
+}
+
+.pims-modal-footer {
+  padding: var(--sp-3) var(--sp-5);
+  border-top: 1px solid var(--border-subtle);
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--sp-2);
+  background: var(--surface-1);
+}
+
+/* Dropzone component */
+.pims-dropzone {
+  border: 2px dashed var(--border-default);
+  border-radius: var(--r-lg);
+  padding: var(--sp-8);
+  text-align: center;
+  background: var(--surface-1);
+  margin-bottom: var(--sp-6);
+  transition: border-color var(--ease) 120ms, background var(--ease) 120ms;
+}
+
+.pims-dropzone:hover {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.pims-dropzone-icon {
+  display: inline-flex;
+  padding: var(--sp-3);
+  background: var(--surface-2);
+  border-radius: var(--r-pill);
+  margin-bottom: var(--sp-3);
+  color: var(--info);
+  border: 1px solid var(--border-subtle);
+}
+
+.pims-dropzone-title {
+  font-size: var(--fs-lg);
+  font-weight: 600;
+  color: var(--text-1);
+  margin-bottom: var(--sp-1);
+}
+
+.pims-dropzone-help {
+  font-size: var(--fs-xs);
+  color: var(--text-3);
+  margin-bottom: var(--sp-4);
+}
+
+/* Modal Helper Components */
+.pims-modal-banner {
+  margin-bottom: var(--sp-3);
+  padding: var(--sp-3) var(--sp-4);
+  background: var(--surface-0);
+  border-radius: var(--r-md);
+  border: 1px solid var(--border-subtle);
+  font-size: var(--fs-xs);
+  color: var(--text-2);
+  line-height: 1.5;
+}
+
+.pims-modal-banner strong {
+  color: var(--text-1);
+}
+
+.pims-tool-item {
+  background: var(--surface-2);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--r-md);
+  padding: var(--sp-3) var(--sp-4);
+  transition: border-color var(--ease) 120ms;
+}
+
+.pims-tool-item:hover {
+  border-color: var(--border-strong);
+}
+
+.pims-tool-item-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: var(--sp-2);
+  margin-bottom: var(--sp-2);
+}
+
+.pims-tool-item-name {
+  font-family: var(--font-mono);
+  font-size: var(--fs-sm);
+  color: var(--text-1);
+  font-weight: 600;
+}
+
+.pims-tool-item-desc {
+  font-size: var(--fs-xs);
+  color: var(--text-2);
+  margin-bottom: var(--sp-2);
+  line-height: 1.45;
+}
+
+.pims-rule-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--sp-2);
+}
+
+.pims-rule-card {
+  background: var(--surface-2);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--r-md);
+  padding: var(--sp-2) var(--sp-3);
+  display: flex;
+  gap: var(--sp-2);
+  align-items: flex-start;
+}
+
+.pims-rule-card:hover {
+  border-color: var(--border-strong);
+}
+
+.pims-rule-code {
+  font-family: var(--font-mono);
+  font-size: var(--fs-2xs);
+  font-weight: 700;
+  color: var(--info);
+  background: var(--accent-soft);
+  padding: 2px 6px;
+  border-radius: var(--r-sm);
+  border: 1px solid rgba(56, 189, 248, 0.2);
+  white-space: nowrap;
+}
+
+.pims-rule-cat {
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--text-3);
+  text-transform: uppercase;
+  margin-bottom: 2px;
+}
+
+.pims-rule-desc {
+  font-size: var(--fs-xs);
+  color: var(--text-2);
+  line-height: 1.35;
+}
+
+/* --------------------------------------------------------------------------
+   Audit-on-Write Banner inside Modal
+   -------------------------------------------------------------------------- */
+.pims-audit-banner {
+  margin-top: 16px;
+  padding: 12px 14px;
+  border-radius: 8px;
+  font-size: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.pims-audit-banner.conforme {
+  background: var(--pims-success-bg);
+  border: 1px solid rgba(16, 185, 129, 0.4);
+  color: #34d399;
+}
+
+.pims-audit-banner.observado {
+  background: var(--pims-warning-bg);
+  border: 1px solid rgba(245, 158, 11, 0.4);
+  color: #fbbf24;
+}
+
+.pims-audit-banner.bloqueado {
+  background: var(--pims-danger-bg);
+  border: 1px solid rgba(239, 68, 68, 0.4);
+  color: #f87171;
+}
+

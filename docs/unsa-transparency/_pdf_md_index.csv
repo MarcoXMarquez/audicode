@@ -1,0 +1,8 @@
+ArchivoOrigen,ArchivoMD,Paginas,CapaTexto,MetodoConversion,Estado
+RCU-0936-2017.pdf,RCU-0936-2017_TUPA_UNSA.md,21,Si (Nativo),Docling Nativo + TableFormer Accurate,OK
+RCU-0551-2024.pdf,RCU-0551-2024_PEI_2025_2030_UNSA.md,79,Si (Nativo),Docling Nativo + TableFormer Accurate,OK
+Protección de Datos Personales - UNSA.pdf,Politica_Privacidad_UNSA_actual.md,6,Si (Nativo),Docling Nativo + TableFormer Accurate,OK
+Política de Privacidad - Infounsa.pdf,Politica_Privacidad_InfoUNSA_actual.md,3,Si (Nativo),Docling Nativo + TableFormer Accurate,OK
+RCU-0262-2020.pdf,RCU-0262-2020_FUT_UNSA.md,5,Parcial (Híbrido),Docling RapidOCR + TableFormer Accurate,OK
+RCU-0103-2026.pdf,RCU-0103-2026_Mapa_Procesos_2026_UNSA.md,17,No (Escaneado),Docling RapidOCR + TableFormer Accurate,OK
+RCU-0306-2022-ROF-Organigrama.pdf,RCU-0306-2022_ROF_Organigrama_UNSA.md,75,Parcial (Híbrido),Docling RapidOCR + TableFormer Accurate,OK

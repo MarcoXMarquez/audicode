@@ -1,0 +1,31 @@
+{
+  "skill_name": "processor-terms-reviewer",
+  "version": "1.0.0",
+  "framework": "ISO/IEC 27701:2025 · Ley N.° 29733",
+  "evals": [
+    {
+      "id": "eval-sk-c05-01",
+      "eval_id": 0,
+      "eval_name": "processor-terms-reviewer-eval-01",
+      "type": "positive_trigger",
+      "prompt": "Auditoría ejecutada con skill processor-terms-reviewer (SK-C05).",
+      "should_trigger": true,
+      "files": [
+        "skills/processor-terms-reviewer/evals/fixtures/sample_contract.json"
+      ],
+      "input_files": [
+        "skills/processor-terms-reviewer/evals/fixtures/sample_contract.json"
+      ],
+      "expected_output": "Resultado conforme para processor-terms-reviewer.",
+      "expectations": [
+        "Activación de processor-terms-reviewer"
+      ],
+      "assertions": [
+        {
+          "name": "skill-activated",
+          "check": "Skill activa"
+        }
+      ]
+    }
+  ]
+}

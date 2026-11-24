@@ -1,0 +1,48 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environments
+venv/
+.venv/
+env/
+
+# Local environment & runtime data
+.env
+temp/
+data_backup_pre_fase2/
+baseline_pytest.txt
+test_fase2b_live.py
+data/*.db
+data/*.db-shm
+data/*.db-wal
+data/*.json
+# data/skills/ (bundled skills) stays versioned until deduplicated in Phase 4
+data/sessions/
+data/uploads/
+data/logs/
+data/personal_docs/
+data/exports/
+data/cache/
+data/tts_cache/
+skills/_usage.json
+*.log
+*.bak*
+
+# OS / IDE artifacts
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# PyInstaller / Build artifacts
+build/
+dist/
+*.zip
+/test_*.py
+
+# Encryption keys and secrets generated at runtime
+data/.key
+data/.app_key
+data/skills/_usage.json

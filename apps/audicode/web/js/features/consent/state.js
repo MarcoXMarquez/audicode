@@ -1,0 +1,112 @@
+/** Shared PIMS workspace metadata, reactive state, process mappers, and hook registry. */
+
+export const RULES_METADATA = {
+  "R-001": { name: "Finalidad vacía o genérica", norm: "Ley 29733 art. 12; ISO 27701 7.2.3", severity: "ERROR", group: "Finalidad y Validez", desc: "La finalidad del tratamiento debe ser determinada, explícita y lícita. No se admiten finalidades genéricas o indefinidas." },
+  "R-002": { name: "Expirado pero activo", norm: "ISO 27701 7.2.8", severity: "ERROR", group: "Vigencia y Revocación", desc: "El consentimiento tiene fecha de vencimiento cumplida pero permanece en estado Otorgado ('O')." },
+  "R-003": { name: "Revocado sin justificación", norm: "Ley 29733 art. 13.6; D.S. 003-2013-JUS", severity: "ERROR", group: "Vigencia y Revocación", desc: "Registro marcado como Revocado ('R') sin constancia de fecha de revocación ni motivo del titular." },
+  "R-004": { name: "Evidencia criptográfica inválida", norm: "ISO 27701 7.2.3 (Accountability)", severity: "ERROR", group: "Evidencias y Captura", desc: "Consentimiento otorgado sin constancia de hash SHA-256 válido (64 hex caracteres) que garantice integridad probatoria." },
+  "R-005": { name: "Fechas incoherentes o contradictorias", norm: "Ley 29733 art. 10 (Calidad)", severity: "ERROR", group: "Vigencia y Revocación", desc: "Fecha de expiración anterior al otorgamiento o revocación registrada antes de la fecha de captura." },
+  "R-006": { name: "Aviso de privacidad inexistente", norm: "ISO 27701 7.2.4; Ley 29733 art. 18", severity: "ERROR", group: "Documentos y Avisos", desc: "El consentimiento referencia una versión de aviso que no existe en el catálogo documental oficial de la UNSA." },
+  "R-007": { name: "Menor de edad sin tutor legal", norm: "D.S. 003-2013-JUS art. 27", severity: "CRITICAL", group: "Sujetos y Datos Especiales", desc: "Titular menor de edad en proceso institucional (ej. CEPRUNSA) sin datos probatorios de padre o representante legal." },
+  "R-008": { name: "Duplicado contradictorio", norm: "ISO 27701 7.2.8; Ley 29733 art. 10", severity: "ERROR", group: "Integridad y Trazabilidad", desc: "Existen registros múltiples simultáneos para el mismo titular y proceso con estados excluyentes (ej. Otorgado y No Otorgado a la vez)." },
+  "R-009": { name: "Captura web sin IP ni URL", norm: "ISO 27701 7.2.3", severity: "WARNING", group: "Evidencias y Captura", desc: "Consentimiento capturado digitalmente por formulario web sin constancia de IP de origen ni URL del formulario institucional." },
+  "R-010": { name: "Datos biométricos sin consentimiento", norm: "Ley 29733 art. 13.5 (Datos Sensibles); ISO 27701 7.2.2", severity: "ERROR", group: "Sujetos y Datos Especiales", desc: "Tratamiento de datos biométricos (huella/rostro en comedor o control de acceso) en curso sin consentimiento expreso vigente." },
+  "R-011": { name: "Casilla premarcada u opt-out", norm: "Ley 29733 art. 12; ISO 27701 7.2.3", severity: "ERROR", group: "Finalidad y Validez", desc: "Evidencia de casilla pre-seleccionada o aceptación tácita por inacción, expresamente prohibida por la normativa peruana." },
+  "R-012": { name: "Consentimiento agrupado con términos", norm: "ISO 27701 7.2.3; Ley 29733 art. 12", severity: "WARNING", group: "Finalidad y Validez", desc: "Consentimiento atado en cláusula 'ómnibus' junto a términos y condiciones generales de servicio." },
+  "R-013": { name: "Revocación asimétrica", norm: "ISO 27701 7.2.8", severity: "WARNING", group: "Vigencia y Revocación", desc: "El mecanismo para revocar el consentimiento resulta desproporcionadamente más complejo que el método empleado para otorgarlo." },
+  "R-014": { name: "Aviso sin elementos mínimos", norm: "Ley 29733 art. 18 (6 Elementos)", severity: "ERROR", group: "Documentos y Avisos", desc: "Aviso de privacidad carente de uno o más de los 6 elementos obligatorios (identidad, finalidad, destinatarios, obligatoriedad, derechos ARCO, banco de datos)." },
+  "R-015": { name: "DPA sin cláusulas de encargado", norm: "ISO 27701 7.2.7 (8 Controles DPA)", severity: "ERROR", group: "Documentos y Avisos", desc: "Contrato con tercero proveedor de nube u operario externo sin las 8 cláusulas obligatorias de encargo de tratamiento." },
+  "R-016": { name: "Sobre-consentimiento", norm: "Ley 29733 art. 14 num. 1 y 5; ISO 27701 7.2.2", severity: "WARNING", group: "Finalidad y Validez", desc: "Exigencia de consentimiento en procesos amparados por obligación legal (Ley Universitaria 30220) o contrato educativo." },
+  "R-017": { name: "Transición sin bitácora histórica", norm: "ISO 27701 7.2.8 (Trazabilidad)", severity: "ERROR", group: "Integridad y Trazabilidad", desc: "El consentimiento cambió a No otorgado o Revocado pero no existe evento correspondiente registrado en la bitácora de historial." },
+  "R-018": { name: "Aviso en borrador u obsoleto", norm: "ISO 27701 7.2.4", severity: "WARNING", group: "Documentos y Avisos", desc: "Consentimiento asociado a un aviso en estado 'Borrador' o marcado como 'Obsoleto' sin versión vigente aprobada." }
+};
+
+export const RULE_GROUPS = [
+  { name: "Finalidad y Validez", rules: ["R-001", "R-011", "R-012", "R-016"] },
+  { name: "Vigencia y Revocación", rules: ["R-002", "R-003", "R-005", "R-013"] },
+  { name: "Evidencias y Captura", rules: ["R-004", "R-009"] },
+  { name: "Documentos y Avisos", rules: ["R-006", "R-014", "R-015", "R-018"] },
+  { name: "Sujetos y Datos Especiales", rules: ["R-007", "R-010"] },
+  { name: "Integridad y Trazabilidad", rules: ["R-008", "R-017"] }
+];
+
+export const state = {
+  currentView: "compliance", // 'compliance' | 'findings' | 'consents' | 'processes' | 'documents' | 'auditor'
+  consents: [],
+  documents: [],
+  processes: [],
+  findings: [],
+  summary: null,
+  recentHistory: [],
+  llmConfig: {},
+  activeModal: null, // 'consent_modal' | 'llm_modal' | 'doc_audit_modal'
+  selectedConsent: null,
+  selectedFinding: null,
+  findingsFilter: { rule: "all", severity: "all", process: "all", query: "" },
+  selectedDocCode: "POL-UNSA-BIEN-v2.0",
+  copilotCollapsed: localStorage.getItem("pims_copilot_collapsed") === "true",
+  modalTab: "titular",
+  selectedTemplateKind: "consent",
+  searchFilter: "",
+  statusFilter: "all",
+  auditFilter: "all",
+  lastAuditReport: null,
+  isAuditing: false,
+  auditStep: 0,
+  chatMessages: [
+    {
+      sender: "agent",
+      text: "Hola. Soy AudiCode, copiloto de auditoría PIMS para la Universidad Nacional de San Agustín de Arequipa (UNSA).\n\nMi marco regulatorio es la **Ley N.° 29733** e **ISO/IEC 27701:2025**. Puedes consultarme por titulares, procesos (SÍ/NO), avisos informativos, o subir documentos y padrones con el botón de adjunto.",
+      tool: "system_init",
+      citations: []
+    }
+  ]
+};
+
+/** Callback hooks wired by the workspace entrypoint to avoid circular module imports. */
+export const hooks = {
+  renderView: () => {},
+  renderHeaderPills: () => {},
+  renderTable: () => {},
+  renderKPIs: () => {},
+  renderCopilotMessages: () => {},
+  renderAuditStepperModal: () => {},
+  renderDocumentAuditResult: () => {},
+  closeModal: () => {},
+};
+
+export function mapConsentToProcessCode(consent) {
+  if (!consent) return "PROC-UNSA-01";
+  const p = ((consent.process || "") + " " + (consent.process_code || "") + " " + (consent.purpose_category || "") + " " + (consent.purpose || "") + " " + (consent.privacy_notice_version || "")).toLowerCase();
+  if (p.includes("proc-unsa-02") || p.includes("comedor") || p.includes("bienestar") || p.includes("biometric") || p.includes("salud") || p.includes("nutricion")) return "PROC-UNSA-02";
+  if (p.includes("proc-unsa-03") || p.includes("empleo") || p.includes("bolsa") || p.includes("laboral") || p.includes("egresad")) return "PROC-UNSA-03";
+  if (p.includes("proc-unsa-04") || p.includes("biblio") || p.includes("investig") || p.includes("internac") || p.includes("repositorio")) return "PROC-UNSA-04";
+  if (p.includes("proc-unsa-05") || p.includes("docente") || p.includes("concurso") || p.includes("seleccion") || p.includes("enseñanza")) return "PROC-UNSA-05";
+  if (p.includes("proc-unsa-06") || p.includes("ceprunsa") || p.includes("menor") || p.includes("admision")) return "PROC-UNSA-06";
+  return "PROC-UNSA-01";
+}
+
+export function getFindingProcessCode(finding) {
+  const consent = state.consents.find(c => c.consent_code === finding.consent_code);
+  return mapConsentToProcessCode(consent);
+}
+
+export function getStatusBadge(status) {
+  switch (status) {
+    case "O": return `<span class="pims-badge pims-badge-success">Otorgado</span>`;
+    case "N": return `<span class="pims-badge pims-badge-neutral">No Otorgado</span>`;
+    case "R": return `<span class="pims-badge pims-badge-warning">Revocado</span>`;
+    case "E": return `<span class="pims-badge pims-badge-danger">Expirado</span>`;
+    default: return `<span class="pims-badge pims-badge-neutral">${status || "--"}</span>`;
+  }
+}
+
+export function getAuditVerdictBadge(obs) {
+  if (obs.includes("BLOQUEADO")) {
+    return `<span class="pims-badge pims-badge-danger">BLOQUEADO</span>`;
+  } else if (obs.includes("OBSERVADO")) {
+    return `<span class="pims-badge pims-badge-warning">OBSERVADO</span>`;
+  } else {
+    return `<span class="pims-badge pims-badge-success">CONFORME</span>`;
+  }
+}

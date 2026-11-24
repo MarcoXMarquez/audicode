@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>GESTITEL</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" />
+    
+    <!-- Markdown Parser & Styles for GESTITEL AI Assistant -->
+    <script src="/static/assets/marked.min.js"></script>
+    <style>
+      /* PIMS AI Assistant Sidebar Mode */
+      .pims-chat-sidebar {
+        position: fixed !important;
+        top: 0 !important;
+        right: 0 !important;
+        bottom: 0 !important;
+        width: 440px !important;
+        max-width: 90vw !important;
+        height: 100vh !important;
+        z-index: 50 !important;
+        box-shadow: -4px 0 25px rgba(0, 0, 0, 0.4) !important;
+        border-left: 1px solid rgba(51, 65, 85, 0.8) !important;
+        border-radius: 0 !important;
+        transition: width 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+      }
+      @media (max-width: 1024px) {
+        .pims-chat-sidebar {
+          width: 380px !important;
+        }
+      }
+      @media (max-width: 768px) {
+        .pims-chat-sidebar {
+          width: 100vw !important;
+        }
+      }
+
+      /* Main dashboard responsive adaptation when sidebar is active */
+      main {
+        transition: margin-right 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+      }
+      body.pims-sidebar-active main {
+        margin-right: 440px !important;
+      }
+      @media (max-width: 1024px) {
+        body.pims-sidebar-active main {
+          margin-right: 380px !important;
+        }
+      }
+      @media (max-width: 768px) {
+        body.pims-sidebar-active main {
+          margin-right: 0 !important;
+        }
+      }
+
+      /* Markdown styling inside GESTITEL AI Chat */
+      .chat-markdown {
+        font-size: 0.875rem;
+        line-height: 1.5;
+        word-break: break-word;
+        white-space: normal;
+      }
+      .chat-markdown h1,
+      .chat-markdown h2,
+      .chat-markdown h3,
+      .chat-markdown h4 {
+        font-weight: 700;
+        line-height: 1.3;
+        margin-top: 0.65rem;
+        margin-bottom: 0.3rem;
+      }
+      .chat-markdown h1:first-child,
+      .chat-markdown h2:first-child,
+      .chat-markdown h3:first-child,
+      .chat-markdown h4:first-child {
+        margin-top: 0.1rem;
+      }
+      .chat-markdown h1 {
+        font-size: 1.15rem;
+        color: #38bdf8;
+      }
+      .chat-markdown h2 {
+        font-size: 1.05rem;
+        color: #60a5fa;
+      }
+      .chat-markdown h3 {
+        font-size: 0.95rem;
+        color: #93c5fd;
+      }
+      .chat-markdown h4 {
+        font-size: 0.9rem;
+        color: #bae6fd;
+      }
+      .chat-markdown.user-msg h1,
+      .chat-markdown.user-msg h2,
+      .chat-markdown.user-msg h3,
+      .chat-markdown.user-msg h4 {
+        color: #ffffff;
+      }
+      .chat-markdown p {
+        margin-bottom: 0.45rem;
+      }
+      .chat-markdown p:last-child {
+        margin-bottom: 0;
+      }
+      .chat-markdown strong {
+        font-weight: 700;
+        color: #f8fafc;
+      }
+      .chat-markdown.user-msg strong {
+        color: #ffffff;
+      }
+      .chat-markdown em {
+        font-style: italic;
+        opacity: 0.92;
+      }
+      .chat-markdown ul {
+        list-style-type: disc;
+        margin-left: 1.2rem;
+        margin-top: 0.25rem;
+        margin-bottom: 0.45rem;
+        padding: 0;
+      }
+      .chat-markdown ol {
+        list-style-type: decimal;
+        margin-left: 1.2rem;
+        margin-top: 0.25rem;
+        margin-bottom: 0.45rem;
+        padding: 0;
+      }
+      .chat-markdown li {
+        margin-bottom: 0.2rem;
+        padding-left: 0.2rem;
+      }
+      .chat-markdown li:last-child {
+        margin-bottom: 0;
+      }
+      .chat-markdown code {
+        font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+        font-size: 0.85em;
+        background-color: rgba(30, 41, 59, 0.8);
+        color: #93c5fd;
+        padding: 0.15rem 0.4rem;
+        border-radius: 0.3rem;
+        border: 1px solid rgba(147, 197, 253, 0.25);
+      }
+      .chat-markdown.user-msg code {
+        background-color: rgba(0, 0, 0, 0.25);
+        color: #ffffff;
+        border-color: rgba(255, 255, 255, 0.3);
+      }
+      .chat-markdown pre {
+        background-color: #0b1120;
+        border: 1px solid #334155;
+        border-radius: 0.5rem;
+        padding: 0.5rem 0.75rem;
+        overflow-x: auto;
+        margin: 0.5rem 0;
+        white-space: pre;
+      }
+      .chat-markdown pre code {
+        background-color: transparent;
+        color: #e2e8f0;
+        padding: 0;
+        border: none;
+        font-size: 0.8rem;
+        white-space: pre;
+      }
+      .chat-markdown hr {
+        border: 0;
+        border-top: 1px solid rgba(148, 163, 184, 0.25);
+        margin: 0.6rem 0;
+      }
+      .chat-markdown.user-msg hr {
+        border-top-color: rgba(255, 255, 255, 0.3);
+      }
+      .chat-markdown blockquote {
+        border-left: 3px solid #3b82f6;
+        padding-left: 0.6rem;
+        margin: 0.4rem 0;
+        color: #94a3b8;
+        font-style: italic;
+        background-color: rgba(59, 130, 246, 0.05);
+        border-radius: 0 0.25rem 0.25rem 0;
+      }
+      .chat-markdown.user-msg blockquote {
+        border-left-color: #ffffff;
+        color: #e0e7ff;
+        background-color: rgba(255, 255, 255, 0.1);
+      }
+      .chat-markdown table {
+        width: 100%;
+        border-collapse: collapse;
+        margin: 0.5rem 0;
+        font-size: 0.8rem;
+      }
+      .chat-markdown th,
+      .chat-markdown td {
+        border: 1px solid #334155;
+        padding: 0.35rem 0.5rem;
+        text-align: left;
+      }
+      .chat-markdown th {
+        background-color: #1e293b;
+        color: #93c5fd;
+        font-weight: 600;
+      }
+    </style>
+    <script>
+      (function() {
+        if (typeof marked !== "undefined" && marked.setOptions) {
+          marked.setOptions({ breaks: true, gfm: true });
+        }
+        window.__renderMarkdown = function(md, role) {
+          if (!md) return "";
+          var html = "";
+          try {
+            if (typeof marked !== "undefined" && (marked.parse || typeof marked === "function")) {
+              var parseFn = marked.parse || marked;
+              html = parseFn(String(md));
+            } else {
+              var s = String(md)
+                .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+                .replace(/```([a-z0-9_-]*)\n([\s\S]*?)```/gim, '<pre><code>$2</code></pre>')
+                .replace(/`([^`]+)`/g, '<code>$1</code>')
+                .replace(/^### (.*$)/gim, '<h3>$1</h3>')
+                .replace(/^## (.*$)/gim, '<h2>$1</h2>')
+                .replace(/^# (.*$)/gim, '<h1>$1</h1>')
+                .replace(/^---+$/gim, '<hr/>')
+                .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
+                .replace(/\*([^*]+)\*/g, '<em>$1</em>')
+                .replace(/^[\s]*[-*•]\s+(.*$)/gim, '<li>$1</li>')
+                .replace(/\n/g, '<br/>');
+              html = s;
+            }
+          } catch (err) {
+            console.error("Markdown parse error:", err);
+            html = String(md).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/\n/g, '<br/>');
+          }
+          var extraClass = (role === "user") ? " user-msg" : " assistant-msg";
+          return '<div class="chat-markdown' + extraClass + '">' + html + '</div>';
+        };
+      })();
+    </script>
+
+    <script type="module" crossorigin src="/static/assets/index-CGN-Qghz.js?v=20261104_pims_bridge"></script>
+    <link rel="stylesheet" crossorigin href="/static/assets/index-B7ou5k7V.css">
+  </head>
+  <body>
+    <div id="root"></div>
+
+    <!-- AudiCode Cross-Navigation & Deep-Linking Bridge -->
+    <script>
+      (function() {
+        function getShieldSvg() {
+          return '<svg style="width:12px;height:12px;stroke:currentColor;fill:none;stroke-width:2;display:inline-block;vertical-align:middle;" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>';
+        }
+        function getBotSvg() {
+          return '<svg style="width:12px;height:12px;stroke:currentColor;fill:none;stroke-width:2;display:inline-block;vertical-align:middle;" viewBox="0 0 24 24"><path d="M12 2v2"/><rect width="18" height="12" x="3" y="6" rx="2"/><circle cx="9" cy="12" r="1"/><circle cx="15" cy="12" r="1"/><path d="M9 16h6"/></svg>';
+        }
+        function getExternalSvg() {
+          return '<svg style="width:12px;height:12px;stroke:currentColor;fill:none;stroke-width:2;display:inline-block;vertical-align:middle;" viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>';
+        }
+
+        function setReactInputValue(input, val) {
+          try {
+            var nativeSetter = Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, 'value').set;
+            nativeSetter.call(input, val);
+            input.dispatchEvent(new Event('input', { bubbles: true }));
+            input.dispatchEvent(new Event('change', { bubbles: true }));
+          } catch (err) {
+            input.value = val;
+            input.dispatchEvent(new Event('input', { bubbles: true }));
+            input.dispatchEvent(new Event('change', { bubbles: true }));
+          }
+        }
+
+        function handleUrlNavigation() {
+          try {
+            if (window.location.pathname === '/login' || window.location.pathname.startsWith('/login')) {
+              return;
+            }
+
+            var params = new URLSearchParams(window.location.search);
+            var tab = params.get('tab');
+            var consentId = params.get('id');
+            var docCode = params.get('doc');
+            var procCode = params.get('proc');
+            var search = params.get('search') || consentId || docCode || procCode;
+
+            if (tab) {
+              var validTabs = ['consents', 'documents', 'processes', 'audits', 'risks'];
+              if (validTabs.indexOf(tab) !== -1 && !window.location.pathname.startsWith('/' + tab)) {
+                window.location.replace('/' + tab + window.location.search);
+                return;
+              }
+            }
+
+            if (search) {
+              var attempts = 0;
+              var maxAttempts = 20;
+              var searchInterval = setInterval(function() {
+                attempts++;
+                var searchInputs = document.querySelectorAll('input[placeholder*="Buscar"], input[placeholder*="buscar"], input[type="search"], input[name="search"]');
+                var applied = false;
+                searchInputs.forEach(function(inp) {
+                  if (inp && inp.value !== search) {
+                    setReactInputValue(inp, search);
+                    applied = true;
+                  }
+                });
+                if (applied || attempts >= maxAttempts) {
+                  clearInterval(searchInterval);
+                }
+              }, 250);
+            }
+          } catch (e) {
+            console.error("handleUrlNavigation error:", e);
+          }
+        }
+
+        function injectCrossLinks() {
+          try {
+            var sidebarNav = document.querySelector('aside nav') || document.querySelector('aside');
+            if (sidebarNav && !document.getElementById('pims-sidebar-audicode-link')) {
+              var container = document.createElement('div');
+              container.id = 'pims-sidebar-audicode-link';
+              container.style.cssText = 'padding: 12px 14px; border-top: 1px solid rgba(51, 65, 85, 0.5); margin-top: 14px;';
+              container.innerHTML = 
+                '<div style="font-size: 11px; font-weight: 700; color: #64748b; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 6px;">Auditoría Externa</div>' +
+                '<a href="http://localhost:7000" target="audicode_workbench_window" rel="noopener noreferrer" style="display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 12px; background: rgba(56, 189, 248, 0.1); border: 1px solid rgba(56, 189, 248, 0.3); border-radius: 8px; color: #38bdf8; font-size: 13px; font-weight: 600; text-decoration: none; transition: all 0.15s ease;">' +
+                '  <span style="display: flex; align-items: center; gap: 6px;">' + getShieldSvg() + ' <span>AudiCode Workbench</span></span>' +
+                '  ' + getExternalSvg() +
+                '</a>';
+              sidebarNav.appendChild(container);
+            }
+
+            var rows = document.querySelectorAll('table tbody tr');
+            rows.forEach(function(row) {
+              var rowText = row.textContent || '';
+              var match = rowText.match(/CONS-2026-UNSA-\d{3}/);
+              var dniMatch = rowText.match(/(?:DNI[-:\s]*)?(\d{8})/);
+              var procMatch = rowText.match(/PROC-UNSA-\d{2}/);
+              var docMatch = rowText.match(/(POL|AVISO)-[A-Za-z0-9_-]+(?:-v\d+(?:\.\d+)?)?/);
+              var lastCell = row.querySelector('td:last-child');
+
+              if (lastCell && !lastCell.querySelector('.pims-row-actions-bridge')) {
+                // Eliminar botones antiguos redundantes si estuvieran en DOM
+                lastCell.querySelectorAll('.pims-btn-audit-bridge, .pims-btn-doc-bridge, .pims-btn-proc-bridge').forEach(function(el) { el.remove(); });
+
+                var consentCode = match ? match[0] : '';
+                var dni = dniMatch ? dniMatch[1] : '';
+                var procCode = procMatch ? procMatch[0] : 'PROC-UNSA-01';
+                var docCode = docMatch ? docMatch[0] : 'AVISO-MATRICULA-v1.0';
+
+                var firstCell = row.cells[0];
+                var titularName = firstCell ? (firstCell.innerText || '').split('\n')[0].trim() : 'Titular UNSA';
+
+                var detailedPrompt = "Auditoría Forense PIMS: Evalúa la validez del consentimiento " + (consentCode || "registrado") + " del titular " + titularName + (dni ? " (DNI: " + dni + ")" : "") + " para el proceso " + procCode + " con instrumento " + docCode + ". Emite dictamen técnico integral de conformidad con Ley N.° 29733 (Art. 12, 13, 18) e ISO/IEC 27701:2025 Cláusula 7.2.2, indicando score de cumplimiento, infracciones activas y medidas de remediación.";
+
+                var bridgeContainer = document.createElement('div');
+                bridgeContainer.className = 'pims-row-actions-bridge';
+                bridgeContainer.style.cssText = 'display: inline-flex; align-items: center; gap: 4px; margin-right: 6px; vertical-align: middle;';
+
+                // 1. Botón Primario: Copiloto IA (Inyección Contextual en AudiCode)
+                var copilotBtn = document.createElement('a');
+                copilotBtn.className = 'pims-btn-copilot-action';
+                copilotBtn.target = 'audicode_workbench_window';
+                copilotBtn.rel = 'noopener noreferrer';
+                copilotBtn.title = 'Solicitar dictamen forense detallado al Copiloto PIMS en AudiCode';
+                copilotBtn.href = 'http://localhost:7000/?chat=' + encodeURIComponent(detailedPrompt) + (consentCode ? '&consent=' + consentCode : '');
+                copilotBtn.style.cssText = 'display: inline-flex; align-items: center; gap: 5px; font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 6px; background: rgba(56, 189, 248, 0.16); color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.38); text-decoration: none; cursor: pointer; transition: all 0.15s ease;';
+                copilotBtn.innerHTML = getBotSvg() + ' <span>Copiloto IA</span>';
+
+                // 2. Botón Secundario: Workbench (Navegación al Expediente)
+                var wbBtn = document.createElement('a');
+                wbBtn.className = 'pims-btn-workbench-action';
+                wbBtn.target = 'audicode_workbench_window';
+                wbBtn.rel = 'noopener noreferrer';
+                wbBtn.title = 'Abrir expediente y matriz de verificación en AudiCode Workbench';
+                wbBtn.href = 'http://localhost:7000/consents?' + (consentCode ? 'id=' + consentCode + '&search=' + consentCode : (dni ? 'titular=' + dni : ''));
+                wbBtn.style.cssText = 'display: inline-flex; align-items: center; gap: 4px; font-size: 11px; font-weight: 600; padding: 3px 8px; border-radius: 6px; background: rgba(148, 163, 184, 0.12); color: #cbd5e1; border: 1px solid rgba(148, 163, 184, 0.25); text-decoration: none; cursor: pointer; transition: all 0.15s ease;';
+                wbBtn.innerHTML = getExternalSvg() + ' <span>Workbench</span>';
+
+                bridgeContainer.appendChild(copilotBtn);
+                bridgeContainer.appendChild(wbBtn);
+
+                var actionContainer = lastCell.querySelector('div') || lastCell;
+                actionContainer.insertBefore(bridgeContainer, actionContainer.firstChild);
+              }
+            });
+          } catch (e) {
+            console.error("injectCrossLinks error:", e);
+          }
+        }
+
+        if (document.readyState === 'loading') {
+          document.addEventListener('DOMContentLoaded', function() {
+            handleUrlNavigation();
+            setInterval(injectCrossLinks, 800);
+          });
+        } else {
+          handleUrlNavigation();
+          setInterval(injectCrossLinks, 800);
+        }
+      })();
+    </script>
+  </body>
+</html>
