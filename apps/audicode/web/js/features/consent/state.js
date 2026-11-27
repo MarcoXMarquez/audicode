@@ -40,7 +40,12 @@ export const RULE_GROUPS = [
 ];
 
 export const state = {
-  currentView: "compliance", // 'compliance' | 'findings' | 'consents' | 'processes' | 'documents' | 'auditor'
+  currentView: "compliance", // 'compliance' | 'audit_hub' | 'library' | 'auditor'
+  auditSubTab: "findings", // 'findings' | 'consents' | 'processes'
+  librarySubTab: "templates", // 'templates' | 'documents'
+  selectedTemplateSlug: null,
+  pimsTemplates: [],
+  complianceShowAllRules: false,
   consents: [],
   documents: [],
   processes: [],
@@ -53,7 +58,7 @@ export const state = {
   selectedFinding: null,
   findingsFilter: { rule: "all", severity: "all", process: "all", query: "" },
   selectedDocCode: "POL-UNSA-BIEN-v2.0",
-  copilotCollapsed: localStorage.getItem("pims_copilot_collapsed") === "true",
+  copilotCollapsed: localStorage.getItem("pims_copilot_open_v3") !== "true",
   modalTab: "titular",
   selectedTemplateKind: "consent",
   searchFilter: "",
@@ -82,17 +87,21 @@ export const hooks = {
   renderAuditStepperModal: () => {},
   renderDocumentAuditResult: () => {},
   closeModal: () => {},
+  setCopilotOpen: () => {},
 };
 
 export function mapConsentToProcessCode(consent) {
-  if (!consent) return "PROC-UNSA-01";
-  const p = ((consent.process || "") + " " + (consent.process_code || "") + " " + (consent.purpose_category || "") + " " + (consent.purpose || "") + " " + (consent.privacy_notice_version || "")).toLowerCase();
-  if (p.includes("proc-unsa-02") || p.includes("comedor") || p.includes("bienestar") || p.includes("biometric") || p.includes("salud") || p.includes("nutricion")) return "PROC-UNSA-02";
-  if (p.includes("proc-unsa-03") || p.includes("empleo") || p.includes("bolsa") || p.includes("laboral") || p.includes("egresad")) return "PROC-UNSA-03";
-  if (p.includes("proc-unsa-04") || p.includes("biblio") || p.includes("investig") || p.includes("internac") || p.includes("repositorio")) return "PROC-UNSA-04";
-  if (p.includes("proc-unsa-05") || p.includes("docente") || p.includes("concurso") || p.includes("seleccion") || p.includes("enseñanza")) return "PROC-UNSA-05";
-  if (p.includes("proc-unsa-06") || p.includes("ceprunsa") || p.includes("menor") || p.includes("admision")) return "PROC-UNSA-06";
-  return "PROC-UNSA-01";
+  if (!consent) return "M1";
+  const raw = String(consent.purpose_category || consent.process_code || "").trim().toUpperCase();
+  if (["E6", "M1", "M2", "M3", "M4", "S3", "S5"].includes(raw)) return raw;
+  const p = (raw + " " + (consent.process || "") + " " + (consent.purpose || "") + " " + (consent.privacy_notice_version || "")).toLowerCase();
+  if (p.includes("convenio") || p.includes("internac") || p.includes("beca")) return "E6";
+  if (p.includes("comedor") || p.includes("bienestar") || p.includes("biometric") || p.includes("salud") || p.includes("empleo") || p.includes("bolsa")) return "M2";
+  if (p.includes("biblio") || p.includes("investig") || p.includes("repositorio")) return "M3";
+  if (p.includes("infounsa") || p.includes("extension") || p.includes("proyeccion") || p.includes("imagen")) return "M4";
+  if (p.includes("docente") || p.includes("rrhh") || p.includes("escalafon") || p.includes("laboral")) return "S3";
+  if (p.includes("fut") || p.includes("mesa de partes") || p.includes("archivo")) return "S5";
+  return "M1";
 }
 
 export function getFindingProcessCode(finding) {

@@ -1,63 +1,117 @@
 /* ==========================================================================
    AudiCode — PIMS Consent Engine Workspace Stylesheet
-   Architecture: Institutional Dark Design System (UNSA PIMS / SGSI ISO 27701)
+   Design System: Editorial Institutional (Proyección Claro + Dark Mode)
    ========================================================================== */
 
+@font-face {
+  font-family: "Inter";
+  src: url("/static/font/Inter-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Inter";
+  src: url("/static/font/Inter-Medium.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Inter";
+  src: url("/static/font/Inter-SemiBold.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Fira Code";
+  src: url("/static/font/FiraCode-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Fira Code";
+  src: url("/static/font/FiraCode-SemiBold.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
 :root {
-  /* Surfaces & Elevation */
-  --surface-0: #080c14;
-  --surface-1: #0d1320;
-  --surface-2: #131b2b;
-  --surface-3: #1a2438;
-  --surface-elevated: #1e2b42;
+  /* Surfaces & Elevation — Tema Claro ("Proyección") */
+  --surface-0: #F6F5F1;
+  --surface-1: #FFFFFF;
+  --surface-2: #F0EEE8;
+  --surface-3: #E7E4DC;
+  --surface-elevated: #FFFFFF;
+
+  /* Document Paper (constante en ambos temas) */
+  --paper: #FFFFFF;
+  --paper-ink: #1B1D22;
+  --paper-line: #E3E0D8;
 
   /* Borders */
-  --border-subtle: #1b2538;
-  --border-default: #25324a;
-  --border-strong: #33445f;
-  --border-focus: #3b82f6;
+  --border-subtle: #E6E3DB;
+  --border-default: #D6D2C7;
+  --border-strong: #A9A498;
+  --border-focus: #1E40AF;
 
   /* Text & Hierarchy */
-  --text-1: #eaf0f9;
-  --text-2: #a5b3c8;
-  --text-3: #6f7f97;
-  --text-inverse: #080c14;
+  --text-1: #15171C;
+  --text-2: #3D4450;
+  --text-3: #5B6472;
+  --text-inverse: #FFFFFF;
 
-  /* Primary Brand & Accents */
-  --accent: #3b82f6;
-  --accent-hover: #2563eb;
-  --accent-soft: rgba(59, 130, 246, 0.14);
-  --accent-border: rgba(59, 130, 246, 0.35);
+  /* Primary Brand & Info (un solo acento azul) */
+  --accent: #1E40AF;
+  --accent-hover: #1E3A8A;
+  --accent-soft: #E8EEFB;
+  --accent-border: #B6C7F0;
 
-  --info: #38bdf8;
-  --info-soft: rgba(56, 189, 248, 0.12);
-  --info-border: rgba(56, 189, 248, 0.3);
+  --info: #1E40AF;
+  --info-soft: #E8EEFB;
+  --info-border: #B6C7F0;
 
   /* Semantic Status Tokens */
-  --success-fg: #34d399;
-  --success-bg: rgba(52, 211, 153, 0.12);
-  --success-border: rgba(52, 211, 153, 0.3);
+  --success-fg: #14653A;
+  --success-bg: #E3F4E9;
+  --success-border: #B7DFC5;
 
-  --warning-fg: #fbbf24;
-  --warning-bg: rgba(251, 191, 36, 0.12);
-  --warning-border: rgba(251, 191, 36, 0.3);
+  --warning-fg: #8A4B08;
+  --warning-bg: #FBEFD3;
+  --warning-border: #EBCF94;
 
-  --danger-fg: #f87171;
-  --danger-bg: rgba(248, 113, 113, 0.12);
-  --danger-border: rgba(248, 113, 113, 0.3);
+  --danger-fg: #B42318;
+  --danger-bg: #FCE8E6;
+  --danger-border: #F0B8B2;
+
+  /* Primary Action */
+  --btn-primary-bg: var(--text-1);
+  --btn-primary-fg: var(--text-inverse);
+
+  /* Scrims */
+  --scrim-bg: rgba(21, 23, 28, 0.45);
+  --dropzone-scrim: rgba(246, 245, 241, 0.90);
 
   /* Typography Scale */
-  --fs-2xs: 10px;
-  --fs-xs: 11px;
-  --fs-sm: 12.5px;
-  --fs-md: 14px;
-  --fs-lg: 16px;
-  --fs-xl: 19px;
-  --fs-2xl: 24px;
+  --fs-2xs: 12px;
+  --fs-xs: 13px;
+  --fs-sm: 14px;
+  --fs-md: 16px;
+  --fs-lg: 18px;
+  --fs-xl: 22px;
+  --fs-2xl: 28px;
+  --fs-3xl: 48px;
 
-  --lh-tight: 1.25;
-  --lh-normal: 1.45;
-  --lh-relaxed: 1.6;
+  --lh-tight: 1.2;
+  --lh-normal: 1.5;
+  --lh-relaxed: 1.65;
 
   /* Spacing Scale (4px base) */
   --sp-1: 4px;
@@ -67,19 +121,29 @@
   --sp-5: 20px;
   --sp-6: 24px;
   --sp-8: 32px;
+  --sp-10: 40px;
+  --sp-12: 48px;
 
   /* Radii */
-  --r-xs: 4px;
-  --r-sm: 6px;
-  --r-md: 8px;
-  --r-lg: 12px;
-  --r-xl: 16px;
+  --r-xs: 3px;
+  --r-sm: 4px;
+  --r-md: 6px;
+  --r-lg: 10px;
+  --r-xl: 14px;
   --r-pill: 999px;
 
   /* Shadows */
-  --shadow-1: 0 1px 3px rgba(0, 0, 0, 0.35);
-  --shadow-2: 0 4px 14px rgba(0, 0, 0, 0.45);
-  --shadow-popover: 0 12px 32px rgba(0, 0, 0, 0.75), 0 0 1px rgba(255, 255, 255, 0.1);
+  --shadow-1: none;
+  --shadow-2: 0 8px 24px rgba(16, 18, 24, 0.12);
+  --shadow-popover: 0 12px 32px rgba(16, 18, 24, 0.16), 0 0 0 1px var(--border-default);
+
+  /* Density */
+  --control-h: 36px;
+  --control-h-sm: 30px;
+  --row-h: 48px;
+  --view-pad-x: 40px;
+  --view-pad-y: 32px;
+  --view-chrome: 260px;
 
   /* Motion */
   --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
@@ -87,14 +151,17 @@
   --dur-normal: 180ms;
 
   /* Font Stacks */
-  --pims-font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Inter", "Helvetica Neue", Arial, sans-serif;
-  --pims-font-mono: ui-monospace, SFMono-Regular, "JetBrains Mono", Menlo, Consolas, monospace;
+  --pims-font-sans: "Inter", "Inter Variable", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --pims-font-display: "Source Serif 4", "Newsreader", Georgia, "Times New Roman", serif;
+  --pims-font-mono: "JetBrains Mono", "Fira Code", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --font-mono: var(--pims-font-mono);
 
   /* Backward Compatibility Aliases */
   --pims-bg: var(--surface-0);
-  --pims-sidebar: var(--surface-1);
+  --pims-sidebar: var(--surface-2);
   --pims-surface: var(--surface-1);
-  --pims-card: var(--surface-2);
+  --pims-surface-hover: var(--surface-2);
+  --pims-card: var(--surface-1);
   --pims-border: var(--border-subtle);
   --pims-border-focus: var(--border-focus);
   --pims-primary: var(--accent);
@@ -112,6 +179,62 @@
   --pims-radius: var(--r-md);
 }
 
+:root[data-theme="dark"] {
+  --surface-0: #0B0D12;
+  --surface-1: #12151C;
+  --surface-2: #1A1E28;
+  --surface-3: #232836;
+  --surface-elevated: #1F2430;
+
+  --border-subtle: #262B38;
+  --border-default: #3A4152;
+  --border-strong: #5A6376;
+  --border-focus: #8AB0FF;
+
+  --text-1: #F3F4F6;
+  --text-2: #C5CBD6;
+  --text-3: #98A1B0;
+  --text-inverse: #0B0D12;
+
+  --accent: #8AB0FF;
+  --accent-hover: #A9C5FF;
+  --accent-soft: rgba(138, 176, 255, 0.14);
+  --accent-border: rgba(138, 176, 255, 0.4);
+
+  --info: var(--accent);
+  --info-soft: var(--accent-soft);
+  --info-border: var(--accent-border);
+
+  --success-fg: #5FD08A;
+  --success-bg: rgba(95, 208, 138, 0.14);
+  --success-border: rgba(95, 208, 138, 0.35);
+
+  --warning-fg: #F5B84B;
+  --warning-bg: rgba(245, 184, 75, 0.14);
+  --warning-border: rgba(245, 184, 75, 0.35);
+
+  --danger-fg: #FF8F85;
+  --danger-bg: rgba(255, 143, 133, 0.14);
+  --danger-border: rgba(255, 143, 133, 0.35);
+
+  --scrim-bg: rgba(0, 0, 0, 0.65);
+  --dropzone-scrim: rgba(11, 13, 18, 0.90);
+
+  --shadow-2: 0 8px 24px rgba(0, 0, 0, 0.55);
+  --shadow-popover: 0 12px 32px rgba(0, 0, 0, 0.55), 0 0 0 1px var(--border-default);
+}
+
+@keyframes pimsFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
 /* Base Reset & Focus Visible System */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
@@ -123,7 +246,7 @@
 }
 
 :focus-visible {
-  outline: 2px solid var(--accent);
+  outline: 3px solid var(--border-focus);
   outline-offset: 2px;
 }
 
@@ -149,7 +272,9 @@ body[data-mode="consent"] #app > *:not(#pims-root) {
   width: 100vw;
   background-color: var(--pims-bg);
   color: var(--pims-text);
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-family: var(--pims-font-sans);
+  font-size: var(--fs-md);
+  line-height: var(--lh-normal);
   overflow: hidden;
   box-sizing: border-box;
 }
@@ -158,3 +283,50 @@ body[data-mode="consent"] #app > *:not(#pims-root) {
   box-sizing: border-box;
 }
 
+/* Thin Scrollbars */
+#pims-root,
+#pims-root * {
+  scrollbar-width: thin;
+  scrollbar-color: var(--border-default) transparent;
+}
+
+#pims-root ::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+#pims-root ::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+#pims-root ::-webkit-scrollbar-thumb {
+  background: var(--border-default);
+  border-radius: var(--r-pill);
+}
+
+#pims-root ::-webkit-scrollbar-thumb:hover {
+  background: var(--border-strong);
+}
+
+#pims-root ::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+/* Layout Utilities */
+.is-hidden {
+  display: none !important;
+}
+
+.pims-subview-container {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.pims-empty-state {
+  padding: var(--sp-8);
+  text-align: center;
+  color: var(--text-3);
+  font-size: var(--fs-md);
+}

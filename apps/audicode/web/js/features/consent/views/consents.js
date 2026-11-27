@@ -43,7 +43,7 @@ export function renderTable() {
   });
 
   if (filtered.length === 0) {
-    tbody.innerHTML = `<tr><td colspan="9" style="text-align:center;padding:30px;color:#64748b;">No se encontraron consentimientos coincidentes.</td></tr>`;
+    tbody.innerHTML = `<tr><td colspan="9" class="pims-td-empty">No se encontraron consentimientos coincidentes.</td></tr>`;
     return;
   }
 
@@ -55,18 +55,18 @@ export function renderTable() {
 
     return `
       <tr>
-        <td><span class="pims-font-mono" style="font-weight:600;">${code}</span></td>
-        <td style="font-weight:500;">${c.data_subject_name || "Sin Nombre"}</td>
-        <td><span class="pims-font-mono" style="color:var(--text-3);">${c.data_subject_id || "--"}</span></td>
-        <td style="max-width:220px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;" title="${c.purpose || ''}">${c.purpose_category || c.purpose || "--"}</td>
+        <td><span class="pims-font-mono">${code}</span></td>
+        <td class="pims-td-strong">${c.data_subject_name || "Sin Nombre"}</td>
+        <td><span class="pims-font-mono">${c.data_subject_id || "--"}</span></td>
+        <td class="pims-td-truncate" title="${c.purpose || ''}">${c.purpose_category || c.purpose || "--"}</td>
         <td><span class="pims-badge pims-badge-neutral">${c.privacy_notice_version || "--"}</span></td>
         <td>${statusBadge}</td>
-        <td><span class="pims-font-mono" style="font-size:11px;color:var(--text-3);" title="${c.evidence_hash || ''}">${hashShort}</span></td>
+        <td><span class="pims-font-mono" title="${c.evidence_hash || ''}">${hashShort}</span></td>
         <td>${auditBadge}</td>
         <td>
           <div class="pims-table-actions">
             <button class="pims-btn pims-btn-secondary pims-btn-sm" data-action="view-consent" data-code="${code}">Detalle</button>
-            <a href="http://localhost:8000/consents?id=${code}&search=${code}" target="gestitel_pims_window" class="pims-btn pims-btn-ghost pims-btn-sm" title="Ver en GESTITEL (:8000)">${svgIcon("externalLink")}</a>
+            <a href="${window.location.protocol}//${window.location.hostname}:8000/consents?id=${code}&search=${code}" target="gestitel_pims_window" class="pims-btn pims-btn-ghost pims-btn-sm" title="Ver en GESTITEL (:8000)">${svgIcon("externalLink")}</a>
             ${c.status === 'O' ? `<button class="pims-btn pims-btn-danger pims-btn-sm" data-action="revoke-consent" data-code="${code}">Revocar</button>` : ''}
           </div>
         </td>
@@ -101,13 +101,13 @@ export function renderConsentsView(container) {
     </div>
 
     <div class="pims-toolbar">
-      <div class="pims-toolbar-group" style="flex:1;">
+      <div class="pims-toolbar-group pims-toolbar-group--grow">
         <div class="pims-search-wrapper">
           <span class="pims-search-icon">${svgIcon("search")}</span>
           <input type="text" id="consent-search" class="pims-input pims-search-input" placeholder="Buscar por código, titular o DNI..." value="${state.searchFilter}" />
         </div>
 
-        <select id="consent-status-filter" class="pims-select" style="min-width:170px;">
+        <select id="consent-status-filter" class="pims-select pims-select--filter">
           <option value="all" ${state.statusFilter === 'all' ? 'selected' : ''}>Todos los Estados</option>
           <option value="O" ${state.statusFilter === 'O' ? 'selected' : ''}>Otorgado (O)</option>
           <option value="N" ${state.statusFilter === 'N' ? 'selected' : ''}>No Otorgado (N)</option>
@@ -138,7 +138,7 @@ export function renderConsentsView(container) {
           </tr>
         </thead>
         <tbody id="consents-tbody">
-          <tr><td colspan="9" style="text-align:center;padding:30px;color:#64748b;">Cargando padrón de consentimientos...</td></tr>
+          <tr><td colspan="9" class="pims-td-empty">Cargando padrón de consentimientos...</td></tr>
         </tbody>
       </table>
     </div>

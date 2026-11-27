@@ -558,7 +558,7 @@ export function renderConsentModal(c) {
               ${svgIcon("shield")}
               <span>Auditar con Copiloto</span>
             </button>
-            <a href="http://localhost:8000/consents?id=${c.consent_code}&search=${c.consent_code}" target="gestitel_pims_window" class="pims-btn pims-btn-ghost pims-btn-sm">
+            <a href="${window.location.protocol}//${window.location.hostname}:8000/consents?id=${c.consent_code}&search=${c.consent_code}" target="gestitel_pims_window" class="pims-btn pims-btn-ghost pims-btn-sm">
               ${svgIcon("externalLink")}
               <span>Abrir en GESTITEL (:8000)</span>
             </a>

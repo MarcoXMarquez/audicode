@@ -329,6 +329,62 @@ class TemplateInstanceRepo:
     def upsert(inst: Dict[str, Any]) -> Dict[str, Any]:
         code = inst["instance_code"]
         now_iso = datetime.now(timezone.utc).isoformat()
+        resolved_json = json.dumps(inst.get("resolved_variables") or {}, ensure_ascii=False)
+        unresolved_json = json.dumps(inst.get("unresolved_placeholders") or [], ensure_ascii=False)
+        status_val = str(inst.get("status") or "B")[:1].upper()
+        version_val = float(inst.get("version") or 1.0)
+        role_val = inst.get("pims_role_applied") or "CONTROLLER"
+        pct_val = float(inst.get("completeness_pct") or 0.0)
+        md_val = inst.get("rendered_md_content") or ""
+        path_val = inst.get("office_file_path") or ""
+        sha_val = inst.get("office_file_sha256") or ""
+
+        if db_conn.is_db_available():
+            db_conn.execute_mutation(
+                """
+                INSERT INTO demo.core_templateinstance (
+                    template_id, document_id, org_profile_id, instance_code, version,
+                    status, pims_role_applied, resolved_variables, unresolved_placeholders,
+                    completeness_pct, rendered_md_content, office_file_path, office_file_sha256,
+                    last_audit_score, last_audit_verdict, last_audited_at, created_at, updated_at
+                ) VALUES (%s,%s,%s,%s,%s,%s,%s,%s::jsonb,%s::jsonb,%s,%s,%s,%s,%s,%s,%s,NOW(),NOW())
+                ON CONFLICT (instance_code) DO UPDATE SET
+                    template_id = EXCLUDED.template_id,
+                    document_id = COALESCE(EXCLUDED.document_id, demo.core_templateinstance.document_id),
+                    version = EXCLUDED.version,
+                    status = EXCLUDED.status,
+                    pims_role_applied = EXCLUDED.pims_role_applied,
+                    resolved_variables = EXCLUDED.resolved_variables,
+                    unresolved_placeholders = EXCLUDED.unresolved_placeholders,
+                    completeness_pct = EXCLUDED.completeness_pct,
+                    rendered_md_content = EXCLUDED.rendered_md_content,
+                    office_file_path = EXCLUDED.office_file_path,
+                    office_file_sha256 = EXCLUDED.office_file_sha256,
+                    last_audit_score = COALESCE(EXCLUDED.last_audit_score, demo.core_templateinstance.last_audit_score),
+                    last_audit_verdict = COALESCE(EXCLUDED.last_audit_verdict, demo.core_templateinstance.last_audit_verdict),
+                    last_audited_at = COALESCE(EXCLUDED.last_audited_at, demo.core_templateinstance.last_audited_at),
+                    updated_at = NOW();
+                """,
+                (
+                    inst.get("template_id"),
+                    inst.get("document_id"),
+                    inst.get("org_profile_id") or 1,
+                    code,
+                    version_val,
+                    status_val,
+                    role_val,
+                    resolved_json,
+                    unresolved_json,
+                    pct_val,
+                    md_val,
+                    path_val,
+                    sha_val,
+                    inst.get("last_audit_score"),
+                    inst.get("last_audit_verdict"),
+                    inst.get("last_audited_at"),
+                ),
+            )
+
         with _sqlite_conn() as conn:
             conn.execute(
                 """
@@ -360,15 +416,15 @@ class TemplateInstanceRepo:
                     inst.get("document_id"),
                     inst.get("org_profile_id") or 1,
                     code,
-                    float(inst.get("version") or 1.0),
-                    str(inst.get("status") or "B")[:1].upper(),
-                    inst.get("pims_role_applied") or "CONTROLLER",
-                    json.dumps(inst.get("resolved_variables") or {}, ensure_ascii=False),
-                    json.dumps(inst.get("unresolved_placeholders") or [], ensure_ascii=False),
-                    float(inst.get("completeness_pct") or 0.0),
-                    inst.get("rendered_md_content") or "",
-                    inst.get("office_file_path") or "",
-                    inst.get("office_file_sha256") or "",
+                    version_val,
+                    status_val,
+                    role_val,
+                    resolved_json,
+                    unresolved_json,
+                    pct_val,
+                    md_val,
+                    path_val,
+                    sha_val,
                     inst.get("last_audit_score"),
                     inst.get("last_audit_verdict"),
                     inst.get("last_audited_at"),
@@ -380,18 +436,30 @@ class TemplateInstanceRepo:
 
     @staticmethod
     def list_all() -> List[Dict[str, Any]]:
+        if db_conn.is_db_available():
+            rows = db_conn.execute_query("SELECT * FROM demo.core_templateinstance ORDER BY id ASC;")
+            if rows:
+                return rows
         with _sqlite_conn() as conn:
             rows = conn.execute("SELECT * FROM core_templateinstance ORDER BY id ASC;").fetchall()
             return [_parse_json_fields(dict(r), ["resolved_variables", "unresolved_placeholders"]) for r in rows]
 
     @staticmethod
     def get_by_id(instance_id: int) -> Optional[Dict[str, Any]]:
+        if db_conn.is_db_available():
+            rows = db_conn.execute_query("SELECT * FROM demo.core_templateinstance WHERE id = %s LIMIT 1;", (instance_id,))
+            if rows:
+                return rows[0]
         with _sqlite_conn() as conn:
             row = conn.execute("SELECT * FROM core_templateinstance WHERE id = ? LIMIT 1;", (instance_id,)).fetchone()
             return _parse_json_fields(dict(row), ["resolved_variables", "unresolved_placeholders"]) if row else None
 
     @staticmethod
     def get_by_code(code: str) -> Optional[Dict[str, Any]]:
+        if db_conn.is_db_available():
+            rows = db_conn.execute_query("SELECT * FROM demo.core_templateinstance WHERE instance_code = %s LIMIT 1;", (code,))
+            if rows:
+                return rows[0]
         with _sqlite_conn() as conn:
             row = conn.execute("SELECT * FROM core_templateinstance WHERE instance_code = ? LIMIT 1;", (code,)).fetchone()
             return _parse_json_fields(dict(row), ["resolved_variables", "unresolved_placeholders"]) if row else None

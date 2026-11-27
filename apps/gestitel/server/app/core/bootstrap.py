@@ -49,13 +49,14 @@ def seed_pims_templates_and_unsa() -> None:
     except Exception as e:
         print(f">>> Warning seeding UNSA OrgProfile: {e}")
 
-    # Seed the 9 existing docs/pims-unsa instances in status 'R' (never fake 'V')
+    # Seed the existing docs/pims-unsa instances only if DB has no instances yet
     try:
         unsa_dir = settings.PIMS_UNSA_DIR
-        if os.path.isdir(unsa_dir):
+        existing_instances = TemplateInstanceRepo.list_all()
+        if os.path.isdir(unsa_dir) and len(existing_instances) < 39:
             manifest = load_manifest(settings.PIMS_TEMPLATES_ROOT)
             by_slug = {t["slug"]: t for t in manifest.get("templates", [])}
-            existing_codes = {i.get("instance_code") for i in TemplateInstanceRepo.list_all()}
+            existing_codes = {i.get("instance_code") for i in existing_instances}
             for fname in sorted(os.listdir(unsa_dir)):
                 if not fname.endswith((".docx", ".xlsx")) or fname.startswith("~$"):
                     continue
@@ -81,7 +82,14 @@ def seed_pims_templates_and_unsa() -> None:
 
 
 def seed_canonical_unsa() -> None:
-    """Seeds the canonical UNSA consents and policies required for testing and audit."""
+    """Seeds canonical UNSA consents only when PostgreSQL has no consents yet."""
+    existing_consents = ConsentRepo.get_all()
+    if existing_consents:
+        docs = DocumentRepo.get_all()
+        if docs:
+            state.documents_db = docs
+        state.consents_db = existing_consents
+        return
     canonical_docs = [
         {"code": "POL-UNSA-BIEN-v2.0", "current_version": 2.0, "name": "Política de Tratamiento de Datos del Comedor Universitario", "category": "Política", "status": "V", "responsible": "Bienestar Universitario"},
         {"code": "AVISO-EMPLEO-v1.3", "current_version": 1.3, "name": "Aviso de Privacidad de la Bolsa de Trabajo y Egresados", "category": "Aviso", "status": "V", "responsible": "Bolsa de Trabajo"},
@@ -183,8 +191,8 @@ def seed_canonical_unsa() -> None:
 
 def sync_from_postgres() -> None:
     """Connects to PostgreSQL on startup and hydrates in-memory fallback stores."""
-    seed_pims_templates_and_unsa()
     db_conn.init_db_pool()
+    seed_pims_templates_and_unsa()
     if not db_conn.is_db_available():
         return
     print(">>> PostgreSQL connected! Synchronizing memory stores from database...")

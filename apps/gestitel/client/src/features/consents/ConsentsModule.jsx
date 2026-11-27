@@ -450,7 +450,7 @@ export default function ConsentsModule({
                         <div className="flex items-center justify-end gap-1.5">
                           {/* 1. Botón Copiloto IA */}
                           <a
-                            href={`http://localhost:7000/?chat=${encodeURIComponent(`Auditoría Forense PIMS: Evalúa la validez del consentimiento ${item.consent_code} del titular ${item.data_subject_name} (DNI: ${item.data_subject_id}). Proceso: ${item.purpose_category || 'PROC-UNSA-01'} con instrumento ${item.privacy_notice_version || 'AVISO-MATRICULA-v1.0'}. Emite dictamen técnico integral de conformidad con Ley N.° 29733 (Art. 12, 13, 18) e ISO/IEC 27701:2025 Cláusula 7.2.2, indicando score de cumplimiento, infracciones activas y medidas de remediación.`)}&consent=${item.consent_code}`}
+                            href={`${window.location.protocol}//${window.location.hostname}:7000/?chat=${encodeURIComponent(`Auditoría Forense PIMS: Evalúa la validez del consentimiento ${item.consent_code} del titular ${item.data_subject_name} (DNI: ${item.data_subject_id}). Proceso: ${item.purpose_category || 'PROC-UNSA-01'} con instrumento ${item.privacy_notice_version || 'AVISO-MATRICULA-v1.0'}. Emite dictamen técnico integral de conformidad con Ley N.° 29733 (Art. 12, 13, 18) e ISO/IEC 27701:2025 Cláusula 7.2.2, indicando score de cumplimiento, infracciones activas y medidas de remediación.`)}&consent=${item.consent_code}`}
                             target="audicode_workbench_window"
                             rel="noopener noreferrer"
                             className="inline-flex items-center gap-1.5 text-xs font-semibold text-sky-600 dark:text-sky-400 bg-sky-50 dark:bg-sky-950/40 border border-sky-200 dark:border-sky-800/60 px-2.5 py-1 rounded-md hover:bg-sky-100 dark:hover:bg-sky-900/50 transition-all cursor-pointer"
@@ -462,7 +462,7 @@ export default function ConsentsModule({
 
                           {/* 2. Botón Workbench */}
                           <a
-                            href={`http://localhost:7000/consents?id=${item.consent_code}&search=${item.consent_code}`}
+                            href={`${window.location.protocol}//${window.location.hostname}:7000/consents?id=${item.consent_code}&search=${item.consent_code}`}
                             target="audicode_workbench_window"
                             rel="noopener noreferrer"
                             className="inline-flex items-center gap-1 text-xs font-medium text-slate-600 dark:text-slate-300 bg-slate-100 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/60 px-2 py-1 rounded-md hover:bg-slate-200 dark:hover:bg-slate-700 transition-all cursor-pointer"

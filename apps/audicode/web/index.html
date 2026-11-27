@@ -4,11 +4,29 @@
   <meta charset="UTF-8">
   <title>AudiCode — Agente de Consentimiento PIMS (UNSA · ISO/IEC 27701:2025)</title>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link rel="stylesheet" href="/static/css/features/consent_app.css?v=20261104_pims_redesign_v2">
+  <script nonce="{{CSP_NONCE}}">
+    (function() {
+      try {
+        var p = new URLSearchParams(window.location.search);
+        var t = p.get("theme");
+        if (t === "dark" || t === "light") {
+          localStorage.setItem("pims_theme", t);
+        } else {
+          t = localStorage.getItem("pims_theme");
+        }
+        if (t === "dark") {
+          document.documentElement.dataset.theme = "dark";
+        } else {
+          delete document.documentElement.dataset.theme;
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="/static/css/features/consent_app.css?v=20261126_editorial_v6">
   <link rel="icon" type="image/png" href="/static/images/icon-192.png">
 </head>
 <body data-mode="consent">
   <div id="pims-root"></div>
-  <script type="module" nonce="{{CSP_NONCE}}" src="/static/js/features/consent/consent_app.js?v=20261104_pims_redesign_v2"></script>
+  <script type="module" nonce="{{CSP_NONCE}}" src="/static/js/features/consent/consent_app.js?v=20261126_editorial_v6"></script>
 </body>
 </html>

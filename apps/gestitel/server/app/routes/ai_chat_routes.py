@@ -28,6 +28,7 @@ async def ai_chat(req: Request):
     import json
 
     target_urls = [
+        "http://audicode:7000/api/v1/gestitel/chat",
         "http://172.19.0.1:7000/api/v1/gestitel/chat",
         "http://host.docker.internal:7000/api/v1/gestitel/chat",
         "http://localhost:7000/api/v1/gestitel/chat"
@@ -61,7 +62,8 @@ async def ai_chat(req: Request):
                 cons_match = re.search(r"(CONS-2026-UNSA-\d+)", reply_text)
                 if cons_match and "[Auditar en AudiCode Workbench]" not in reply_text:
                     c_code = cons_match.group(1)
-                    reply_text += f"\n\n[Auditar {c_code} en AudiCode Workbench](http://localhost:7000/?consent={c_code})"
+                    req_host = (req.headers.get("host") or "localhost:8000").split(":")[0]
+                    reply_text += f"\n\n[Auditar {c_code} en AudiCode Workbench](http://{req_host}:7000/?consent={c_code})"
 
                 return {"reply": reply_text, "tool_used": resp_data.get("tool_used")}
         except Exception:
@@ -74,6 +76,7 @@ async def get_ai_config():
     import urllib.request
     import json
     target_urls = [
+        "http://audicode:7000/api/ce/llm-config",
         "http://172.19.0.1:7000/api/ce/llm-config",
         "http://host.docker.internal:7000/api/ce/llm-config",
         "http://localhost:7000/api/ce/llm-config"
@@ -100,6 +103,7 @@ async def update_ai_config(req: Request):
     import json
     payload = json.dumps(data).encode("utf-8")
     target_urls = [
+        "http://audicode:7000/api/ce/llm-config",
         "http://172.19.0.1:7000/api/ce/llm-config",
         "http://host.docker.internal:7000/api/ce/llm-config",
         "http://localhost:7000/api/ce/llm-config"

@@ -266,7 +266,7 @@ export default function PimsTemplatesModule() {
                       Instanciar
                     </button>
                     <a
-                      href={`http://localhost:7000/?view=templates&slug=${encodeURIComponent(tpl.slug)}`}
+                      href={`${window.location.protocol}//${window.location.hostname}:7000/?view=templates&slug=${encodeURIComponent(tpl.slug)}`}
                       target="audicode_workbench_window"
                       rel="noopener noreferrer"
                       className="inline-flex items-center gap-1 text-xs text-sky-400 hover:text-sky-300"

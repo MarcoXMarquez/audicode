@@ -323,20 +323,20 @@ def check_r016_sobre_consentimiento(consent: Dict[str, Any], process: Optional[D
     proc_code = str((process or {}).get("code") or consent.get("process_code") or "").upper()
     legal_basis = str((process or {}).get("legal_basis") or consent.get("legal_basis") or "").lower()
 
-    # Procesos legales/contractuales que NO requieren consentimiento (ej. Matrícula, Selección Docente)
-    if "PROC-UNSA-01" in proc_code or "matricula" in proc_code.lower():
+    # Procesos legales/contractuales que NO requieren consentimiento (ej. Matrícula M1, RRHH S3, FUT S5)
+    if "PROC-UNSA-01" in proc_code or proc_code == "M1" or "matricula" in proc_code.lower():
         return Finding(
             rule_id="R-016",
             severity="WARNING",
-            message=f"Sobre-consentimiento detectado: El proceso '{proc_code}' (Matrícula) se ampara en Ley Universitaria 30220 / Relación contractual de servicio educativo; el consentimiento no es base legal adecuada ni requerida.",
+            message=f"Sobre-consentimiento detectado: El proceso '{proc_code}' (Académico / Matrícula) se ampara en Ley Universitaria 30220 / Relación contractual de servicio educativo; el consentimiento no es base legal adecuada ni requerida.",
             target_code=consent.get("consent_code"),
             details={"process_code": proc_code, "base_adecuada": "Obligación legal / Contrato"}
         )
-    if "PROC-UNSA-05" in proc_code or "docente" in proc_code.lower():
+    if "PROC-UNSA-05" in proc_code or proc_code in ("S3", "S5") or "docente" in proc_code.lower():
         return Finding(
             rule_id="R-016",
             severity="WARNING",
-            message=f"Sobre-consentimiento detectado: El proceso '{proc_code}' (Selección Docente) se ampara en relación contractual prelaboral/laboral.",
+            message=f"Sobre-consentimiento detectado: El proceso '{proc_code}' se ampara en obligación legal o relación contractual/laboral (Art. 14 Ley 29733).",
             target_code=consent.get("consent_code")
         )
     return None

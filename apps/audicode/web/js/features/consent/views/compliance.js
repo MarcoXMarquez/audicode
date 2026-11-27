@@ -15,12 +15,13 @@ export function renderComplianceView(container) {
   };
 
   const processesList = [
-    { code: "PROC-UNSA-01", label: "Matrícula" },
-    { code: "PROC-UNSA-02", label: "Comedor" },
-    { code: "PROC-UNSA-03", label: "Empleo" },
-    { code: "PROC-UNSA-04", label: "Biblioteca" },
-    { code: "PROC-UNSA-05", label: "Docente" },
-    { code: "PROC-UNSA-06", label: "CEPRUNSA" }
+    { code: "E6", label: "Convenios" },
+    { code: "M1", label: "Académico" },
+    { code: "M2", label: "Bienestar" },
+    { code: "M3", label: "Investig." },
+    { code: "M4", label: "INFOUNSA" },
+    { code: "S3", label: "RRHH" },
+    { code: "S5", label: "FUT / TI" }
   ];
 
   const priorityFindings = state.findings.filter(f =>
@@ -29,31 +30,26 @@ export function renderComplianceView(container) {
 
   container.innerHTML = `
     <div class="pims-dashboard-grid">
-      <div class="pims-kpi-row" style="margin-bottom:0;">
-        <div class="pims-kpi-card" style="border-top:3px solid #38bdf8;">
-          <div class="pims-kpi-label">ÍNDICE DE CUMPLIMIENTO PIMS</div>
-          <div class="pims-kpi-val" style="color:#38bdf8;">${summary.compliance_score}<span style="font-size:16px;color:#94a3b8;">/100</span></div>
-          <div class="pims-kpi-sub">ISO/IEC 27701:2025 · Dictamen: OBSERVADO</div>
+      <div class="pims-kpi-grid">
+        <div class="pims-kpi-card">
+          <div class="pims-kpi-label">Índice de cumplimiento PIMS</div>
+          <div class="pims-kpi-val">${summary.compliance_score}<span class="pims-kpi-unit">/100</span></div>
+          <div class="pims-kpi-sub">ISO/IEC 27701:2025 · Ley N.° 29733</div>
         </div>
-        <div class="pims-kpi-card" style="border-top:3px solid #10b981;">
-          <div class="pims-kpi-label">CONSENTIMIENTOS EVALUADOS</div>
-          <div class="pims-kpi-val" style="color:#10b981;">${summary.total_consents}</div>
-          <div class="pims-kpi-sub">69 Otorgados · 3 No Otorgados · 3 Revocados · 1 Exp</div>
+        <div class="pims-kpi-card">
+          <div class="pims-kpi-label">Consentimientos evaluados</div>
+          <div class="pims-kpi-val">${summary.total_consents}</div>
+          <div class="pims-kpi-sub">Base UNSA sincronizada con GESTITEL</div>
         </div>
-        <div class="pims-kpi-card" style="border-top:3px solid #f59e0b;">
-          <div class="pims-kpi-label">HALLAZGOS ACTIVOS EN PADRÓN</div>
-          <div class="pims-kpi-val" style="color:#f59e0b;">${summary.total_findings}</div>
-          <div class="pims-kpi-sub">31 Severidad Alta/Error · 18 Advertencia</div>
+        <div class="pims-kpi-card">
+          <div class="pims-kpi-label">Hallazgos activos</div>
+          <div class="pims-kpi-val danger">${summary.total_findings}</div>
+          <div class="pims-kpi-sub">${summary.blocked_count} bloqueos · Audit-on-Write (${summary.avg_gate_latency_ms || 11.3} ms)</div>
         </div>
-        <div class="pims-kpi-card" style="border-top:3px solid #ef4444;">
-          <div class="pims-kpi-label">COMPUERTA AUDIT-ON-WRITE</div>
-          <div class="pims-kpi-val" style="color:#ef4444;">${summary.blocked_count} <span style="font-size:13px;color:#cbd5e1;">Bloqueos</span></div>
-          <div class="pims-kpi-sub">Latencia prom: ${summary.avg_gate_latency_ms || 11.3} ms en PostgreSQL</div>
-        </div>
-        <div class="pims-kpi-card" style="border-top:3px solid #a855f7;">
-          <div class="pims-kpi-label">EVIDENCIAS CRIPTOGRÁFICAS</div>
-          <div class="pims-kpi-val" style="color:#c084fc;">${summary.total_consents - summary.without_valid_hash}<span style="font-size:16px;color:#94a3b8;">/${summary.total_consents}</span></div>
-          <div class="pims-kpi-sub">Hashes SHA-256 íntegros · 6 observadas</div>
+        <div class="pims-kpi-card">
+          <div class="pims-kpi-label">Evidencias SHA-256</div>
+          <div class="pims-kpi-val">${summary.total_consents - summary.without_valid_hash}<span class="pims-kpi-unit">/${summary.total_consents}</span></div>
+          <div class="pims-kpi-sub">${summary.without_valid_hash} evidencias por subsanar</div>
         </div>
       </div>
 
@@ -63,33 +59,44 @@ export function renderComplianceView(container) {
             <div>
               <div class="pims-card-title">
                 ${svgIcon("scale")}
-                <span>Matriz Forense de Reglas Determinísticas × Proceso Universitario</span>
+                <span>Matriz Forense de Reglas × Proceso UNSA</span>
               </div>
               <div class="pims-card-subtitle">
-                Distribución cruzada de los 49 hallazgos sobre los 6 macroprocesos de la UNSA (Clic en cualquier celda para filtrar en la Bandeja)
+                ${state.complianceShowAllRules ? "Mostrando las 26 reglas del motor PIMS." : "Mostrando solo reglas con hallazgos activos (clic en una celda para auditar)."}
               </div>
             </div>
-            <button id="btn-goto-findings" class="pims-btn pims-btn-secondary" style="padding:6px 12px;font-size:12px;display:flex;align-items:center;gap:6px;">
-              ${svgIcon("alertTriangle")}
-              <span>Abrir Bandeja</span>
-            </button>
+            <div class="pims-card-actions">
+              <button id="btn-toggle-all-rules" class="pims-btn pims-btn-ghost pims-btn-sm">
+                ${state.complianceShowAllRules ? "Solo con hallazgos" : "Ver las 26 reglas"}
+              </button>
+              <button id="btn-goto-findings" class="pims-btn pims-btn-secondary pims-btn-sm">
+                ${svgIcon("alertTriangle")}
+                <span>Abrir Bandeja</span>
+              </button>
+            </div>
           </div>
 
           <div class="pims-matrix-wrapper">
             <table class="pims-matrix-table">
               <thead>
                 <tr>
-                  <th style="width:260px;">REGLA DETERMINÍSTICA (R-001 ... R-018)</th>
-                  ${processesList.map(p => `<th style="text-align:center;">${p.code}<br><span style="font-size:10px;text-transform:none;color:#94a3b8;">${p.label}</span></th>`).join("")}
-                  <th style="text-align:center;background:rgba(15,23,42,0.9);">TOTAL</th>
+                  <th>Regla determinística</th>
+                  ${processesList.map(p => `<th><span class="pims-matrix-proc-code">${p.code}</span><span class="pims-matrix-proc-label">${p.label}</span></th>`).join("")}
+                  <th class="pims-matrix-total">Total</th>
                 </tr>
               </thead>
               <tbody>
-                ${RULE_GROUPS.map(grp => `
+                ${RULE_GROUPS.map(grp => {
+                  const visibleRules = grp.rules.filter(ruleId => {
+                    if (state.complianceShowAllRules) return true;
+                    return state.findings.some(f => f.rule_id === ruleId);
+                  });
+                  if (visibleRules.length === 0) return "";
+                  return `
                   <tr class="pims-matrix-group-row">
-                    <td colspan="8">${grp.name.toUpperCase()}</td>
+                    <td colspan="9">${grp.name.toUpperCase()}</td>
                   </tr>
-                  ${grp.rules.map(ruleId => {
+                  ${visibleRules.map(ruleId => {
                     const meta = RULES_METADATA[ruleId] || { name: ruleId, severity: "WARNING" };
                     let rowTotal = 0;
                     const cellsHtml = processesList.map(proc => {
@@ -98,7 +105,7 @@ export function renderComplianceView(container) {
                       ).length;
                       rowTotal += count;
                       if (count === 0) {
-                        return `<td class="pims-matrix-cell" data-rule="${ruleId}" data-proc="${proc.code}"><span class="pims-cell-badge none">-</span></td>`;
+                        return `<td class="pims-matrix-cell" data-rule="${ruleId}" data-proc="${proc.code}"><span class="pims-cell-badge none">·</span></td>`;
                       }
                       const badgeCls = (meta.severity === "ERROR" || meta.severity === "CRITICAL") ? "error" : "warning";
                       return `<td class="pims-matrix-cell" data-rule="${ruleId}" data-proc="${proc.code}" title="${count} hallazgo(s) de ${ruleId} en ${proc.code}. Clic para auditar en bandeja.">
@@ -110,17 +117,17 @@ export function renderComplianceView(container) {
                     return `
                       <tr>
                         <td class="pims-matrix-rule-cell" title="${meta.desc}">
-                          <span style="color:#60a5fa;">${ruleId}</span>
-                          <span style="font-size:11px;color:#cbd5e1;margin-left:6px;">${meta.name}</span>
+                          <span class="pims-rule-id">${ruleId}</span><span>${meta.name}</span>
                         </td>
                         ${cellsHtml}
-                        <td class="pims-matrix-cell" data-rule="${ruleId}" data-proc="all" style="font-weight:700;">
-                          <span class="pims-cell-badge ${totalCls}">${rowTotal}</span>
+                        <td class="pims-matrix-cell pims-matrix-total" data-rule="${ruleId}" data-proc="all">
+                          <span class="pims-cell-badge ${totalCls}">${rowTotal === 0 ? "·" : rowTotal}</span>
                         </td>
                       </tr>
                     `;
                   }).join("")}
-                `).join("")}
+                `;
+                }).join("")}
               </tbody>
             </table>
           </div>
@@ -139,7 +146,7 @@ export function renderComplianceView(container) {
 
           <div class="pims-queue-list">
             ${priorityFindings.length === 0 ?
-              `<div style="color:#64748b;font-size:12px;padding:20px;text-align:center;">No hay hallazgos críticos pendientes.</div>` :
+              `<div class="pims-empty-state">No hay hallazgos críticos pendientes.</div>` :
               priorityFindings.map(f => {
                 const meta = RULES_METADATA[f.rule_id] || { name: f.rule_id };
                 return `
@@ -151,7 +158,7 @@ export function renderComplianceView(container) {
                     <div class="pims-queue-msg">${f.message}</div>
                     <div class="pims-queue-footer">
                       <span>${f.data_subject_name || "Titular UNSA"}</span>
-                      <button class="pims-btn pims-btn-secondary btn-review-queue" data-code="${f.consent_code}" style="padding:2px 8px;font-size:11px;">Revisar</button>
+                      <button class="pims-btn pims-btn-secondary pims-btn-sm btn-review-queue" data-code="${f.consent_code}">Revisar</button>
                     </div>
                   </div>
                 `;
@@ -161,51 +168,57 @@ export function renderComplianceView(container) {
         </div>
       </div>
 
-      <div class="pims-card">
-        <div class="pims-card-header">
-          <div>
-            <div class="pims-card-title">
-              ${svgIcon("activity")}
-              <span>Bitácora de Auditoría en Tiempo Real (Historial Persistente)</span>
-            </div>
-            <div class="pims-card-subtitle">Eventos interceptados por la compuerta Audit-on-Write y sincronizados con PostgreSQL</div>
+      <details class="pims-details-box">
+        <summary class="pims-details-summary">
+          <span class="pims-card-actions">
+            ${svgIcon("activity")}
+            <span>Bitácora de Auditoría en Tiempo Real (${state.recentHistory.length} eventos recientes)</span>
+          </span>
+          <span class="pims-details-hint">Clic para expandir</span>
+        </summary>
+        <div class="pims-details-body">
+          <div class="pims-details-actions">
+            <button id="btn-refresh-history" class="pims-btn pims-btn-secondary pims-btn-sm">
+              ${svgIcon("refresh")}
+              <span>Actualizar</span>
+            </button>
           </div>
-          <button id="btn-refresh-history" class="pims-btn pims-btn-secondary" style="padding:6px 10px;font-size:12px;display:flex;align-items:center;gap:6px;">
-            ${svgIcon("refresh")}
-            <span>Actualizar</span>
-          </button>
+          <div class="pims-activity-table-wrap">
+            <table class="pims-activity-table">
+              <thead>
+                <tr>
+                  <th>Fecha / hora</th>
+                  <th>Consentimiento</th>
+                  <th>Actor</th>
+                  <th>Acción registrada</th>
+                  <th>Dictamen de auditoría y telemetría forense</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${state.recentHistory.length === 0 ?
+                  `<tr><td colspan="5" class="pims-td-empty">No hay eventos registrados en la bitácora aún.</td></tr>` :
+                  state.recentHistory.map(h => `
+                    <tr>
+                      <td class="pims-font-mono">${h.timestamp}</td>
+                      <td class="pims-font-mono">${h.consent_code}</td>
+                      <td><span class="pims-badge pims-badge-neutral">${h.actor}</span></td>
+                      <td><span class="pims-badge ${h.action.includes('bloqueado') || h.action.includes(':N') ? 'pims-badge-danger' : 'pims-badge-success'}">${h.action}</span></td>
+                      <td>${h.details || "Operación regular conforme."}</td>
+                    </tr>
+                  `).join("")
+                }
+              </tbody>
+            </table>
+          </div>
         </div>
-
-        <div style="overflow-x:auto;">
-          <table class="pims-activity-table">
-            <thead>
-              <tr>
-                <th style="width:160px;">FECHA / HORA</th>
-                <th style="width:160px;">CONSENTIMIENTO</th>
-                <th style="width:140px;">ACTOR</th>
-                <th style="width:150px;">ACCIÓN REGISTRADA</th>
-                <th>DICTAMEN DE AUDITORÍA Y TELEMETRÍA FORENSE</th>
-              </tr>
-            </thead>
-            <tbody>
-              ${state.recentHistory.length === 0 ?
-                `<tr><td colspan="5" style="text-align:center;padding:24px;color:#64748b;">No hay eventos registrados en la bitácora aún.</td></tr>` :
-                state.recentHistory.map(h => `
-                  <tr>
-                    <td style="font-family:var(--pims-font-mono);font-size:11px;color:#94a3b8;">${h.timestamp}</td>
-                    <td><span class="pims-font-mono" style="color:#60a5fa;font-weight:600;">${h.consent_code}</span></td>
-                    <td><span class="pims-badge" style="background:#1e293b;color:#cbd5e1;">${h.actor}</span></td>
-                    <td><span class="pims-badge ${h.action.includes('bloqueado') || h.action.includes(':N') ? 'pims-badge-danger' : 'pims-badge-success'}">${h.action}</span></td>
-                    <td style="font-size:12px;color:#cbd5e1;">${h.details || "Operación regular conforme."}</td>
-                  </tr>
-                `).join("")
-              }
-            </tbody>
-          </table>
-        </div>
-      </div>
+      </details>
     </div>
   `;
+
+  document.getElementById("btn-toggle-all-rules")?.addEventListener("click", () => {
+    state.complianceShowAllRules = !state.complianceShowAllRules;
+    hooks.renderView();
+  });
 
   document.getElementById("btn-goto-findings")?.addEventListener("click", () => {
     state.currentView = "findings";

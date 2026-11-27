@@ -34,33 +34,34 @@ export function renderFindingsView(container) {
     <div class="pims-findings-layout">
       <div class="pims-findings-col">
         <div class="pims-findings-list-header">
-          <div style="display:flex;align-items:center;justify-content:space-between;">
+          <div class="pims-findings-head-row">
             <span class="pims-eyebrow">HALLAZGOS (${filtered.length}/${state.findings.length})</span>
-            <button id="btn-trigger-run" class="pims-btn pims-btn-secondary pims-btn-sm" title="Re-evaluar las 18 reglas sobre todo el padrón">
+            <button id="btn-trigger-run" class="pims-btn pims-btn-secondary pims-btn-sm" title="Re-evaluar las 26 reglas sobre todo el padrón">
               ${svgIcon("refresh")} Corrida
             </button>
           </div>
           <input type="text" id="finding-search-input" class="pims-input" placeholder="Buscar por código, titular, DNI..." value="${state.findingsFilter.query}" />
-          <div style="display:grid;grid-template-columns:1fr 1fr;gap:var(--sp-2);">
-            <select id="finding-rule-select" class="pims-select">
+          <div class="pims-findings-filter-grid">
+            <select id="finding-rule-select" class="pims-select pims-select--sm">
               <option value="all">Todas las Reglas</option>
               ${Object.keys(RULES_METADATA).map(r => `<option value="${r}" ${ruleF === r ? 'selected' : ''}>${r}</option>`).join("")}
             </select>
-            <select id="finding-proc-select" class="pims-select">
+            <select id="finding-proc-select" class="pims-select pims-select--sm">
               <option value="all">Todos los Procesos</option>
-              <option value="PROC-UNSA-01" ${procF === 'PROC-UNSA-01' ? 'selected' : ''}>PROC-01 Matrícula</option>
-              <option value="PROC-UNSA-02" ${procF === 'PROC-UNSA-02' ? 'selected' : ''}>PROC-02 Comedor</option>
-              <option value="PROC-UNSA-03" ${procF === 'PROC-UNSA-03' ? 'selected' : ''}>PROC-03 Empleo</option>
-              <option value="PROC-UNSA-04" ${procF === 'PROC-UNSA-04' ? 'selected' : ''}>PROC-04 Biblioteca</option>
-              <option value="PROC-UNSA-05" ${procF === 'PROC-UNSA-05' ? 'selected' : ''}>PROC-05 Docente</option>
-              <option value="PROC-UNSA-06" ${procF === 'PROC-UNSA-06' ? 'selected' : ''}>PROC-06 CEPRUNSA</option>
+              <option value="E6" ${procF === 'E6' ? 'selected' : ''}>E6 Convenios</option>
+              <option value="M1" ${procF === 'M1' ? 'selected' : ''}>M1 Académico</option>
+              <option value="M2" ${procF === 'M2' ? 'selected' : ''}>M2 Bienestar</option>
+              <option value="M3" ${procF === 'M3' ? 'selected' : ''}>M3 Investig.</option>
+              <option value="M4" ${procF === 'M4' ? 'selected' : ''}>M4 INFOUNSA</option>
+              <option value="S3" ${procF === 'S3' ? 'selected' : ''}>S3 RRHH</option>
+              <option value="S5" ${procF === 'S5' ? 'selected' : ''}>S5 FUT / TI</option>
             </select>
           </div>
         </div>
 
         <div class="pims-findings-list-body">
           ${filtered.length === 0 ?
-            `<div style="padding:var(--sp-6);color:var(--text-3);font-size:var(--fs-sm);text-align:center;">No se hallaron discrepancias con los filtros actuales.</div>` :
+            `<div class="pims-empty-state">No se hallaron discrepancias con los filtros actuales.</div>` :
             filtered.map(f => {
               const isActive = selected && selected.consent_code === f.consent_code && selected.rule_id === f.rule_id;
               const sevClass = (f.severity === "ERROR" || f.severity === "CRITICAL") ? "error" : "warning";
@@ -85,7 +86,7 @@ export function renderFindingsView(container) {
 
       <div class="pims-findings-col">
         ${!selected ?
-          `<div style="padding:var(--sp-8);text-align:center;color:var(--text-3);">Selecciona un hallazgo para inspeccionar el dictamen forense.</div>` :
+          `<div class="pims-empty-state">Selecciona un hallazgo para inspeccionar el dictamen forense.</div>` :
           `
           <div class="pims-finding-detail-pane">
             <div class="pims-finding-header">
@@ -123,11 +124,11 @@ export function renderFindingsView(container) {
                 </div>
                 <div>
                   <div class="pims-field-label">Correo Institucional:</div>
-                  <div class="pims-field-value" style="color:var(--text-2);">${consentData ? consentData.email : "--"}</div>
+                  <div class="pims-field-value pims-field-value--muted">${consentData ? consentData.email : "--"}</div>
                 </div>
                 <div>
                   <div class="pims-field-label">Macroproceso Vinculado:</div>
-                  <div class="pims-field-value" style="color:var(--text-2);">${getFindingProcessCode(selected)} · ${consentData ? (consentData.purpose_category || "") : ""}</div>
+                  <div class="pims-field-value pims-field-value--muted">${getFindingProcessCode(selected)} · ${consentData ? (consentData.purpose_category || "") : ""}</div>
                 </div>
                 <div>
                   <div class="pims-field-label">Versión de Aviso / Política:</div>
@@ -135,17 +136,17 @@ export function renderFindingsView(container) {
                 </div>
               </div>
 
-              <div style="border-top:1px solid var(--border-subtle);padding-top:var(--sp-2);">
+              <div class="pims-expediente-row">
                 <div class="pims-field-label">Finalidad Declarada:</div>
-                <div style="color:var(--text-2);margin-top:2px;font-style:italic;font-size:var(--fs-sm);">"${consentData ? consentData.purpose : "--"}"</div>
+                <div class="pims-field-value--italic">"${consentData ? consentData.purpose : "--"}"</div>
               </div>
 
-              <div style="border-top:1px solid var(--border-subtle);padding-top:var(--sp-3);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:var(--sp-2);">
+              <div class="pims-expediente-actions">
                 <button class="pims-btn pims-btn-secondary pims-btn-sm" data-action="ask-copilot-finding" data-rule="${selected.rule_id || selected.rule_code}" data-consent="${selected.consent_code}">
                   ${svgIcon("shield")}
                   <span>Pedir Dictamen al Copiloto</span>
                 </button>
-                <a href="http://localhost:8000/consents?id=${selected.consent_code}&search=${selected.consent_code}" target="gestitel_pims_window" class="pims-btn pims-btn-ghost pims-btn-sm">
+                <a href="${window.location.protocol}//${window.location.hostname}:8000/consents?id=${selected.consent_code}&search=${selected.consent_code}" target="gestitel_pims_window" class="pims-btn pims-btn-ghost pims-btn-sm">
                   ${svgIcon("externalLink")}
                   <span>Ver expediente en GESTITEL (:8000)</span>
                 </a>
@@ -156,7 +157,7 @@ export function renderFindingsView(container) {
               <div class="pims-callout__title">Detalle del Dictamen Forense</div>
               <div class="pims-callout__body">${selected.message}</div>
               ${selected.details ? `
-                <div class="pims-codeblock" style="margin-top:var(--sp-2);max-height:160px;">${JSON.stringify(selected.details, null, 2)}</div>
+                <div class="pims-codeblock pims-codeblock--compact">${JSON.stringify(selected.details, null, 2)}</div>
               ` : ""}
             </div>
           </div>
@@ -165,40 +166,40 @@ export function renderFindingsView(container) {
 
       <div class="pims-findings-col">
         ${!selected ?
-          `<div style="padding:var(--sp-8);text-align:center;color:var(--text-3);">Sin selección</div>` :
+          `<div class="pims-empty-state">Sin selección</div>` :
           `
           <div class="pims-remediation-box">
-            <div class="pims-eyebrow" style="border-bottom:1px solid var(--border-subtle);padding-bottom:var(--sp-2);">
+            <div class="pims-eyebrow">
               EVIDENCIA CRIPTOGRÁFICA Y REMEDIACIÓN
             </div>
 
-            <div class="pims-card" style="padding:var(--sp-3);display:flex;flex-direction:column;gap:var(--sp-2);">
-              <div style="display:flex;align-items:center;justify-content:space-between;">
+            <div class="pims-remediation-section">
+              <div class="pims-findings-head-row">
                 <span class="pims-field-label">Hash SHA-256 de Captura:</span>
                 <span class="pims-badge ${consentData && consentData.evidence_hash && consentData.evidence_hash.length === 64 ? 'pims-badge-success' : 'pims-badge-danger'}">
                   ${consentData && consentData.evidence_hash && consentData.evidence_hash.length === 64 ? "VÁLIDO" : "NO CONFORME"}
                 </span>
               </div>
-              <div class="pims-codeblock pims-font-mono" style="font-size:var(--fs-2xs);padding:var(--sp-2);word-break:break-all;">
+              <div class="pims-codeblock pims-codeblock--xs pims-font-mono">
                 ${consentData ? (consentData.evidence_hash || "Ausente (Infracción R-004)") : "--"}
               </div>
-              <div style="display:flex;justify-content:space-between;font-size:var(--fs-2xs);color:var(--text-3);">
-                <span>IP: <span class="pims-font-mono" style="color:var(--text-2);">${consentData?.ip_address || "--"}</span></span>
-                <span>Método: <span class="pims-font-mono" style="color:var(--text-2);">${consentData?.capture_method || "--"}</span></span>
+              <div class="pims-remediation-meta">
+                <span>IP: <span class="pims-font-mono">${consentData?.ip_address || "--"}</span></span>
+                <span>Método: <span class="pims-font-mono">${consentData?.capture_method || "--"}</span></span>
               </div>
             </div>
 
-            <div class="pims-card" style="padding:var(--sp-4);display:flex;flex-direction:column;gap:var(--sp-3);">
+            <div class="pims-remediation-section">
               <div>
-                <div style="font-size:var(--fs-sm);font-weight:600;color:var(--info);">Acción Correctiva de Auditoría</div>
-                <div style="font-size:var(--fs-xs);color:var(--text-3);margin-top:2px;">
+                <div class="pims-remediation-title">Acción Correctiva de Auditoría</div>
+                <div class="pims-remediation-desc">
                   Cualquier mutación ejecutará la compuerta determinística Audit-on-Write y se sincronizará automáticamente con GESTITEL PostgreSQL.
                 </div>
               </div>
 
               <div>
-                <label class="pims-field-label" style="display:block;margin-bottom:var(--sp-1);">Nuevo Estado del Titular:</label>
-                <select id="remediation-status-select" class="pims-select" style="width:100%;">
+                <label class="pims-field-label pims-form-label-block">Nuevo Estado del Titular:</label>
+                <select id="remediation-status-select" class="pims-select">
                   <option value="O" ${consentData && consentData.status === "O" ? "selected" : ""}>Otorgado (O) — Autorizar tratamiento</option>
                   <option value="N" ${consentData && consentData.status === "N" ? "selected" : ""}>No Otorgado (N) — Bloquear tratamiento</option>
                   <option value="R" ${consentData && consentData.status === "R" ? "selected" : ""}>Revocado (R) — Oposición o retiro</option>
@@ -206,25 +207,16 @@ export function renderFindingsView(container) {
               </div>
 
               <div>
-                <label class="pims-field-label" style="display:block;margin-bottom:var(--sp-1);">Motivo y Dictamen del Auditor:</label>
-                <input type="text" id="remediation-reason-input" class="pims-input" value="Rectificación forense según ${selected.rule_id}" style="width:100%;" />
+                <label class="pims-field-label pims-form-label-block">Motivo y Dictamen del Auditor:</label>
+                <input type="text" id="remediation-reason-input" class="pims-input" value="Rectificación forense según ${selected.rule_id}" />
               </div>
 
-              <button id="btn-apply-remediation" class="pims-btn pims-btn-primary" style="width:100%;justify-content:center;">
+              <button id="btn-apply-remediation" class="pims-btn pims-btn-primary pims-btn-full">
                 ${svgIcon("shield")}
                 <span>Aplicar Corrección con Audit Gate</span>
               </button>
 
-              <div style="display:flex;justify-content:center;gap:var(--sp-2);margin-top:var(--sp-1);flex-wrap:wrap;align-items:center;">
-                <button class="pims-btn pims-btn-ghost pims-btn-sm" data-action="ask-copilot-finding" data-rule="${selected.rule_id || selected.rule_code}" data-consent="${selected.consent_code}">
-                  ${svgIcon("shield")} <span>Explicar con Copiloto</span>
-                </button>
-                <a href="http://localhost:8000/consents?id=${selected.consent_code}&search=${selected.consent_code}" target="gestitel_pims_window" class="pims-btn pims-btn-ghost pims-btn-sm">
-                  ${svgIcon("externalLink")} <span>Abrir registro en GESTITEL (:8000)</span>
-                </a>
-              </div>
-
-              <div id="remediation-gate-result" style="display:none;"></div>
+              <div id="remediation-gate-result" class="is-hidden"></div>
             </div>
           </div>
         `}
@@ -302,14 +294,14 @@ export function renderFindingsView(container) {
       await fetchRecentHistory();
 
       if (resultDiv) {
-        resultDiv.style.display = "block";
+        resultDiv.classList.remove("is-hidden");
         const verdict = data.verdict || {};
         const isBlocked = verdict.status === "BLOQUEADO";
         resultDiv.innerHTML = `
-          <div style="background:${isBlocked ? 'rgba(239,68,68,0.15)' : 'rgba(16,185,129,0.15)'};border:1px solid ${isBlocked ? '#ef4444' : '#10b981'};border-radius:6px;padding:10px;font-size:11px;display:flex;flex-direction:column;gap:4px;">
-            <div style="font-weight:700;color:${isBlocked ? '#f87171' : '#34d399'};">Dictamen: ${verdict.status || "ACTUALIZADO"}</div>
-            <div style="color:#cbd5e1;">Score: ${verdict.score || 100}/100 · Latencia: ${verdict.elapsed_ms || "< 5"} ms</div>
-            <div style="color:#94a3b8;font-size:10px;">${verdict.summary || "Sincronizado con PostgreSQL gestitel_db."}</div>
+          <div class="pims-verdict-box ${isBlocked ? 'is-blocked' : 'is-success'}">
+            <div class="pims-verdict-title">Dictamen: ${verdict.status || "ACTUALIZADO"}</div>
+            <div class="pims-verdict-meta">Score: ${verdict.score || 100}/100 · Latencia: ${verdict.elapsed_ms || "< 5"} ms</div>
+            <div class="pims-verdict-summary">${verdict.summary || "Sincronizado con PostgreSQL gestitel_db."}</div>
           </div>
         `;
       }

@@ -51,9 +51,10 @@ services:
     environment:
       APP_BIND: 0.0.0.0
       APP_PORT: 7000
-      AUTH_ENABLED: "false"
+      AUTH_ENABLED: "true"
+      AUDICODE_SETUP_ALLOW_PRIVATE: "true"
       GESTITEL_API_URL: http://gestitel:8000
-      DATABASE_URL: postgresql://gestitel:gestitel_password@postgres:5432/gestitel_db
+      GESTITEL_DATABASE_URL: postgresql://gestitel:gestitel_password@postgres:5432/gestitel_db
       PIMS_TEMPLATES_ROOT: /app/templates/iso-27701-2025
       PIMS_UNSA_DIR: /app/docs/pims-unsa
     ports:

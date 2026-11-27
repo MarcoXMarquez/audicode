@@ -1,59 +1,12 @@
 /** View 5: Comparative Document Viewer for Privacy Notices (Ley 29733 Art. 18) and DPAs (ISO 27701 7.2.7). */
 
 import { svgIcon } from "../icons.js";
+import { renderCleanMarkdown } from "../markdown.js";
 import { state } from "../state.js";
 
 function formatDocumentMarkdown(text) {
-  if (!text) return '<p class="pims-doc-p" style="color:#64748b;font-style:italic;">Texto normativo no disponible en catálogo.</p>';
-  const lines = text.split('\n');
-  const out = [];
-
-  for (const rawLine of lines) {
-    let line = rawLine.trim();
-    if (!line) continue;
-
-    line = line.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
-    line = line.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
-    line = line.replace(/`([^`]+)`/g, '<code class="pims-code-inline">$1</code>');
-
-    if (line.startsWith("### ")) {
-      out.push(`<h4 class="pims-doc-h3">${line.substring(4)}</h4>`);
-    } else if (line.startsWith("## ")) {
-      out.push(`<h3 class="pims-doc-h2">${line.substring(3)}</h3>`);
-    } else if (line.startsWith("# ")) {
-      out.push(`<div style="margin-bottom:10px;"><span class="pims-doc-h1">${line.substring(2)}</span></div>`);
-    } else {
-      const clauseMatch = line.match(/^(\d+)\.\s+([^:]+):(?:\s*(.*))?$/);
-      if (clauseMatch) {
-        const num = clauseMatch[1];
-        const title = clauseMatch[2].trim();
-        const body = (clauseMatch[3] || "").trim();
-        out.push(
-          `<div class="pims-doc-clause-card">` +
-            `<div class="pims-doc-clause-badge">${num}</div>` +
-            `<div class="pims-doc-clause-body">` +
-              `<strong class="pims-doc-clause-title">${title}:</strong> ` +
-              `<span class="pims-doc-clause-text">${body}</span>` +
-            `</div>` +
-          `</div>`
-        );
-      } else {
-        const simpleNumbered = line.match(/^(\d+)\.\s+(.*)$/);
-        if (simpleNumbered) {
-          out.push(
-            `<div class="pims-doc-clause-card">` +
-              `<div class="pims-doc-clause-badge">${simpleNumbered[1]}</div>` +
-              `<div class="pims-doc-clause-body"><span class="pims-doc-clause-text">${simpleNumbered[2]}</span></div>` +
-            `</div>`
-          );
-        } else {
-          out.push(`<p class="pims-doc-p">${line}</p>`);
-        }
-      }
-    }
-  }
-
-  return `<div class="pims-doc-markdown-container">${out.join("")}</div>`;
+  if (!text) return '<p class="pims-empty-state">Texto normativo no disponible en catálogo.</p>';
+  return renderCleanMarkdown(text, { highlightPlaceholders: false, containerClass: "pims-doc-markdown-container pims-tpl-md pims-prose" });
 }
 
 export function renderDocumentsView(container) {
@@ -215,16 +168,10 @@ export function renderDocumentsView(container) {
   const compliesCount = checklist.filter(item => item.match).length;
 
   container.innerHTML = `
-    <div class="pims-toolbar" style="margin-bottom:var(--sp-4);justify-content:space-between;">
-      <div>
-        <h2 style="font-size:var(--fs-lg);font-weight:600;margin:0 0 2px 0;color:var(--text-1);">Visor Forense Comparativo Side-by-Side (Avisos de Privacidad & DPAs)</h2>
-        <p style="font-size:var(--fs-xs);color:var(--text-3);margin:0;">
-          Inspección textual directa del instrumento normativo frente a la matriz de verificación de Ley N.° 29733 (Art. 18) e ISO/IEC 27701:2025 Cláusula 7.2.7.
-        </p>
-      </div>
-      <div style="display:flex;align-items:center;gap:var(--sp-2);">
-        <label style="font-size:var(--fs-xs);color:var(--text-3);white-space:nowrap;">Documento:</label>
-        <select id="doc-selector" class="pims-select" style="min-width:240px;">
+    <div class="pims-toolbar pims-doc-toolbar">
+      <div class="pims-doc-toolbar-select">
+        <label class="pims-doc-toolbar-label" for="doc-selector">Documento:</label>
+        <select id="doc-selector" class="pims-select pims-select--wide">
           ${state.documents.map(d => `<option value="${d.code}" ${d.code === doc.code ? "selected" : ""}>${d.code} (${d.category || "DOC"})</option>`).join("")}
         </select>
       </div>
@@ -232,17 +179,17 @@ export function renderDocumentsView(container) {
 
     <div class="pims-doc-comparative-layout">
       <div class="pims-doc-panel">
-        <div style="padding:var(--sp-3) var(--sp-4);border-bottom:1px solid var(--border-subtle);background:var(--surface-1);display:flex;align-items:center;justify-content:space-between;gap:var(--sp-2);">
-          <div style="min-width:0;">
-            <div style="font-size:var(--fs-sm);font-weight:600;color:var(--text-1);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${doc.name || doc.code}</div>
-            <div style="font-size:var(--fs-2xs);color:var(--text-3);">Resp: ${doc.responsible || "UNSA"} · Aprobado: ${doc.approved_at || "2026-01"}</div>
+        <div class="pims-doc-panel-head">
+          <div class="pims-doc-panel-title-wrap">
+            <div class="pims-doc-panel-title">${doc.name || doc.code}</div>
+            <div class="pims-doc-panel-sub">Resp: ${doc.responsible || "UNSA"} · Aprobado: ${doc.approved_at || "2026-01"}</div>
           </div>
-          <div style="display:flex;align-items:center;gap:var(--sp-2);flex-shrink:0;">
-            <button class="pims-btn pims-btn-secondary pims-btn-sm" data-action="ask-copilot-doc" data-code="${doc.code}" style="white-space:nowrap;">
+          <div class="pims-doc-panel-actions">
+            <button class="pims-btn pims-btn-secondary pims-btn-sm" data-action="ask-copilot-doc" data-code="${doc.code}">
               ${svgIcon("shield")} <span>Auditar con Copiloto</span>
             </button>
             <span class="pims-badge pims-badge-neutral pims-font-mono">${doc.code}</span>
-            <a href="http://localhost:8000/documents?doc=${doc.code}&search=${doc.code}" target="gestitel_pims_window" class="pims-btn pims-btn-ghost pims-btn-sm" title="Ver instrumento en GESTITEL (:8000)" style="white-space:nowrap;">
+            <a href="${window.location.protocol}//${window.location.hostname}:8000/documents?doc=${doc.code}&search=${doc.code}" target="gestitel_pims_window" class="pims-btn pims-btn-ghost pims-btn-sm" title="Ver instrumento en GESTITEL (:8000)">
               ${svgIcon("externalLink")} <span>GESTITEL</span>
             </a>
           </div>
@@ -256,12 +203,12 @@ export function renderDocumentsView(container) {
       </div>
 
       <div class="pims-doc-panel">
-        <div style="padding:var(--sp-3) var(--sp-4);border-bottom:1px solid var(--border-subtle);background:var(--surface-1);display:flex;align-items:center;justify-content:space-between;gap:var(--sp-2);">
-          <div>
-            <div style="font-size:var(--fs-sm);font-weight:600;color:var(--info);">
+        <div class="pims-doc-panel-head">
+          <div class="pims-doc-panel-title-wrap">
+            <div class="pims-doc-panel-title">
               ${isDPA ? "Control ISO 27701 §7.2.7 (8 Cláusulas DPA)" : "Matriz Art. 18 Ley 29733 (6 Elementos Informativos)"}
             </div>
-            <div style="font-size:var(--fs-2xs);color:var(--text-3);">Cumplimiento verificable: ${compliesCount} de ${checklist.length} elementos conformes</div>
+            <div class="pims-doc-panel-sub">Cumplimiento verificable: ${compliesCount} de ${checklist.length} elementos conformes</div>
           </div>
           <span class="pims-badge ${compliesCount === checklist.length ? 'pims-badge-success' : 'pims-badge-warning'}">
             ${compliesCount === checklist.length ? "CONFORME" : "BRECHA DETECTADA"}
@@ -273,14 +220,14 @@ export function renderDocumentsView(container) {
             <div class="pims-check-item ${item.match ? 'conforme' : 'gap'}" data-doc="${doc.code}" data-num="${item.num}" data-title="${item.title}" data-norm="${item.norm}" data-is-dpa="${isDPA ? 'true' : 'false'}" ${item.match ? '' : 'title="Clic derecho o botón para subsanar con Copiloto PIMS"'}>
               <div class="pims-check-header">
                 <span class="pims-check-title">${item.num}. ${item.title}</span>
-                <div style="display:flex;align-items:center;gap:var(--sp-2);">
+                <div class="pims-check-meta">
                   ${item.match ? '' : '<span class="pims-anticlick-hint">Anticlic: Subsanar</span>'}
                   <span class="pims-check-badge ${item.match ? 'conforme' : 'gap'}">
                     ${item.match ? "CUMPLE" : "GAP (OMISIÓN)"}
                   </span>
                 </div>
               </div>
-              <div class="pims-check-desc">Exigencia legal: <span class="pims-font-mono" style="color:var(--info);">${item.norm}</span></div>
+              <div class="pims-check-desc">Exigencia legal: <span class="pims-font-mono">${item.norm}</span></div>
               ${item.match ?
                 `<div class="pims-check-quote">Cláusula presente e identificada en el cuerpo del documento evaluado.</div>` :
                 `<div class="pims-gap-summary">

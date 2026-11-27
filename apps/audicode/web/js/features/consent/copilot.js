@@ -2,7 +2,8 @@
 
 import { fetchConsents, fetchFindings } from "./api.js";
 import { svgIcon } from "./icons.js";
-import { state } from "./state.js";
+import { renderCleanMarkdown } from "./markdown.js";
+import { hooks, state } from "./state.js";
 
 export function getFriendlyToolName(tool) {
   if (!tool) return null;
@@ -28,68 +29,7 @@ export function getFriendlyToolName(tool) {
 }
 
 export function formatMarkdown(text) {
-  if (!text) return "";
-  let s = text;
-
-  s = s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
-
-  const codeBlocks = [];
-  s = s.replace(/```([a-zA-Z0-9_-]*)\n?([\s\S]*?)```/g, (match, lang, code) => {
-    const trimmedLang = (lang || "").trim().toLowerCase();
-    const cleanCode = code.replace(/^\n+|\n+$/g, "");
-    const langHeader = trimmedLang ? `<div class="pims-codeblock__lang">${trimmedLang}</div>` : '';
-    const html = `<div class="pims-codeblock">${langHeader}<pre><code>${cleanCode}</code></pre></div>`;
-    const idx = codeBlocks.length;
-    codeBlocks.push(html);
-    return `__PIMS_CODEBLOCK_${idx}__`;
-  });
-
-  s = s.replace(/`([^`]+)`/g, '<code class="pims-code-inline">$1</code>');
-  s = s.replace(/^### (.*$)/gim, '<h4 class="pims-md-h3">$1</h4>');
-  s = s.replace(/^## (.*$)/gim, '<h3 class="pims-md-h2">$1</h3>');
-  s = s.replace(/^# (.*$)/gim, '<h2 class="pims-md-h1">$1</h2>');
-  s = s.replace(/^---$/gim, '<hr class="pims-md-hr"/>');
-  s = s.replace(/^&gt; (.*$)/gim, '<blockquote class="pims-md-quote">$1</blockquote>');
-  s = s.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
-  s = s.replace(/\*([^*]+)\*/g, '<em>$1</em>');
-
-  const lines = s.split('\n');
-  let inList = false;
-  const outLines = [];
-
-  for (const line of lines) {
-    const trimmed = line.trim();
-    if (trimmed.startsWith('- ') || trimmed.startsWith('* ')) {
-      if (!inList) {
-        outLines.push('<ul class="pims-md-list">');
-        inList = true;
-      }
-      outLines.push(`<li>${trimmed.slice(2)}</li>`);
-    } else {
-      if (inList) {
-        outLines.push('</ul>');
-        inList = false;
-      }
-      outLines.push(line);
-    }
-  }
-  if (inList) {
-    outLines.push('</ul>');
-  }
-
-  s = outLines.join('\n');
-  s = s.replace(/\n\n+/g, '</p><p class="pims-md-p">');
-  s = s.replace(/\n/g, '<br/>');
-
-  s = s.replace(/__PIMS_CODEBLOCK_(\d+)__/g, (match, idx) => {
-    return codeBlocks[parseInt(idx, 10)] || "";
-  });
-
-  s = s.replace(/<p class="pims-md-p">\s*<\/p>/g, "");
-  s = s.replace(/<p class="pims-md-p">\s*(<div class="pims-codeblock">[\s\S]*?<\/div>)\s*<\/p>/g, "$1");
-  s = s.replace(/<p class="pims-md-p">\s*(<ul class="pims-md-list">[\s\S]*?<\/ul>)\s*<\/p>/g, "$1");
-
-  return `<div class="pims-md-content pims-prose"><p class="pims-md-p">${s}</p></div>`;
+  return renderCleanMarkdown(text, { highlightPlaceholders: false, containerClass: "pims-md-content pims-prose pims-tpl-md" });
 }
 
 export function renderCopilotMessages() {
@@ -162,12 +102,7 @@ export function injectCopilotPrompt(promptText, autoSend = true) {
   if (!promptText || !promptText.trim()) return;
 
   if (state.copilotCollapsed) {
-    state.copilotCollapsed = false;
-    localStorage.setItem("pims_copilot_collapsed", "false");
-    const copilotAside = document.querySelector(".pims-copilot");
-    if (copilotAside) copilotAside.classList.remove("collapsed");
-    const toggleBtn = document.getElementById("btn-toggle-copilot");
-    if (toggleBtn) toggleBtn.innerHTML = svgIcon("chevronRight");
+    hooks.setCopilotOpen(true);
   }
 
   const input = document.getElementById("copilot-input");

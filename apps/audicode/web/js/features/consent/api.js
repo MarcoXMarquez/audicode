@@ -19,7 +19,7 @@ export async function fetchConsents() {
     state.consents = data.consents || [];
     hooks.renderTable();
     hooks.renderKPIs();
-    if (state.currentView === "compliance") hooks.renderView();
+    if (state.currentView === "compliance" || state.currentView === "audit_hub") hooks.renderView();
   } catch (e) {
     console.error("fetchConsents error:", e);
   }
@@ -31,8 +31,12 @@ export function updateNavigationBadges() {
     if (kpiScoreBadge) kpiScoreBadge.textContent = `${state.summary.compliance_score}%`;
     const findingsBadge = document.getElementById("nav-count-findings");
     if (findingsBadge) findingsBadge.textContent = state.summary.total_findings;
-    const consentsBadge = document.getElementById("nav-count-consents");
-    if (consentsBadge) consentsBadge.textContent = state.summary.total_consents;
+    const subFindings = document.getElementById("subtab-count-findings");
+    if (subFindings) subFindings.textContent = state.summary.total_findings;
+    const subConsents = document.getElementById("subtab-count-consents");
+    if (subConsents) subConsents.textContent = state.summary.total_consents;
+    const subProcs = document.getElementById("subtab-count-processes");
+    if (subProcs && state.processes) subProcs.textContent = state.processes.length || 6;
   }
 }
 
@@ -67,7 +71,7 @@ export async function fetchProcesses() {
     const res = await fetch("/api/ce/processes/determination");
     const data = await res.json();
     state.processes = data.processes || [];
-    if (state.currentView === "processes") hooks.renderView();
+    if (state.currentView === "processes" || (state.currentView === "audit_hub" && state.auditSubTab === "processes")) hooks.renderView();
   } catch (e) {
     console.error("fetchProcesses error:", e);
   }
@@ -79,7 +83,7 @@ export async function fetchFindings() {
     const data = await res.json();
     state.findings = data.findings || [];
     hooks.renderKPIs();
-    if (state.currentView === "compliance" || state.currentView === "findings") hooks.renderView();
+    if (state.currentView === "compliance" || state.currentView === "findings" || state.currentView === "audit_hub") hooks.renderView();
   } catch (e) {
     console.error("fetchFindings error:", e);
   }
@@ -191,6 +195,14 @@ export const api = {
     const res = await fetch(`/api/ce/pims-templates?${params.toString()}`);
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     return await res.json();
+  },
+  async previewPimsTemplate(slug) {
+    const res = await fetch(`/api/ce/pims-templates/${encodeURIComponent(slug)}/preview`);
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    return await res.json();
+  },
+  getTemplateDownloadUrl(slug, source = "auto") {
+    return `/api/ce/pims-templates/${encodeURIComponent(slug)}/download?source=${encodeURIComponent(source)}`;
   },
   async instantiatePimsTemplate(slug, context = {}, stripNotes = false) {
     const res = await fetch(`/api/ce/pims-templates/${encodeURIComponent(slug)}/instantiate`, {

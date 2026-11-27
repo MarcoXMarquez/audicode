@@ -5,54 +5,51 @@ import { getFindingProcessCode, hooks, state } from "../state.js";
 
 export function renderProcessesView(container) {
   container.innerHTML = `
-    <div style="margin-bottom:var(--sp-5);">
-      <h2 style="font-size:var(--fs-lg);font-weight:600;margin:0 0 4px 0;color:var(--text-1);">Determinación de Requerimiento de Consentimiento por Proceso (SK-C01 / Cláusula 7.2.2)</h2>
-      <p style="font-size:var(--fs-xs);color:var(--text-3);margin:0;">
-        Evaluación estricta de licitud conforme a los Arts. 12, 13 y 14 de la Ley N.° 29733 e ISO/IEC 27701:2025 §7.2.2.
-        Distingue tratamientos donde el consentimiento es obligatorio frente a excepciones legales legítimas.
-      </p>
-    </div>
-
     <div class="pims-table-wrapper">
       <table class="pims-table">
         <thead>
           <tr>
-            <th style="width:140px;">CÓDIGO</th>
-            <th>MACROPROCESO UNIVERSITARIO</th>
-            <th style="text-align:center;width:180px;">REQUIERE CONSENTIMIENTO</th>
-            <th>BASE JURÍDICA APLICABLE</th>
-            <th style="width:160px;text-align:center;">ARTÍCULO LEY 29733</th>
-            <th style="text-align:center;width:160px;">DISCREPANCIAS DETECTADAS</th>
+            <th>Código</th>
+            <th>Macroproceso universitario</th>
+            <th class="pims-th-center">Requiere consentimiento</th>
+            <th>Base jurídica aplicable</th>
+            <th class="pims-th-center">Artículo Ley 29733</th>
+            <th class="pims-th-center">Discrepancias</th>
           </tr>
         </thead>
         <tbody>
           ${state.processes.map(p => {
-            const isReq = p.requires_consent || p.requiere_consentimiento === "SÍ";
-            const pFindings = state.findings.filter(f => getFindingProcessCode(f) === p.process_code);
+            const pCode = p.process_code || p.code || "";
+            const pName = p.process_name || p.name || "";
+            const pDesc = p.description || p.objective || "";
+            const isReq = p.requires_consent === true || p.requires_consent === "SÍ" || p.requiere_consentimiento === "SÍ";
+            const baseLegal = p.base_legal || p.legal_basis || "--";
+            const artLey = p.articulo_ley || (isReq ? "Art. 13" : "Art. 14");
+            const pFindings = state.findings.filter(f => getFindingProcessCode(f) === pCode);
             return `
               <tr>
-                <td><span class="pims-font-mono" style="color:var(--info);font-weight:700;">${p.process_code}</span></td>
+                <td><span class="pims-font-mono">${pCode}</span></td>
                 <td>
-                  <div style="font-weight:600;color:var(--text-1);">${p.process_name}</div>
-                  <div style="font-size:var(--fs-2xs);color:var(--text-3);">${p.description || ""}</div>
+                  <div class="pims-td-strong">${pName}</div>
+                  <div class="pims-td-sub">${pDesc}</div>
                 </td>
-                <td style="text-align:center;">
+                <td class="pims-td-center">
                   ${isReq ?
                     `<span class="pims-badge pims-badge-warning">SÍ REQUIERE</span>` :
                     `<span class="pims-badge pims-badge-success">NO REQUIERE (EXCEPCIÓN)</span>`
                   }
                 </td>
-                <td style="font-size:var(--fs-xs);color:var(--text-2);">${p.base_legal}</td>
-                <td style="text-align:center;font-size:var(--fs-xs);font-family:var(--font-mono);color:var(--info);">${p.articulo_ley}</td>
-                <td style="text-align:center;">
-                  <div style="display:flex;gap:var(--sp-1);justify-content:center;align-items:center;">
+                <td>${baseLegal}</td>
+                <td class="pims-td-center pims-font-mono">${artLey}</td>
+                <td class="pims-td-center">
+                  <div class="pims-table-actions">
                     ${pFindings.length === 0 ?
                       `<span class="pims-badge pims-badge-success">0 hallazgos</span>` :
-                      `<button class="pims-btn pims-btn-secondary pims-btn-sm btn-filter-proc-findings" data-proc="${p.process_code}">
+                      `<button class="pims-btn pims-btn-secondary pims-btn-sm btn-filter-proc-findings" data-proc="${pCode}">
                         ${pFindings.length} hallazgos
                       </button>`
                     }
-                    <a href="http://localhost:8000/processes?proc=${p.process_code}&search=${p.process_code}" target="gestitel_pims_window" class="pims-btn pims-btn-ghost pims-btn-sm" title="Ver activos y flujo en GESTITEL (:8000)">
+                    <a href="${window.location.protocol}//${window.location.hostname}:8000/processes?proc=${pCode}&search=${pCode}" target="gestitel_pims_window" class="pims-btn pims-btn-ghost pims-btn-sm" title="Ver activos y flujo en GESTITEL (:8000)">
                       ${svgIcon("externalLink")}
                     </a>
                   </div>

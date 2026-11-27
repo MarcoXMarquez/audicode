@@ -368,7 +368,9 @@ class LocalSQLiteBackend(ConsentBackend):
         global _PG_REACHABLE
         if os.getenv("SKIP_PG_SYNC") == "1" or _PG_REACHABLE is False:
             return
-        pg_dsn = os.getenv("DATABASE_URL", "postgresql://gestitel:gestitel_password@localhost:5433/gestitel_db")
+        pg_dsn = os.getenv("GESTITEL_DATABASE_URL") or (
+            os.getenv("DATABASE_URL") if (os.getenv("DATABASE_URL") or "").startswith("postgres") else "postgresql://gestitel:gestitel_password@localhost:5433/gestitel_db"
+        )
         try:
             import psycopg2
             with psycopg2.connect(pg_dsn, connect_timeout=1, options="-c search_path=demo,public") as pg_conn:
@@ -410,7 +412,9 @@ class LocalSQLiteBackend(ConsentBackend):
         global _PG_REACHABLE
         if os.getenv("SKIP_PG_SYNC") == "1" or _PG_REACHABLE is False:
             return
-        pg_dsn = os.getenv("DATABASE_URL", "postgresql://gestitel:gestitel_password@localhost:5433/gestitel_db")
+        pg_dsn = os.getenv("GESTITEL_DATABASE_URL") or (
+            os.getenv("DATABASE_URL") if (os.getenv("DATABASE_URL") or "").startswith("postgres") else "postgresql://gestitel:gestitel_password@localhost:5433/gestitel_db"
+        )
         try:
             import psycopg2
             from psycopg2.extras import RealDictCursor
@@ -472,6 +476,47 @@ class LocalSQLiteBackend(ConsentBackend):
                                     r["status"] or "O",
                                     r["evidence_file_name"], r["evidence_hash"]
                                 ))
+                            pg_codes = [r["consent_code"] for r in rows]
+                            placeholders = ",".join("?" for _ in pg_codes)
+                            cur.execute(f"DELETE FROM ce_consents WHERE consent_code NOT IN ({placeholders});", pg_codes)
+
+                            # Mirror demo.core_process
+                            pg_cur.execute("SELECT code, name, type, area, responsible, objective, status FROM demo.core_process WHERE is_deleted = false;")
+                            proc_rows = pg_cur.fetchall()
+                            if proc_rows:
+                                cur.execute("DELETE FROM ce_processes;")
+                                sk_map = {
+                                    "M1": ("NO", "Obligación legal (Ley Universitaria N.° 30220 / Ley 29733 Art. 14.1)"),
+                                    "S3": ("NO", "Obligación legal / Relación laboral (Ley 29733 Art. 14.5)"),
+                                    "S5": ("NO", "Obligación legal / Procedimiento administrativo TUPA (Art. 14.1)"),
+                                    "M2": ("SÍ", "Consentimiento expreso (Biometría/Salud Art. 13.5 / Empleo Art. 13)"),
+                                    "M3": ("SÍ", "Consentimiento / Interés legítimo académico (Repositorio y Bibliotecas)"),
+                                    "M4": ("SÍ", "Consentimiento libre e informado (Extensión Cultural / INFOUNSA)"),
+                                    "E6": ("SÍ", "Ejecución de convenio / Consentimiento para transferencias (Art. 15)"),
+                                }
+                                for pr in proc_rows:
+                                    req_c, l_basis = sk_map.get(pr["code"], ("SÍ", "Consentimiento del titular"))
+                                    cur.execute(
+                                        """
+                                        INSERT INTO ce_processes (code, name, type, area, responsible, objective, status, requires_consent, legal_basis)
+                                        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?);
+                                        """,
+                                        (pr["code"], pr["name"], pr["type"], pr["area"], pr["responsible"], pr["objective"], pr["status"], req_c, l_basis),
+                                    )
+
+                            # Mirror demo.core_document
+                            pg_cur.execute("SELECT code, current_version, name, category, status, responsible, approved_at, content_md FROM demo.core_document WHERE is_deleted = false;")
+                            doc_rows = pg_cur.fetchall()
+                            if doc_rows:
+                                cur.execute("DELETE FROM ce_documents;")
+                                for dr in doc_rows:
+                                    cur.execute(
+                                        """
+                                        INSERT INTO ce_documents (code, current_version, name, category, status, responsible, approved_at, content_md)
+                                        VALUES (?, ?, ?, ?, ?, ?, ?, ?);
+                                        """,
+                                        (dr["code"], str(dr["current_version"]), dr["name"], dr["category"], dr["status"], dr["responsible"], str(dr["approved_at"]) if dr["approved_at"] else None, dr["content_md"]),
+                                    )
                             conn.commit()
         except Exception as e:
             logger.warning(f"Error sincronizando pull desde PostgreSQL: {e}")
@@ -704,12 +749,14 @@ class LocalSQLiteBackend(ConsentBackend):
             return [dict(r) for r in cur.fetchall()]
 
     def get_all_documents(self) -> List[Dict[str, Any]]:
+        self._pull_from_postgres_if_available()
         with self._get_connection() as conn:
             cur = conn.cursor()
             cur.execute("SELECT * FROM ce_documents ORDER BY code ASC")
             return [dict(r) for r in cur.fetchall()]
 
     def get_all_processes(self) -> List[Dict[str, Any]]:
+        self._pull_from_postgres_if_available()
         with self._get_connection() as conn:
             cur = conn.cursor()
             cur.execute("SELECT * FROM ce_processes ORDER BY code ASC")

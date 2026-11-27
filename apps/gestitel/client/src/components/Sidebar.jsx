@@ -102,7 +102,7 @@ export default function Sidebar({ activeModule = 'consents', onSelectModule }) {
               Auditoría Externa
             </div>
             <a
-              href="http://localhost:7000"
+              href={`${window.location.protocol}//${window.location.hostname}:7000`}
               target="audicode_workbench_window"
               rel="noopener noreferrer"
               className="w-full flex items-center justify-between px-3 py-2 rounded-lg text-sm font-medium text-sky-400 hover:text-sky-200 hover:bg-sky-950/40 border border-sky-800/40 transition-all mt-1"

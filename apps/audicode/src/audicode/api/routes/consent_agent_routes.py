@@ -14,10 +14,11 @@ import io
 import json
 import logging
 from datetime import datetime
+from pathlib import Path
 from typing import Optional, List, Dict, Any
 
 from fastapi import APIRouter, UploadFile, File, Form, Query, HTTPException, Request, Response
-from fastapi.responses import StreamingResponse, JSONResponse
+from fastapi.responses import StreamingResponse, JSONResponse, FileResponse
 from pydantic import BaseModel
 
 from audicode.features.consent_engine.backends import LocalSQLiteBackend, get_backend
@@ -715,18 +716,238 @@ def _pims_templates_root() -> str:
     return str(get_templates_root())
 
 
+def _pims_unsa_dir() -> Path:
+    env_dir = os.getenv("PIMS_UNSA_DIR")
+    if env_dir and os.path.isdir(env_dir):
+        return Path(env_dir)
+    if os.path.isdir("/app/docs/pims-unsa"):
+        return Path("/app/docs/pims-unsa")
+    return Path(_pims_templates_root()).resolve().parents[1] / "pims-unsa"
+
+
+def _pims_instances_dir() -> Path:
+    out = Path(os.getenv("PIMS_INSTANCES_DIR", "/app/temp/pims_instances"))
+    out.mkdir(parents=True, exist_ok=True)
+    return out
+
+
+_PHASE_LABELS: Dict[str, str] = {
+    "root": "00 · Documentos Base del PIMS",
+    "00_Procedimiento_para_control_de_documentos_y_registros_PIMS": "00 · Control Documental (7.5)",
+    "01_Plan_del_proyecto_PIMS": "01 · Planificación del Proyecto PIMS",
+    "02_Contexto_y_identificacion_de_requisitos_PIMS": "02 · Contexto y Requisitos Legales (4.1-4.2)",
+    "03_Documento_sobre_el_alcance_del_PIMS": "03 · Alcance y Roles PIMS (4.3)",
+    "04_Politica_de_privacidad": "04 · Política de Privacidad (5.2)",
+    "05_Metodologia_de_evaluacion_y_tratamiento_de_riesgos_PIMS": "05 · Metodología de Riesgos PII (6.1.2)",
+    "06_Declaracion_de_aplicabilidad_PIMS": "06 · Declaración de Aplicabilidad SoA (6.1.3)",
+    "07_Plan_de_tratamiento_de_riesgos_de_privacidad": "07 · Plan de Tratamiento de Riesgos (6.1.3)",
+    "08_Controles_y_operacion_PIMS": "08 · Operación, Consentimiento, ROPA y DPAs (8 / Anexo A)",
+    "09_Plan_de_capacitacion_y_concienciacion_PIMS": "09 · Capacitación y Concienciación (7.2-7.3)",
+    "10_Procedimiento_para_Auditoria_interna_PIMS": "10 · Auditoría Interna PIMS (9.2)",
+    "11_Minutas_de_revision_por_parte_de_la_direccion_PIMS": "11 · Revisión por la Dirección (9.3)",
+    "12_Procedimiento_para_medidas_correctivas_PIMS": "12 · Medidas Correctivas y Mejora (10.2)",
+}
+
+_PURPOSE_BY_GROUP: Dict[str, str] = {
+    "root": "Documento estructural base para estandarizar la documentación del Sistema de Gestión de Privacidad (PIMS) en la UNSA.",
+    "00_Procedimiento_para_control_de_documentos_y_registros_PIMS": "Define cómo se crean, versionan, aprueban y resguardan los documentos y registros de privacidad de la UNSA.",
+    "01_Plan_del_proyecto_PIMS": "Establece el cronograma, responsables, entregables e hitos para implantar la norma ISO/IEC 27701:2025 en la UNSA.",
+    "02_Contexto_y_identificacion_de_requisitos_PIMS": "Identifica factores internos/externos, partes interesadas y obligaciones legales aplicables (Ley N.° 29733 y su Reglamento).",
+    "03_Documento_sobre_el_alcance_del_PIMS": "Delimita los macroprocesos, sistemas, sedes y roles (Responsable/Encargado) cubiertos por el PIMS universitario.",
+    "04_Politica_de_privacidad": "Fija los compromisos institucionales de la UNSA respecto al tratamiento lícito, seguro y transparente de datos personales.",
+    "05_Metodologia_de_evaluacion_y_tratamiento_de_riesgos_PIMS": "Define la matriz y criterios para evaluar riesgos de privacidad considerando tanto el impacto institucional como el impacto sobre los titulares.",
+    "06_Declaracion_de_aplicabilidad_PIMS": "Documenta qué controles de ISO/IEC 27701:2025 aplican al rol de la UNSA (Controller/Processor) y su justificación.",
+    "07_Plan_de_tratamiento_de_riesgos_de_privacidad": "Registra las acciones concretas, plazos y responsables para mitigar los riesgos de privacidad identificados.",
+    "08_Controles_y_operacion_PIMS": "Instrumento operativo clave para gestionar consentimientos, avisos, derechos ARCO-P, ROPA, EIPD, transferencias, DPAs o brechas.",
+    "09_Plan_de_capacitacion_y_concienciacion_PIMS": "Planifica la formación continua del personal administrativo y docente en protección de datos personales.",
+    "10_Procedimiento_para_Auditoria_interna_PIMS": "Establece la metodología, programa, listas de verificación e informe para auditar internamente el PIMS UNSA.",
+    "11_Minutas_de_revision_por_parte_de_la_direccion_PIMS": "Registra los acuerdos de la Alta Dirección sobre desempeño, hallazgos, brechas y mejora continua del PIMS.",
+    "12_Procedimiento_para_medidas_correctivas_PIMS": "Define el tratamiento de no conformidades y acciones correctivas para evitar la recurrencia de infracciones PIMS.",
+}
+
+
+_UNSA_PREFIX_TO_SLUG: Dict[str, str] = {
+    "01_": "tpl-privacy-policy",
+    "02_": "tpl-consent-notice",
+    "03_": "tpl-ropa-controller",
+    "04_": "tpl-dpa-subprocessors",
+    "05_": "tpl-legal-reqs-list",
+    "06_": "tpl-context-roles-matrix",
+    "07_": "tpl-arco-dsar",
+    "08_": "tpl-transfers-disclosures",
+    "09_": "tpl-soa-controller",
+    "10_": "tpl-objectives-kpis",
+    "11_": "tpl-risk-eval-xlsx",
+    "12_": "tpl-risk-treat-xlsx",
+    "13_": "tpl-eipd-dpia",
+    "14_": "tpl-pii-breach",
+    "15_": "tpl-audit-program",
+}
+
+
+def _match_unsa_docs(templates: List[Dict[str, Any]]) -> Dict[str, Path]:
+    unsa_dir = _pims_unsa_dir()
+    if not unsa_dir.is_dir():
+        return {}
+    by_slug = {t.get("slug"): t for t in templates if t.get("slug")}
+    matched: Dict[str, Path] = {}
+    for fpath in sorted(unsa_dir.iterdir()):
+        if not (fpath.is_file() and fpath.suffix.lower() in (".docx", ".xlsx") and not fpath.name.startswith("~$")):
+            continue
+        for prefix, slug in _UNSA_PREFIX_TO_SLUG.items():
+            if fpath.name.startswith(prefix) and slug in by_slug:
+                matched[slug] = fpath
+                break
+    return matched
+
+
+def _enrich_template_item(t: Dict[str, Any], unsa_map: Dict[str, Path]) -> Dict[str, Any]:
+    slug = t.get("slug", "")
+    group = t.get("folder_group") or t.get("folder") or "root"
+    clauses = t.get("iso_clauses") or []
+    unsa_path = unsa_map.get(slug)
+    base_purpose = _PURPOSE_BY_GROUP.get(group, "Plantilla operativa del Sistema de Gestión de Privacidad (PIMS) ISO/IEC 27701:2025.")
+    clause_hint = f" Cubre cláusulas {', '.join(clauses[:4])}." if clauses else ""
+    item = dict(t)
+    item["phase_label"] = _PHASE_LABELS.get(group, group.replace("_", " "))
+    item["purpose_summary"] = f"{base_purpose}{clause_hint}"
+    item["unsa_filled"] = unsa_path is not None
+    item["unsa_file_name"] = unsa_path.name if unsa_path else None
+    item["placeholder_count"] = len(t.get("placeholder_schema") or [])
+    return item
+
+
+def _find_template(slug: str, templates: List[Dict[str, Any]]) -> Optional[Dict[str, Any]]:
+    return next(
+        (t for t in templates if t.get("slug") == slug or str(t.get("id") or t.get("order_index")) == str(slug)),
+        None,
+    )
+
+
 @ce_router.get("/pims-templates")
 async def list_pims_templates_ce(role: Optional[str] = None, file_type: Optional[str] = None):
     from audicode.features.consent_engine.pims_engine import load_manifest
     manifest = load_manifest(_pims_templates_root())
-    items = manifest.get("templates", [])
+    all_templates = manifest.get("templates", [])
+    unsa_map = _match_unsa_docs(all_templates)
+    items = [_enrich_template_item(t, unsa_map) for t in all_templates]
     role_map = {"CONTROLLER": ("A", "C", "BOTH", "CONTROLLER"), "PROCESSOR": ("A", "P", "BOTH", "PROCESSOR"), "BOTH": ("A", "C", "P", "BOTH", "CONTROLLER", "PROCESSOR")}
     if role and role.upper() != "ALL":
         allowed_r = role_map.get(role.upper(), (role.upper(), "A", "BOTH"))
         items = [t for t in items if (t.get("pims_role") or t.get("role_scope") or "A") in allowed_r]
     if file_type and file_type.lower() != "all":
         items = [t for t in items if (t.get("file_format") or t.get("file_type")) == file_type.lower()]
-    return {"total": len(items), "templates": items}
+    return {
+        "total": len(items),
+        "unsa_filled_count": sum(1 for t in items if t.get("unsa_filled")),
+        "templates": items,
+    }
+
+
+@ce_router.get("/pims-templates/{slug}/preview")
+async def preview_pims_template_ce(slug: str):
+    from audicode.features.consent_engine.pims_engine import load_manifest
+    root = Path(_pims_templates_root())
+    manifest = load_manifest(str(root))
+    all_templates = manifest.get("templates", [])
+    tpl = _find_template(slug, all_templates)
+    if not tpl:
+        raise HTTPException(status_code=404, detail=f"Plantilla no encontrada: {slug}")
+    unsa_map = _match_unsa_docs(all_templates)
+    enriched = _enrich_template_item(tpl, unsa_map)
+
+    preview_source = "fallback"
+    md_text = ""
+    unsa_path = unsa_map.get(tpl.get("slug", ""))
+    if unsa_path:
+        unsa_md = _pims_unsa_dir() / "md" / f"{unsa_path.stem}.md"
+        if unsa_md.is_file():
+            md_text = unsa_md.read_text(encoding="utf-8", errors="replace")
+            preview_source = "unsa_filled"
+    if not md_text and tpl.get("source_md_path"):
+        master_md = (root / tpl["source_md_path"]).resolve()
+        if str(master_md).startswith(str(root.resolve())) and master_md.is_file():
+            md_text = master_md.read_text(encoding="utf-8", errors="replace")
+            preview_source = "master_template"
+    if not md_text:
+        placeholders = tpl.get("placeholder_schema") or []
+        md_text = (
+            f"# {enriched['title']}\n\n"
+            f"{enriched['purpose_summary']}\n\n"
+            f"## Campos configurables ({len(placeholders)})\n"
+            + ("\n".join(f"- `{p}`" for p in placeholders[:25]) if placeholders else "- Sin placeholders pendientes.")
+        )
+
+    return {
+        "slug": enriched.get("slug"),
+        "title": enriched.get("title"),
+        "template_code": enriched.get("template_code"),
+        "file_format": enriched.get("file_format") or enriched.get("file_type"),
+        "pims_role": enriched.get("pims_role") or enriched.get("role_scope") or "A",
+        "is_mandatory_iso": bool(enriched.get("is_mandatory_iso")),
+        "iso_clauses": enriched.get("iso_clauses") or [],
+        "law_29733_refs": enriched.get("law_29733_refs") or [],
+        "phase_label": enriched["phase_label"],
+        "purpose_summary": enriched["purpose_summary"],
+        "unsa_filled": enriched["unsa_filled"],
+        "unsa_file_name": enriched["unsa_file_name"],
+        "placeholder_schema": enriched.get("placeholder_schema") or [],
+        "preview_source": preview_source,
+        "markdown": md_text[:45000],
+    }
+
+
+@ce_router.get("/pims-templates/{slug}/download")
+async def download_pims_template_ce(slug: str, source: str = "auto"):
+    from audicode.features.consent_engine.pims_engine import load_manifest
+    root = Path(_pims_templates_root()).resolve()
+    manifest = load_manifest(str(root))
+    all_templates = manifest.get("templates", [])
+    tpl = _find_template(slug, all_templates)
+    if not tpl:
+        raise HTTPException(status_code=404, detail=f"Plantilla no encontrada: {slug}")
+
+    unsa_map = _match_unsa_docs(all_templates)
+    unsa_path = unsa_map.get(tpl.get("slug", ""))
+    src_rel = tpl.get("source_office_path") or tpl.get("relative_path") or ""
+    blank_path = (root / src_rel).resolve() if src_rel else None
+    if blank_path and not str(blank_path).startswith(str(root)):
+        blank_path = None
+
+    inst_dir = _pims_instances_dir().resolve()
+    instance_match = None
+    if inst_dir.is_dir():
+        candidates = sorted(
+            (p for p in inst_dir.iterdir() if p.is_file() and tpl.get("slug", "") in p.name and p.suffix.lower() in (".docx", ".xlsx")),
+            key=lambda p: p.stat().st_mtime,
+            reverse=True,
+        )
+        if candidates:
+            instance_match = candidates[0]
+
+    target: Optional[Path] = None
+    mode = (source or "auto").lower()
+    if mode == "unsa":
+        target = unsa_path
+    elif mode == "instance":
+        target = instance_match
+    elif mode == "blank":
+        target = blank_path
+    else:
+        target = instance_match or unsa_path or blank_path
+
+    if not target or not target.is_file():
+        raise HTTPException(status_code=404, detail="Archivo no disponible para descarga.")
+
+    ext = target.suffix.lower()
+    media = (
+        "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+        if ext == ".docx"
+        else "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+        if ext == ".xlsx"
+        else "text/markdown; charset=utf-8"
+    )
+    return FileResponse(path=str(target), filename=target.name, media_type=media)
 
 
 @ce_router.get("/pims-templates/readiness")
@@ -781,7 +1002,7 @@ async def instantiate_pims_template_ce(slug: str, request: Request):
         payload = await request.json()
     except Exception:
         pass
-    out_dir = os.getenv("PIMS_INSTANCES_DIR", os.path.join(os.path.dirname(_pims_templates_root()), "_instances_tmp"))
+    out_dir = str(_pims_instances_dir())
     return instantiate_template(
         slug=slug,
         context=payload.get("context") or {},
@@ -832,6 +1053,6 @@ async def sync_pims_excel_ce(slug: str, request: Request):
         recs = import_records_from_workbook(fpath, tpl.get("excel_spec"))
         return {"success": True, "count": len(recs), "records": recs}
     src_path = os.path.join(_pims_templates_root(), rel_path)
-    out_path = payload.get("file_path") or os.path.join(os.path.dirname(_pims_templates_root()), "_instances_tmp", os.path.basename(src_path))
+    out_path = payload.get("file_path") or str(_pims_instances_dir() / os.path.basename(src_path))
     os.makedirs(os.path.dirname(out_path), exist_ok=True)
     return export_records_to_workbook(src_path, out_path, payload.get("records") or [], tpl.get("excel_spec"))
