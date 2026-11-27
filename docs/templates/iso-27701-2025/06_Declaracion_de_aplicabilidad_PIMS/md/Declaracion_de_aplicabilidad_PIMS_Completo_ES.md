@@ -193,17 +193,24 @@ _________________________
 > *Plantilla PIMS adaptada a ISO/IEC 27701:2025 (2.ª edición).*
 
 ---
+
 ## Notas y comentarios de la plantilla
 
-[^c1]: **Alcance de la SoA:** Conforme a ISO/IEC 27701:2025 (4.1 y 6.1.3 e)), si la organización actúa simultáneamente como *PII Controller* y *PII Processor*, debe utilizar la versión Completa o mantener ambas Declaraciones de aplicabilidad separadas.
-[^c2]: **Exclusiones:** Todo control excluido ("NO") debe contar con una justificación explícita basada en los resultados de la evaluación de riesgos o en la inaplicabilidad/excepción legal (Anexo A, párrafo 2).
-[^c3]: **Instrucción de llenado:** Reemplace todos los campos entre corchetes `[ ]` con datos propios de la organización.
-[^c4]: **Codificación:** Ajuste el código al sistema de control documental vigente o elimine la fila si no aplica.
-[^c5]: **Justificación:** Indique si la inclusión responde a resultados de evaluación de riesgos (6.1.2), requisitos legales/reglamentarios, obligaciones contractuales o mejores prácticas; si se excluye, justifique por qué no es necesario.
-[^c6]: **Objetivo del control:** Defina un objetivo específico y medible para el control en la organización o tome como base el objetivo del grupo correspondiente del Anexo A. Dejar en blanco si el control es "NO" aplicable.
-[^c7]: **Método de implementación (Anexo B):** Especifique la política, procedimiento, control técnico o evidencia operativa que implementa el control, considerando la guía normativa del **Anexo B** de ISO/IEC 27701:2025 (6.1.3 h)).
-[^c8]: **Estado:** Indique `"Implementado"`, `"Parcialmente implementado"` o `"Planificado"` (los controles planificados o parciales deben trasladarse al Plan de tratamiento de riesgos PIMS). Dejar en blanco si es "NO" aplicable.
-[^c9]: **Aceptación de riesgos residuales (6.1.3 g)):** Debe ejecutarse conforme a los criterios de la Metodología de evaluación y tratamiento de riesgos PIMS.
-[^c10]: **Tabla de riesgos residuales ≥ 3:** Elimine esta tabla si ningún riesgo residual supera el nivel aceptable (0–2).
-[^c11]: **Revisión periódica:** Frecuencia mínima anual recomendada; actualice ante cambios en tratamientos de PII o contratos.
-[^c12]: **Aprobación:** La Declaración de aplicabilidad debe ser aprobada por los propietarios de riesgos o por la alta dirección en nombre de los propietarios de riesgos (6.1.3 g)).
+[^c1]: **Marco Marquez:** Conforme a ISO/IEC 27701:2025 (4.1 y 6.1.3 e)), si la organización actúa simultáneamente como *PII Controller* y *PII Processor*, debe utilizar la versión Completa o mantener ambas Declaraciones de aplicabilidad separadas.
+[^c2]: **Marco Marquez:** Todo control excluido ("NO") debe contar con una justificación explícita basada en los resultados de la evaluación de riesgos o en la inaplicabilidad/excepción legal (Anexo A, párrafo 2).
+[^c3]: **Marco Marquez:** Reemplace todos los campos entre corchetes `[ ]` con datos propios de la organización.
+[^c4]: **Marco Marquez:** Ajuste el código al sistema de control documental vigente o elimine la fila si no aplica.
+[^c5]: **Marco Marquez:** Indique si la inclusión responde a resultados de evaluación de riesgos (6.1.2), requisitos legales/reglamentarios, obligaciones contractuales o mejores prácticas; si se excluye, justifique por qué no es necesario.
+[^c6]: **Marco Marquez:** Defina un objetivo específico y medible para el control en la organización o tome como base el objetivo del grupo correspondiente del Anexo A. Dejar en blanco si el control es "NO" aplicable.
+[^c7]: **Marco Marquez:** Especifique la política, procedimiento, control técnico o evidencia operativa que implementa el control, considerando la guía normativa del **Anexo B** de ISO/IEC 27701:2025 (6.1.3 h)).
+[^c8]: **Marco Marquez:** Indique `"Implementado"`, `"Parcialmente implementado"` o `"Planificado"` (los controles planificados o parciales deben trasladarse al Plan de tratamiento de riesgos PIMS). Dejar en blanco si es "NO" aplicable.
+[^c9]: **Marco Marquez:** Debe ejecutarse conforme a los criterios de la Metodología de evaluación y tratamiento de riesgos PIMS.
+[^c10]: **Marco Marquez:** Elimine esta tabla si ningún riesgo residual supera el nivel aceptable (0–2).
+[^c11]: **Marco Marquez:** Frecuencia mínima anual recomendada; actualice ante cambios en tratamientos de PII o contratos.
+[^c12]: **Marco Marquez:** La Declaración de aplicabilidad debe ser aprobada por los propietarios de riesgos o por la alta dirección en nombre de los propietarios de riesgos (6.1.3 g)).
+[^c13]: **Marco Marquez:** Indique la denominación de la organización.
+[^c14]: **Marco Marquez:** Indique SÍ o NO para cada control. En ISO/IEC 27701:2025, un control del Anexo A solo puede excluirse si está debidamente justificado.
+[^c15]: **Marco Marquez:** Documente si el control aplica por requisitos legales/contractuales, por resultados de la evaluación de riesgos o por decisión de negocio.
+[^c16]: **Marco Marquez:** Los controles A.1 aplican cuando la organización actúa como Responsable del tratamiento (PII Controller).
+[^c17]: **Marco Marquez:** Los controles A.2 aplican cuando la organización actúa como Encargado del tratamiento (PII Processor).
+[^c18]: **Marco Marquez:** Los controles A.3 son controles complementarios de seguridad de la información aplicables a ambos roles.

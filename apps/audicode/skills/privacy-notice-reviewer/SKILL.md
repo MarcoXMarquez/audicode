@@ -21,3 +21,9 @@ Inspecciona la redacción de avisos y políticas de privacidad verificando el cu
 - **R-014**: Alerta si el documento carece de alguno de los 6 elementos.
 - **R-018**: Bloquea el uso de avisos en estado 'Borrador' (B) u 'Obsoleto' (O).
 - **Zero Certification**: Requiere cita literal exacta para cada elemento; en caso contrario califica como "Sin evidencia".
+
+## Plantillas ISO/IEC 27701:2025 Vinculadas
+
+- `#01` Política del PIMS
+- `#02` Plan de Proyecto e Implementación (15 pasos)
+- `#15` Declaración de Aplicabilidad (SoA ISO/IEC 27701:2025)

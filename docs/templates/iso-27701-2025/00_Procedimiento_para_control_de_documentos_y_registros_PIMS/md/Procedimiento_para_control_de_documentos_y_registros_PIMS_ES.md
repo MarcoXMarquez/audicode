@@ -149,20 +149,33 @@ _____________________________
 > *Plantilla PIMS adaptada a ISO/IEC 27701:2025 (2.ª edición).*
 
 ---
+
 ## Notas y comentarios de la plantilla
 
-[^c1]: Este procedimiento da cumplimiento a la cláusula `7.5` (Información documentada) y a los controles `A.3.5`, `A.3.6` y `A.3.14` del Anexo A de ISO/IEC 27701:2025.
-[^c2]: Se deben completar todos los campos de este documento que estén marcados con corchetes `[ ]`.
-[^c3]: El sistema de codificación debe coincidir con el esquema vigente de la organización; si no existe, puede eliminarse esta fila.
-[^c4]: Eliminar o adaptar este ítem si la organización integra la clasificación de PII dentro de su política general de seguridad de la información.
-[^c5]: Adaptar las reglas de formato tipográfico y medio a la práctica estándar de la organización.
-[^c6]: De acuerdo con `A.3.5` y `A.3.6`, el esquema de clasificación y etiquetado debe contemplar explícitamente la PII y las categorías especiales de PII.
-[^c7]: Si existen múltiples niveles documentales (políticas, procedimientos, instructivos, avisos de privacidad), especificar los roles de revisión y aprobación para cada nivel.
-[^c8]: Adaptar al mecanismo real utilizado (por ejemplo, flujo de aprobación en plataforma documental o firma física archivada en `[ubicación]`).
-[^c9]: Modificar si el control de versiones obsoletas se realiza automáticamente mediante un sistema de gestión documental (DMS).
-[^c10]: Es obligatorio proteger adecuadamente la información documentada frente a pérdida de confidencialidad, uso indebido o pérdida de integridad (`7.5.3 b)`).
-[^c11]: Asegurar que la destrucción o anonimización de registros que contienen PII respete los plazos contractuales y legales aplicables (`A.1.4.8`, `A.1.4.9`, `A.2.4.3`).
-[^c12]: Adaptar el nombre y soporte del registro al sistema de control de correspondencia o gestión documental externo de la organización.
-[^c13]: Adaptar el formato y soporte al estándar tecnológico de la organización.
-[^c14]: Ajustar la frecuencia de revisión según la criticidad y dinamismo regulatorio del entorno de privacidad de la organización.
-[^c15]: Solo es necesario incluir firma manuscrita si el apartado `3.2` exige firma en documentos impresos.
+[^c1]: **Marco Marquez:** Este procedimiento da cumplimiento a la cláusula `7.5` (Información documentada) y a los controles `A.3.5`, `A.3.6` y `A.3.14` del Anexo A de ISO/IEC 27701:2025.
+[^c2]: **Marco Marquez:** Se deben completar todos los campos de este documento que estén marcados con corchetes `[ ]`.
+[^c3]: **Marco Marquez:** El sistema de codificación debe coincidir con el esquema vigente de la organización; si no existe, puede eliminarse esta fila.
+[^c4]: **Marco Marquez:** Eliminar o adaptar este ítem si la organización integra la clasificación de PII dentro de su política general de seguridad de la información.
+[^c5]: **Marco Marquez:** Adaptar las reglas de formato tipográfico y medio a la práctica estándar de la organización.
+[^c6]: **Marco Marquez:** De acuerdo con `A.3.5` y `A.3.6`, el esquema de clasificación y etiquetado debe contemplar explícitamente la PII y las categorías especiales de PII.
+[^c7]: **Marco Marquez:** Si existen múltiples niveles documentales (políticas, procedimientos, instructivos, avisos de privacidad), especificar los roles de revisión y aprobación para cada nivel.
+[^c8]: **Marco Marquez:** Adaptar al mecanismo real utilizado (por ejemplo, flujo de aprobación en plataforma documental o firma física archivada en `[ubicación]`).
+[^c9]: **Marco Marquez:** Modificar si el control de versiones obsoletas se realiza automáticamente mediante un sistema de gestión documental (DMS).
+[^c10]: **Marco Marquez:** Es obligatorio proteger adecuadamente la información documentada frente a pérdida de confidencialidad, uso indebido o pérdida de integridad (`7.5.3 b)`).
+[^c11]: **Marco Marquez:** Asegurar que la destrucción o anonimización de registros que contienen PII respete los plazos contractuales y legales aplicables (`A.1.4.8`, `A.1.4.9`, `A.2.4.3`).
+[^c12]: **Marco Marquez:** Adaptar el nombre y soporte del registro al sistema de control de correspondencia o gestión documental externo de la organización.
+[^c13]: **Marco Marquez:** Adaptar el formato y soporte al estándar tecnológico de la organización.
+[^c14]: **Marco Marquez:** Ajustar la frecuencia de revisión según la criticidad y dinamismo regulatorio del entorno de privacidad de la organización.
+[^c15]: **Marco Marquez:** Solo es necesario incluir firma manuscrita si el apartado `3.2` exige firma en documentos impresos.
+[^c16]: **Marco Marquez:** Inserte la razón social o denominación oficial de la organización que implanta el PIMS.
+[^c17]: **Marco Marquez:** Conserve únicamente el rol o los roles aplicables conforme a lo determinado en la cláusula 4.1 (Matriz de contexto y roles PIMS).
+[^c18]: **Marco Marquez:** Ajuste al nombre del rol designado en la organización (p. ej., Oficial de Datos Personales, Responsable de Privacidad o DPO).
+[^c19]: **Marco Marquez:** Adapte al título exacto de la Política de Privacidad vigente en la organización.
+[^c20]: **Marco Marquez:** Si el esquema de clasificación de la organización no utiliza niveles de confidencialidad en el encabezado, elimine este requisito.
+[^c21]: **Marco Marquez:** Indique la ruta exacta de intranet o repositorio documental, o reemplace por el nombre del Sistema de Gestión Documental (DMS).
+[^c22]: **Marco Marquez:** Puede sustituirse por notificaciones automáticas generadas por el sistema de gestión documental.
+[^c23]: **Marco Marquez:** Especifique el repositorio cifrado o carpeta con permisos restringidos (p. ej., gestor documental con MFA y control de acceso basado en roles).
+[^c24]: **Marco Marquez:** Frecuencia recomendada mínima; ajústela si el entorno regulatorio o los tratamientos de PII exigen revisiones semestrales.
+[^c25]: **Marco Marquez:** Adapte el nombre del registro al control de correspondencia o normativa externa utilizado por la organización.
+[^c26]: **Marco Marquez:** Defina el plazo de retención considerando los plazos de prescripción legales o regulatorios en materia de protección de datos.
+[^c27]: **Marco Marquez:** Mantenga actualizada la lista maestra para evitar el uso accidental de versiones obsoletas (7.5.3).

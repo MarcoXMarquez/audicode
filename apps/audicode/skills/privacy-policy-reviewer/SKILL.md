@@ -145,3 +145,9 @@ AudiCode procesa todos los archivos adjuntos de forma **100% local en tu CPU** a
 - **Avisos de Privacidad Integrales (.pdf, .docx)**: Documentos extensos de política de privacidad se convierten a Markdown limpio estructurado vía pymupdf4llm y markitdown, conservando títulos, cláusulas y tablas de finalidades.
 - **Capturas de Capa Informativa (.png, .jpg)**: Avisos de privacidad simplificados o banners de pie de página se analizan con OCR local para auditar su visibilidad y enlaces.
 - **Políticas Pegadas en Bloque**: Textos de más de 12 líneas se compactan automáticamente como snippet adjunto, permitiendo ejecutar /privacy-policy-reviewer de manera limpia.
+
+## Plantillas ISO/IEC 27701:2025 Vinculadas
+
+- `#01` Política del PIMS
+- `#02` Plan de Proyecto e Implementación (15 pasos)
+- `#15` Declaración de Aplicabilidad (SoA ISO/IEC 27701:2025)

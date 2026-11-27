@@ -10,6 +10,74 @@ from app.repository import (
     ProcessRepo,
 )
 from app.core.state import apply_asset_appraisal, state
+from app.config import settings
+from app.core.pims_engine import load_manifest, scan_unfilled_placeholders
+from app.repository.pims_templates_repo import (
+    OrgProfileRepo,
+    PimsTemplateRepo,
+    TemplateInstanceRepo,
+)
+
+
+def seed_pims_templates_and_unsa() -> None:
+    """Seeds the 39 ISO/IEC 27701:2025 templates, UNSA org profile, and 9 pims-unsa instances in 'R'."""
+    import os
+    try:
+        manifest = load_manifest(settings.PIMS_TEMPLATES_ROOT)
+        templates = manifest.get("templates", [])
+        if templates:
+            PimsTemplateRepo.upsert_many(templates)
+            print(f">>> Seeded {len(templates)} ISO/IEC 27701:2025 templates into PimsTemplateRepo.")
+    except Exception as e:
+        print(f">>> Warning seeding PIMS templates: {e}")
+
+    try:
+        existing_profile = OrgProfileRepo.get("unsa")
+        if not existing_profile:
+            OrgProfileRepo.upsert({
+                "tenant_slug": "unsa",
+                "org_name": "Universidad Nacional de San Agustín de Arequipa (UNSA)",
+                "short_name": "UNSA",
+                "ruc": "20163646499",
+                "address": "Calle Santa Catalina N.º 117, Cercado, Arequipa, Perú",
+                "dpo_name": "Marco Márquez (DPO UNSA)",
+                "dpo_email": "dpd@unsa.edu.pe",
+                "pims_role": "BOTH",
+                "jurisdiction": "Perú — Ley N.º 29733 y D.S. N.º 016-2024-JUS",
+                "scope_description": "Sistema de Gestión de Información de Privacidad (PIMS) de la UNSA: Admisión, Matrícula, Bienestar, Biblioteca, Investigación e INFOUNSA.",
+            })
+    except Exception as e:
+        print(f">>> Warning seeding UNSA OrgProfile: {e}")
+
+    # Seed the 9 existing docs/pims-unsa instances in status 'R' (never fake 'V')
+    try:
+        unsa_dir = settings.PIMS_UNSA_DIR
+        if os.path.isdir(unsa_dir):
+            manifest = load_manifest(settings.PIMS_TEMPLATES_ROOT)
+            by_slug = {t["slug"]: t for t in manifest.get("templates", [])}
+            existing_codes = {i.get("instance_code") for i in TemplateInstanceRepo.list_all()}
+            for fname in sorted(os.listdir(unsa_dir)):
+                if not fname.endswith((".docx", ".xlsx")) or fname.startswith("~$"):
+                    continue
+                fpath = os.path.join(unsa_dir, fname)
+                stem = os.path.splitext(fname)[0]
+                code = f"UNSA-{stem[:48]}"
+                if code in existing_codes:
+                    continue
+                matched_tpl = next((t for t in manifest.get("templates", []) if t["slug"].lower() in stem.lower() or stem.lower().replace("_unsa", "") in t["slug"].lower()), manifest["templates"][0])
+                scan = scan_unfilled_placeholders(fpath)
+                TemplateInstanceRepo.upsert({
+                    "template_id": matched_tpl["id"],
+                    "instance_code": code,
+                    "status": "R",
+                    "version": 1.0,
+                    "pims_role_applied": "CONTROLLER",
+                    "unresolved_placeholders": scan.get("placeholders", []),
+                    "completeness_pct": 0.0 if scan.get("count", 0) > 0 else 100.0,
+                    "office_file_path": fpath,
+                })
+    except Exception as e:
+        print(f">>> Warning seeding pims-unsa instances: {e}")
 
 
 def seed_canonical_unsa() -> None:
@@ -115,6 +183,7 @@ def seed_canonical_unsa() -> None:
 
 def sync_from_postgres() -> None:
     """Connects to PostgreSQL on startup and hydrates in-memory fallback stores."""
+    seed_pims_templates_and_unsa()
     db_conn.init_db_pool()
     if not db_conn.is_db_available():
         return

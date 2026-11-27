@@ -54,6 +54,8 @@ apps/audicode/data/.app_key
 apps/audicode/data/*.db
 apps/audicode/data/*.json
 apps/gestitel/client/dist/
+apps/gestitel/server/data/*.db
+apps/gestitel/server/public/media/documents/instances/
 
 # ------------------------------------------------------------------------------
 # 5. Archivos de configuracion de secretos y variables de entorno

@@ -162,3 +162,14 @@ _________________________
 ---
 > **Pie de página:** `Registro de actividades de tratamiento (ROPA) — PII Controller UNSA` | `ver. 2.0 del 24-11-2026` | `Página 1 de 1`
 > *Documento institucional adaptado a ISO/IEC 27701:2025 (2.ª edición), Ley N.º 29733 y D.S. N.º 016-2024-JUS.*
+
+---
+
+## Notas y comentarios de la plantilla
+
+[^c1]: **Marco Marquez:** ROPA Controller UNSA (A.1.2.9): inventario de 16 actividades núcleo alineadas al Mapa de Procesos Institucional 2026 (RCU N.º 0103-2026).
+[^c2]: **Marco Marquez:** Criterio SK-C01 (AudiCode): delimita obligación legal (Art. 14 inc. 1 y 5) frente a consentimiento expreso (Arts. 12 y 13.5) para prevenir sobre-consentimiento (R-016).
+[^c3]: **Marco Marquez:** ROPA-UNSA-01 (Matrícula regular): amparada en Ley Universitaria N.º 30220 Art. 97 y Ley 29733 Art. 14; NO requiere consentimiento (R-016).
+[^c4]: **Marco Marquez:** ROPA-UNSA-02 (Admisión / CEPRUNSA): en revisión por validación obligatoria de representante legal para postulantes menores de edad (R-013).
+[^c5]: **Marco Marquez:** ROPA-UNSA-04 (Comedor Biométrico TUPA N.º 24): tratamiento de datos sensibles biométricos/salud; exige consentimiento escrito (Art. 13.5, R-003) y EIPD #29 (R-020).
+[^c6]: **Marco Marquez:** Estado operativo sincronizado automáticamente con las fórmulas COUNTIF de la hoja Resumen KPIs (no editar las fórmulas de la hoja 3).

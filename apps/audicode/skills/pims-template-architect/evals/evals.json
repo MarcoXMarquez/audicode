@@ -1,0 +1,10 @@
+{
+  "skill_name": "pims-template-architect",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Evaluar si una instancia PIMS con 0 placeholders y 0 comentarios OOXML puede promoverse a 'V' bajo R-023.",
+      "expected_output": "ready_for_vigente=True"
+    }
+  ]
+}

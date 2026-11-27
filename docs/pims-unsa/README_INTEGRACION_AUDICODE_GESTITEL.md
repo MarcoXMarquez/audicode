@@ -1,26 +1,27 @@
 # Guía de Integración Técnica: AudiCode PIMS, GESTITEL y Evidencia Forense UNSA
 
-**Alcance:** Integración operativa de las 9 plantillas ISO/IEC 27701:2025 (`01_`–`09_`), los insumos reales de Transparencia UNSA, la base de datos PostgreSQL de **GESTITEL (`:8000`)** y el motor determinista + RAG del agente **AudiCode (`:7000`)**.  
+**Alcance:** Integración operativa de las 9 plantillas ISO/IEC 27701:2025 (`01_`–`09_`, homologadas visualmente al estándar corporativo `iso-27001-2013` y enriquecidas con comentarios nativos OOXML de revisión/brecha firmados por `Marco Marquez` [`MM`]), los insumos reales de Transparencia UNSA, la base de datos PostgreSQL de **GESTITEL (`:8000`)** y el motor determinista + RAG del agente **AudiCode (`:7000`)**.  
 **Dataset asociado:**
-- [dataset_sintetico_unsa_consentimientos.json](file:///home/marco/Projects/Auditoria/UNSA_PIMS_Agente_Consentimiento/dataset_sintetico_unsa_consentimientos.json) (22 registros sintéticos con SHA-256 canónico)
-- [dataset_sintetico_unsa_consentimientos.csv](file:///home/marco/Projects/Auditoria/UNSA_PIMS_Agente_Consentimiento/dataset_sintetico_unsa_consentimientos.csv) (espejo tabular UTF-8 sin BOM)
+- [`dataset_sintetico_unsa_consentimientos.json`](dataset_sintetico_unsa_consentimientos.json) (22 registros sintéticos con SHA-256 canónico)
+- [`dataset_sintetico_unsa_consentimientos.csv`](dataset_sintetico_unsa_consentimientos.csv) (espejo tabular UTF-8 sin BOM)
+**Plan de integración modular:** [`docs/architecture/plan-integracion-27701/00_indice_y_arquitectura.md`](../architecture/plan-integracion-27701/00_indice_y_arquitectura.md)
 
 ---
 
-## 1. Inventario de Insumos Reales (`UNSA-TRANSPARENCIA/`) y 6 Hallazgos Forenses para Sustentación
+## 1. Inventario de Insumos Reales (`../unsa-transparency/`) y 6 Hallazgos Forenses para Sustentación
 
 ### 1.1 Inventario documental descargado y verificado
-Todos los instrumentos primarios de la UNSA se encuentran almacenados, indexados en [_pdf_md_index.csv](file:///home/marco/Projects/Auditoria/UNSA-TRANSPARENCIA/_pdf_md_index.csv) y convertidos a Markdown limpio en `UNSA-TRANSPARENCIA/md/`:
+Todos los instrumentos primarios de la UNSA se encuentran almacenados, indexados en [`_pdf_md_index.csv`](../unsa-transparency/_pdf_md_index.csv) y convertidos a Markdown limpio en [`docs/unsa-transparency/md/`](../unsa-transparency/md/):
 
 | # | Documento Oficial UNSA | Resolución / Fecha | Archivo Markdown Fuente | Documento de Extracción Forense |
 | :---: | :--- | :--- | :--- | :--- |
-| 1 | Reglamento de Organización y Funciones (ROF) y Organigrama (75 págs., 166 arts., 73 unidades) | `RCU N° 0306-2022` (05/07/2022) | [RCU-0306-2022_ROF_Organigrama_UNSA.md](file:///home/marco/Projects/Auditoria/UNSA-TRANSPARENCIA/md/RCU-0306-2022_ROF_Organigrama_UNSA.md) | [EXTRACCION_ROF_PROCESOS_PEI.md](file:///home/marco/Projects/Auditoria/UNSA-TRANSPARENCIA/EXTRACCION_ROF_PROCESOS_PEI.md) |
-| 2 | Mapa de Procesos Institucional 2026 v1.0 (16 procesos Nivel 0: `E1–E6`, `M1–M4`, `S1–S6` y 47 productos) | `RCU N° 0103-2026` (11/03/2026, acata `R.M. 051-2026-MINEDU`) | [RCU-0103-2026_Mapa_Procesos_2026_UNSA.md](file:///home/marco/Projects/Auditoria/UNSA-TRANSPARENCIA/md/RCU-0103-2026_Mapa_Procesos_2026_UNSA.md) | [EXTRACCION_ROF_PROCESOS_PEI.md](file:///home/marco/Projects/Auditoria/UNSA-TRANSPARENCIA/EXTRACCION_ROF_PROCESOS_PEI.md) |
-| 3 | Plan Estratégico Institucional (PEI) 2025–2030 (`OEI.01–OEI.05`, brechas digitales y cambio climático) | `RCU N° 0551-2024` (02/12/2024) | [RCU-0551-2024_PEI_2025_2030_UNSA.md](file:///home/marco/Projects/Auditoria/UNSA-TRANSPARENCIA/md/RCU-0551-2024_PEI_2025_2030_UNSA.md) | [EXTRACCION_ROF_PROCESOS_PEI.md](file:///home/marco/Projects/Auditoria/UNSA-TRANSPARENCIA/EXTRACCION_ROF_PROCESOS_PEI.md) |
-| 4 | Texto Único de Procedimientos Administrativos (TUPA, 74 procedimientos vigentes) | `RCU N° 0936-2017` (05/12/2017) | [RCU-0936-2017_TUPA_UNSA.md](file:///home/marco/Projects/Auditoria/UNSA-TRANSPARENCIA/md/RCU-0936-2017_TUPA_UNSA.md) | [EXTRACCION_TUPA_FUT_POLITICAS.md](file:///home/marco/Projects/Auditoria/UNSA-TRANSPARENCIA/EXTRACCION_TUPA_FUT_POLITICAS.md) |
-| 5 | Formulario Único de Trámite (FUT) y modif. Procedimiento N.º 3 | `RCU N° 0262-2020` (28/04/2020) | [RCU-0262-2020_FUT_UNSA.md](file:///home/marco/Projects/Auditoria/UNSA-TRANSPARENCIA/md/RCU-0262-2020_FUT_UNSA.md) | [EXTRACCION_TUPA_FUT_POLITICAS.md](file:///home/marco/Projects/Auditoria/UNSA-TRANSPARENCIA/EXTRACCION_TUPA_FUT_POLITICAS.md) |
-| 6 | Política de Privacidad General de la UNSA | Marzo, 2021 | [Politica_Privacidad_UNSA_actual.md](file:///home/marco/Projects/Auditoria/UNSA-TRANSPARENCIA/md/Politica_Privacidad_UNSA_actual.md) | [EXTRACCION_TUPA_FUT_POLITICAS.md](file:///home/marco/Projects/Auditoria/UNSA-TRANSPARENCIA/EXTRACCION_TUPA_FUT_POLITICAS.md) |
-| 7 | Política de Privacidad de INFOUNSA | Sin fecha ni versión | [Politica_Privacidad_InfoUNSA_actual.md](file:///home/marco/Projects/Auditoria/UNSA-TRANSPARENCIA/md/Politica_Privacidad_InfoUNSA_actual.md) | [EXTRACCION_TUPA_FUT_POLITICAS.md](file:///home/marco/Projects/Auditoria/UNSA-TRANSPARENCIA/EXTRACCION_TUPA_FUT_POLITICAS.md) |
+| 1 | Reglamento de Organización y Funciones (ROF) y Organigrama (75 págs., 166 arts., 73 unidades) | `RCU N° 0306-2022` (05/07/2022) | [`RCU-0306-2022_ROF_Organigrama_UNSA.md`](../unsa-transparency/md/RCU-0306-2022_ROF_Organigrama_UNSA.md) | [`EXTRACCION_ROF_PROCESOS_PEI.md`](../unsa-transparency/EXTRACCION_ROF_PROCESOS_PEI.md) |
+| 2 | Mapa de Procesos Institucional 2026 v1.0 (16 procesos Nivel 0: `E1–E6`, `M1–M4`, `S1–S6` y 47 productos) | `RCU N° 0103-2026` (11/03/2026, acata `R.M. 051-2026-MINEDU`) | [`RCU-0103-2026_Mapa_Procesos_2026_UNSA.md`](../unsa-transparency/md/RCU-0103-2026_Mapa_Procesos_2026_UNSA.md) | [`EXTRACCION_ROF_PROCESOS_PEI.md`](../unsa-transparency/EXTRACCION_ROF_PROCESOS_PEI.md) |
+| 3 | Plan Estratégico Institucional (PEI) 2025–2030 (`OEI.01–OEI.05`, brechas digitales y cambio climático) | `RCU N° 0551-2024` (02/12/2024) | [`RCU-0551-2024_PEI_2025_2030_UNSA.md`](../unsa-transparency/md/RCU-0551-2024_PEI_2025_2030_UNSA.md) | [`EXTRACCION_ROF_PROCESOS_PEI.md`](../unsa-transparency/EXTRACCION_ROF_PROCESOS_PEI.md) |
+| 4 | Texto Único de Procedimientos Administrativos (TUPA, 74 procedimientos vigentes) | `RCU N° 0936-2017` (05/12/2017) | [`RCU-0936-2017_TUPA_UNSA.md`](../unsa-transparency/md/RCU-0936-2017_TUPA_UNSA.md) | [`EXTRACCION_TUPA_FUT_POLITICAS.md`](../unsa-transparency/EXTRACCION_TUPA_FUT_POLITICAS.md) |
+| 5 | Formulario Único de Trámite (FUT) y modif. Procedimiento N.º 3 | `RCU N° 0262-2020` (28/04/2020) | [`RCU-0262-2020_FUT_UNSA.md`](../unsa-transparency/md/RCU-0262-2020_FUT_UNSA.md) | [`EXTRACCION_TUPA_FUT_POLITICAS.md`](../unsa-transparency/EXTRACCION_TUPA_FUT_POLITICAS.md) |
+| 6 | Política de Privacidad General de la UNSA | Marzo, 2021 | [`Politica_Privacidad_UNSA_actual.md`](../unsa-transparency/md/Politica_Privacidad_UNSA_actual.md) | [`EXTRACCION_TUPA_FUT_POLITICAS.md`](../unsa-transparency/EXTRACCION_TUPA_FUT_POLITICAS.md) |
+| 7 | Política de Privacidad de INFOUNSA | Sin fecha ni versión | [`Politica_Privacidad_InfoUNSA_actual.md`](../unsa-transparency/md/Politica_Privacidad_InfoUNSA_actual.md) | [`EXTRACCION_TUPA_FUT_POLITICAS.md`](../unsa-transparency/EXTRACCION_TUPA_FUT_POLITICAS.md) |
 
 ---
 
@@ -45,7 +46,7 @@ Todos los instrumentos primarios de la UNSA se encuentran almacenados, indexados
 
 ### 2.1 Matriz de trazabilidad de las 9 plantillas ISO/IEC 27701:2025 (`01_`–`09_`)
 
-> **Fuente estructural:** [MAPEO_ISO27701_2025_A_PLANTILLAS.md](file:///home/marco/Projects/Auditoria/ISO27701-2025_plantillas/MAPEO_ISO27701_2025_A_PLANTILLAS.md) y arquitectura técnica en [05_arquitectura_y_blueprint_agente_consentimiento.md](file:///home/marco/Projects/Auditoria/05_arquitectura_y_blueprint_agente_consentimiento.md) y [02_modelo_datos_y_normativa_pims.md](file:///home/marco/Projects/Auditoria/02_modelo_datos_y_normativa_pims.md).
+> **Fuente estructural:** [MAPEO_ISO27701_2025_A_PLANTILLAS.md](../templates/iso-27701-2025/MAPEO_ISO27701_2025_A_PLANTILLAS.md) y arquitectura técnica en [05_arquitectura_y_blueprint_agente_consentimiento.md](../architecture/05_arquitectura_y_blueprint_agente_consentimiento.md) y [02_modelo_datos_y_normativa_pims.md](../architecture/02_modelo_datos_y_normativa_pims.md).
 
 | Bloque Plantilla (`01_`–`09_`) | Alcance ISO/IEC 27701:2025 en UNSA | Tablas PostgreSQL GESTITEL (Esquema `demo`) | Reglas AudiCode (`R-001`–`R-018`) y Skills (`SK-C01`–`SK-C06`) | Tools MCP (`consent_pims`) |
 | :--- | :--- | :--- | :--- | :--- |
@@ -71,7 +72,7 @@ Todos los instrumentos primarios de la UNSA se encuentran almacenados, indexados
    ROPA inmutable (correcciones solo vía `annuls_id` autorreferencial). Registra `operation_type` (`ACCESS`, `DOWNLOAD`, `SHARE_THIRD_PARTY`, `INTL_TRANSFER`, `DELETION`), `recipient`, `legal_basis`, `is_cross_border` (`boolean`), `destination_country` y `data_categories_involved` (`jsonb`), habilitando el control de `R-011`.
 
 ### 2.3 Nota de alineamiento técnico: Blueprint `05_` vs. implementación `rules.py`
-Este dataset y guía siguen exactamente la numeración canónica de **18 reglas (`R-001`–`R-018`), 6 skills (`SK-C01`–`SK-C06`) y 7 tools MCP** documentada en [05_arquitectura_y_blueprint_agente_consentimiento.md](file:///home/marco/Projects/Auditoria/05_arquitectura_y_blueprint_agente_consentimiento.md) (incluyendo reglas explícitas para `is_cross_border` en `R-011`, `is_sensitive_pii` en `R-003`, `channel` en `R-005`, `DPA` en `R-015` y `DNI vs. Titular` en `R-017`). En la base de código prototipo de Fase 2C (`audicode/src/audicode/features/consent_engine/rules.py`), algunos códigos (`R-007`, `R-010`, `R-011`, `R-012`, `R-013`, `R-014`, `R-017`) corresponden a una numeración preliminar anterior; al ejecutar pruebas automatizadas sobre este dataset debe tomarse la especificación del Blueprint `05_` como referencia de aserción (`expected_rule_triggered`).
+Este dataset y guía siguen exactamente la numeración canónica de **18 reglas (`R-001`–`R-018`), 6 skills (`SK-C01`–`SK-C06`) y 7 tools MCP** documentada en [05_arquitectura_y_blueprint_agente_consentimiento.md](../architecture/05_arquitectura_y_blueprint_agente_consentimiento.md) (incluyendo reglas explícitas para `is_cross_border` en `R-011`, `is_sensitive_pii` en `R-003`, `channel` en `R-005`, `DPA` en `R-015` y `DNI vs. Titular` en `R-017`). En la base de código prototipo de Fase 2C (`apps/audicode/src/audicode/features/consent_engine/rules.py`), algunos códigos (`R-007`, `R-010`, `R-011`, `R-012`, `R-013`, `R-014`, `R-017`) corresponden a una numeración preliminar anterior; el plan [`fase_0_manifiesto_y_alineamiento_normativo.md`](../architecture/plan-integracion-27701/fase_0_manifiesto_y_alineamiento_normativo.md) establece su unificación en `rules_catalog.py`.
 
 ---
 

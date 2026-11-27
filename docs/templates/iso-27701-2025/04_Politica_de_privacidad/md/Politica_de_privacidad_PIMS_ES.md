@@ -148,20 +148,26 @@ _________________________
 > *Plantilla PIMS adaptada a ISO/IEC 27701:2025 (2.ª edición).*
 
 ---
+
 ## Notas y comentarios de la plantilla
 
-[^c1]: Esta Política cumple los requisitos de la cláusula `5.2` (Política de privacidad), `5.3` y los controles `A.3.3` y `A.3.4` de ISO/IEC 27701:2025. No debe confundirse con el *Aviso de Privacidad* externo dirigido exclusivamente a titulares de PII (`A.1.3.3` / `A.1.3.4`), aunque ambos deben ser coherentes entre sí.
-[^c2]: Se deben completar todos los campos marcados con corchetes `[ ]`.
-[^c3]: El código debe coincidir con el sistema de codificación documental de la organización; puede eliminarse esta fila si no aplica.
-[^c4]: Referenciar las políticas del programa de seguridad de la información vigente (`6.1.3 c)`).
-[^c5]: Referenciar el procedimiento que cubre los controles `A.3.11` y `A.3.12` respecto a incidentes relacionados con PII.
-[^c6]: Conviene formular objetivos cuantificables en un registro o plan de objetivos de privacidad (`6.2`), por ejemplo: «resolver el 100 % de las solicitudes de titulares de PII dentro del plazo legal» o «reducir incidentes de privacidad en un `[X %]`».
-[^c7]: Evaluar si la frecuencia anual o semestral es adecuada para la organización.
-[^c8]: Enumerar las leyes y jurisdicciones específicas aplicables en el país o países donde opera la organización o residen los titulares de PII.
-[^c9]: Debe ser un miembro de la alta dirección con autoridad ejecutiva dentro del alcance del PIMS.
-[^c10]: Pueden designarse varias personas o un comité si el alcance o la separación de roles (*Controller* / *Processor*) así lo requiere.
-[^c11]: Corresponde al órgano directivo supremo dentro del alcance del PIMS (directorio, gerencia general, consejo administrativo, etc.).
-[^c12]: Se pueden establecer canales diferenciados para incidentes técnicos de seguridad y para incidentes o consultas de privacidad/PII.
-[^c13]: Ajustar la frecuencia de revisión según cambios normativos o de negocio.
-[^c14]: La Política de Privacidad debe ser aprobada formalmente por la alta dirección (`5.2`).
-[^c15]: Solo es necesario si el Procedimiento para control de documentos y registros del PIMS establece firma en documentos impresos.
+[^c1]: **Marco Marquez:** Esta Política cumple los requisitos de la cláusula `5.2` (Política de privacidad), `5.3` y los controles `A.3.3` y `A.3.4` de ISO/IEC 27701:2025. No debe confundirse con el *Aviso de Privacidad* externo dirigido exclusivamente a titulares de PII (`A.1.3.3` / `A.1.3.4`), aunque ambos deben ser coherentes entre sí.
+[^c2]: **Marco Marquez:** Se deben completar todos los campos marcados con corchetes `[ ]`.
+[^c3]: **Marco Marquez:** El código debe coincidir con el sistema de codificación documental de la organización; puede eliminarse esta fila si no aplica.
+[^c4]: **Marco Marquez:** Referenciar las políticas del programa de seguridad de la información vigente (`6.1.3 c)`).
+[^c5]: **Marco Marquez:** Referenciar el procedimiento que cubre los controles `A.3.11` y `A.3.12` respecto a incidentes relacionados con PII.
+[^c6]: **Marco Marquez:** Conviene formular objetivos cuantificables en un registro o plan de objetivos de privacidad (`6.2`), por ejemplo: «resolver el 100 % de las solicitudes de titulares de PII dentro del plazo legal» o «reducir incidentes de privacidad en un `[X %]`».
+[^c7]: **Marco Marquez:** Evaluar si la frecuencia anual o semestral es adecuada para la organización.
+[^c8]: **Marco Marquez:** Enumerar las leyes y jurisdicciones específicas aplicables en el país o países donde opera la organización o residen los titulares de PII.
+[^c9]: **Marco Marquez:** Debe ser un miembro de la alta dirección con autoridad ejecutiva dentro del alcance del PIMS.
+[^c10]: **Marco Marquez:** Pueden designarse varias personas o un comité si el alcance o la separación de roles (*Controller* / *Processor*) así lo requiere.
+[^c11]: **Marco Marquez:** Corresponde al órgano directivo supremo dentro del alcance del PIMS (directorio, gerencia general, consejo administrativo, etc.).
+[^c12]: **Marco Marquez:** Se pueden establecer canales diferenciados para incidentes técnicos de seguridad y para incidentes o consultas de privacidad/PII.
+[^c13]: **Marco Marquez:** Ajustar la frecuencia de revisión según cambios normativos o de negocio.
+[^c14]: **Marco Marquez:** La Política de Privacidad debe ser aprobada formalmente por la alta dirección (`5.2`).
+[^c15]: **Marco Marquez:** Solo es necesario si el Procedimiento para control de documentos y registros del PIMS establece firma en documentos impresos.
+[^c16]: **Marco Marquez:** Personalice con la razón social completa de la organización.
+[^c17]: **Marco Marquez:** La cláusula 5.2 exige que la Política de Privacidad sea establecida y respaldada explícitamente por la Alta Dirección.
+[^c18]: **Marco Marquez:** La política debe proporcionar el marco de referencia para establecer los objetivos de privacidad medibles (6.2 y 9.1).
+[^c19]: **Marco Marquez:** Asegure coherencia entre esta política interna del PIMS y los avisos de privacidad públicos dirigidos a los titulares.
+[^c20]: **Marco Marquez:** Incluya firma de la Alta Dirección o aprobación formal según su control documental.

@@ -1,0 +1,2877 @@
+{
+  "manifest_version": "1.0.0",
+  "standard": "ISO/IEC 27701:2025",
+  "total_templates": 39,
+  "role_profiles": {
+    "BOTH": {
+      "controls_total": 78,
+      "soa_slug": "tpl-soa-full",
+      "audit_check_slug": "tpl-audit-check-full"
+    },
+    "CONTROLLER": {
+      "controls_total": 60,
+      "soa_slug": "tpl-soa-controller",
+      "audit_check_slug": "tpl-audit-check-ctrl"
+    },
+    "PROCESSOR": {
+      "controls_total": 47,
+      "soa_slug": "tpl-soa-processor",
+      "audit_check_slug": "tpl-audit-check-proc"
+    }
+  },
+  "transactional_templates": [
+    {
+      "slug": "tx-document",
+      "file": "document_template.xlsx",
+      "kind": "transactional_io",
+      "columns": 7
+    },
+    {
+      "slug": "tx-process",
+      "file": "process_template.xlsx",
+      "kind": "transactional_io",
+      "columns": 7
+    },
+    {
+      "slug": "tx-asset",
+      "file": "asset_template.xlsx",
+      "kind": "transactional_io",
+      "columns": 22
+    },
+    {
+      "slug": "tx-consent",
+      "file": "consent_template.xlsx",
+      "kind": "transactional_io",
+      "columns": 19
+    }
+  ],
+  "templates": [
+    {
+      "id": 1,
+      "template_code": "TPL-27701-01",
+      "slug": "tpl-blank-pims",
+      "title": "Plantilla en Blanco PIMS",
+      "kind": "iso27701_pims",
+      "folder_group": "root",
+      "tier": "T3",
+      "pims_role": "A",
+      "is_mandatory_iso": false,
+      "file_format": "docx",
+      "gestitel_module": "documents",
+      "iso_clauses": [
+        "7.5.2",
+        "7.5.3",
+        "A.3.14"
+      ],
+      "annex_a_controls": [
+        "A.3.14"
+      ],
+      "law_29733_refs": [
+        "Ley 29733"
+      ],
+      "source_office_path": "Plantilla_en_blanco_PIMS_ES.docx",
+      "source_md_path": "md/Plantilla_en_blanco_PIMS_ES.md",
+      "master_sha256": "4f178db2acf2a3b3b41261e95130dab46837ebe2bede23472172f5dca310b7b2",
+      "md_sha256": "248d1900a581e1204782643c790bbb050f9eab96f51823daad58b3eb7fbef42c",
+      "placeholder_schema": [
+        "[nombre de la organización]",
+        "[nivel de confidencialidad]",
+        "[logo de la organización]",
+        "[TÍTULO DE SU DOCUMENTO PIMS]",
+        "[1. Objetivo, alcance y usuarios]",
+        "[2. Documentos de referencia]",
+        "[Sección principal]",
+        "[4. Gestión de registros guardados en base a este documento]",
+        "[5. Validez y gestión de documentos]",
+        "[Delegado de Protección de Datos / DPO]",
+        "[indicar cláusulas y/o controles del Anexo A aplicables]",
+        "[Otros documentos, procedimientos o registros del PIMS aplicables]",
+        "[fecha]",
+        "[cargo / Delegado de Protección de Datos / DPO]",
+        "[Ingrese uno o varios criterios de eficacia y adecuación vinculados al PIMS]",
+        "[cargo]",
+        "[nombre]",
+        "[firma]",
+        "[Título de su documento PIMS]",
+        "[versión]"
+      ],
+      "audicode_skills": [
+        "pims-template-architect"
+      ],
+      "audicode_rules": [
+        "R-023"
+      ],
+      "rubric_id": "rubric_pims_generic_doc",
+      "docx_spec": {
+        "has_title_pg": true,
+        "meta_table_headerless": true,
+        "history_rows_preallocated": 8,
+        "has_native_ooxml_comments": true,
+        "comment_count": 7
+      }
+    },
+    {
+      "id": 2,
+      "template_code": "TPL-27701-02",
+      "slug": "tpl-impl-diagram",
+      "title": "Diagrama del Proceso de Implementación ISO/IEC 27701:2025",
+      "kind": "iso27701_pims",
+      "folder_group": "root",
+      "tier": "T3",
+      "pims_role": "A",
+      "is_mandatory_iso": false,
+      "file_format": "docx",
+      "gestitel_module": "dashboard",
+      "iso_clauses": [
+        "0.1",
+        "4-10"
+      ],
+      "annex_a_controls": [
+        "A.1",
+        "A.2",
+        "A.3"
+      ],
+      "law_29733_refs": [
+        "Ley 29733",
+        "D.S. 016-2024-JUS"
+      ],
+      "source_office_path": "Diagram_of_ISO_27701_2025_Implementation_Process_ES.docx",
+      "source_md_path": "md/Diagram_of_ISO_27701_2025_Implementation_Process_ES.md",
+      "master_sha256": "ae645e0d23c1cb514e13453ac48985cf8738aeb23ed0f68d410aacae3ef3cf28",
+      "md_sha256": "5c52d640291f3e3036be4b00829ca79e9f0573a09632b57422c1a8ed30a172da",
+      "placeholder_schema": [
+        "[\"1. Obtener el apoyo de la alta dirección 5.1\"]",
+        "[\"2. Crear el proyecto PIMS - no obligatorio 5.3, 7.1\"]",
+        "[\"3. Contexto, cambio climático y roles PIMS 4.1\"]",
+        "[\"4. Partes interesadas, titulares de PII y requisitos 4.2, A.3.13\"]",
+        "[\"6. Procedimientos de apoyo 7.5, 9.2, 10.2, A.3.5, A.3.14\"]",
+        "[\"7. Registro de Actividades de Tratamiento ROPA A.1.2.9 / A.2.2.7\"]",
+        "[\"8. Metodología y criterios de riesgo de privacidad 6.1.2\"]",
+        "[\"9. Evaluación de riesgos de privacidad y DPIA 6.1.2, 8.2, A.1.2.6\"]",
+        "[\"10. Selección de controles por rol y Declaración de Aplicabilidad 6.1.3 c)-e)\"]",
+        "[\"Rol PII Controller / Joint Controller: Tabla A.1\"]",
+        "[\"Rol PII Processor: Tabla A.2\"]",
+        "[\"Seguridad de PII ambos roles: Tabla A.3 + Prog. Seguridad\"]",
+        "[\"Declaración de Aplicabilidad SoA del PIMS\"]",
+        "[\"11. Plan de tratamiento de riesgos y aceptación residual 6.1.3 f)-g)\"]",
+        "[\"13. Plan de capacitación y concienciación en privacidad 7.2, 7.3, A.3.17\"]",
+        "[\"14. Operar el PIMS 8.1-8.3\"]",
+        "[\"15. Auditoría interna 9.2, A.3.15 y medidas correctivas 10.2\"]",
+        "[\"16. Revisión por parte de la dirección 9.3.1-9.3.3 y mejora continua 10.1\"]",
+        "[\"17. Fase 1 de auditoría de certificación - Revisión documental\"]",
+        "[\"18. Fase 2 de auditoría de certificación - Auditoría principal\"]",
+        "[\"Informe Fase 1 + Medidas correctivas 10.2\"]",
+        "[\"Informe Fase 2 + Medidas correctivas 10.2 + Certificado PIMS\"]",
+        "[\"Plan del proyecto PIMS + Presupuesto y recursos\"]",
+        "[\"Matriz de contexto, cambio climático y roles Controller/Processor\"]",
+        "[\"Lista de requisitos de privacidad y partes interesadas\"]",
+        "[\"Alcance del PIMS + Política de Privacidad + Objetivos\"]",
+        "[\"Procedimientos control documental, auditoría, medidas correctivas\"]",
+        "[\"ROPA por rol Controller / Processor\"]",
+        "[\"Metodología y criterios de aceptación de riesgo de privacidad\"]",
+        "[\"Informe de evaluación de riesgos + DPIA\"]",
+        "[\"Plan de tratamiento de riesgos + Aceptación residual\"]",
+        "[\"Registros de implementación y contratos DPA\"]",
+        "[\"Matriz de competencias y calendario de concienciación\"]",
+        "[\"Registros operativos del PIMS\"]",
+        "[\"Informe de auditoría interna + Medidas correctivas 10.2\"]",
+        "[\"Minutas de revisión por la dirección 9.3.3\"]",
+        "[versión]",
+        "[fecha]"
+      ],
+      "audicode_skills": [
+        "pims-template-architect"
+      ],
+      "audicode_rules": [
+        "R-023"
+      ],
+      "rubric_id": "rubric_pims_generic_doc",
+      "docx_spec": {
+        "has_title_pg": false,
+        "meta_table_headerless": true,
+        "history_rows_preallocated": 1,
+        "has_native_ooxml_comments": true,
+        "comment_count": 6
+      }
+    },
+    {
+      "id": 3,
+      "template_code": "TPL-27701-03",
+      "slug": "tpl-doc-control-proc",
+      "title": "Procedimiento para el Control de Documentos y Registros PIMS",
+      "kind": "iso27701_pims",
+      "folder_group": "00_",
+      "tier": "T3",
+      "pims_role": "A",
+      "is_mandatory_iso": false,
+      "file_format": "docx",
+      "gestitel_module": "documents",
+      "iso_clauses": [
+        "7.5.1",
+        "7.5.2",
+        "7.5.3"
+      ],
+      "annex_a_controls": [
+        "A.3.5",
+        "A.3.6",
+        "A.3.14"
+      ],
+      "law_29733_refs": [
+        "Ley 25323",
+        "D.S. 016-2024-JUS"
+      ],
+      "source_office_path": "00_Procedimiento_para_control_de_documentos_y_registros_PIMS/Procedimiento_para_control_de_documentos_y_registros_PIMS_ES.docx",
+      "source_md_path": "00_Procedimiento_para_control_de_documentos_y_registros_PIMS/md/Procedimiento_para_control_de_documentos_y_registros_PIMS_ES.md",
+      "master_sha256": "9f478824722992820768e42d7e687c28b3f2d03d668f97925f0e005612012e15",
+      "md_sha256": "76c09ca1ee2a4619a04fe4e01ed0da9580da55b28cadecb1928324ac00a8346a",
+      "placeholder_schema": [
+        "[nombre de la organización]",
+        "[nivel de confidencialidad]",
+        "[logo de la organización]",
+        "[1. Objetivo, alcance y usuarios]",
+        "[2. Documentos de referencia]",
+        "[3. Control de documentos internos]",
+        "[3.1. Formato, identificación y clasificación de los documentos]",
+        "[3.2. Revisión y aprobación de documentos]",
+        "[3.3. Publicación, distribución y control de versiones obsoletas]",
+        "[3.3.1. Documentos con nivel de confidencialidad público o interno]",
+        "[3.3.2. Documentos con mayor nivel de confidencialidad o que contienen PII]",
+        "[3.4. Actualizaciones de documentos]",
+        "[3.5. Control y protección de registros del PIMS]",
+        "[4. Documentos externos]",
+        "[5. Gestión de registros guardados en base a este documento]",
+        "[6. Validez y gestión de documentos]",
+        "[papel, electrónico, audio, vídeo, bases de datos, etc.]",
+        "[Delegado de Protección de Datos / DPO]",
+        "[Política para la clasificación y manejo de la información y PII]",
+        "[Otros documentos y normas relacionadas con control de documentos]",
+        "[tipografía, plantilla corporativa, formato electrónico/impreso]",
+        "[cargo / Delegado de Protección de Datos / DPO]",
+        "[cargo]",
+        "[Intranet / repositorio documental del PIMS]",
+        "[nombre de la carpeta]",
+        "[correo electrónico / canal interno]",
+        "[carpeta de documentos obsoletos]",
+        "[ubicación segura con control de acceso]",
+        "[una vez al año]",
+        "[Registro de documentos externos / Registro de correspondencia entrante]",
+        "[formato electrónico]",
+        "[Nombre de carpeta / sistema de gestión documental]",
+        "[3 años / plazo legal aplicable]",
+        "[fecha]",
+        "[nombre y apellido]",
+        "[firma]",
+        "[versión]",
+        "[ubicación]"
+      ],
+      "audicode_skills": [
+        "pims-template-architect"
+      ],
+      "audicode_rules": [
+        "R-018",
+        "R-023"
+      ],
+      "rubric_id": "rubric_pims_generic_doc",
+      "docx_spec": {
+        "has_title_pg": true,
+        "meta_table_headerless": true,
+        "history_rows_preallocated": 8,
+        "has_native_ooxml_comments": true,
+        "comment_count": 27
+      }
+    },
+    {
+      "id": 4,
+      "template_code": "TPL-27701-04",
+      "slug": "tpl-project-plan",
+      "title": "Plan del Proyecto de Implementación del PIMS",
+      "kind": "iso27701_pims",
+      "folder_group": "01_",
+      "tier": "T3",
+      "pims_role": "A",
+      "is_mandatory_iso": false,
+      "file_format": "docx",
+      "gestitel_module": "documents",
+      "iso_clauses": [
+        "5.1",
+        "5.3",
+        "7.1"
+      ],
+      "annex_a_controls": [],
+      "law_29733_refs": [
+        "D.S. 016-2024-JUS Arts. 38-39"
+      ],
+      "source_office_path": "01_Plan_del_proyecto_PIMS/Plan_del_proyecto_PIMS_ES.docx",
+      "source_md_path": "01_Plan_del_proyecto_PIMS/md/Plan_del_proyecto_PIMS_ES.md",
+      "master_sha256": "a4c1befe0ef0375be2de95e58215565ea47f305fa72f84118064c05c7135fa28",
+      "md_sha256": "2df873321ccfb0a05bc4147d7ace7248bd7209cf954aee6918a84db5ef1f6f1e",
+      "placeholder_schema": [
+        "[nombre de la organización]",
+        "[nivel de confidencialidad]",
+        "[logo de la organización]",
+        "[1. Objetivo, alcance y usuarios]",
+        "[2. Documentos de referencia]",
+        "[3. Proyecto de implementación del PIMS]",
+        "[3.1. Objetivo del proyecto]",
+        "[3.2. Resultados y entregables del proyecto]",
+        "[3.3. Plazos de entrega y aceptación]",
+        "[3.4. Organización del proyecto y recursos]",
+        "[3.4.1. Promotor del proyecto (Alta dirección)]",
+        "[3.4.2. Gerente del proyecto PIMS]",
+        "[3.4.3. Equipo del proyecto]",
+        "[3.5. Principales riesgos del proyecto]",
+        "[3.6. Herramientas para implementación del proyecto y generación de informes]",
+        "[4. Gestión de registros guardados en base a este documento]",
+        "[5. Validez y gestión de documentos]",
+        "[alta dirección]",
+        "[Delegado de Protección de Datos / DPO]",
+        "[Metodología corporativa para la gestión de proyectos]",
+        "[Política de Privacidad / Documento de Alcance del PIMS, una vez aprobados]",
+        "[fecha]",
+        "[Procedimiento para control de documentos y registros del PIMS]",
+        "[Procedimiento y matriz de contexto, roles, cambio climático y requisitos]",
+        "[Documento sobre el alcance del PIMS]",
+        "[Política de Privacidad]",
+        "[Registro de Actividades de Tratamiento (ROPA)]",
+        "[Metodología, evaluación de riesgos de privacidad y DPIA]",
+        "[Declaración de Aplicabilidad (SoA) y Plan de tratamiento de riesgos]",
+        "[Plan de capacitación y concienciación PIMS]",
+        "[Procedimiento de auditoría interna y auditoría interna inicial]",
+        "[Minutas de revisión por parte de la dirección y medidas correctivas]",
+        "[nombre, cargo de la alta dirección]",
+        "[intranet / plataforma colaborativa]",
+        "[y los miembros autorizados del equipo]",
+        "[mensualmente]",
+        "[formato electrónico]",
+        "[Carpeta compartida del proyecto PIMS]",
+        "[Gerente del proyecto PIMS]",
+        "[3 años]",
+        "[cargo / Gerente del proyecto PIMS]",
+        "[cargo]",
+        "[nombre]",
+        "[firma]",
+        "[versión]"
+      ],
+      "audicode_skills": [
+        "pims-template-architect"
+      ],
+      "audicode_rules": [
+        "R-014",
+        "R-023"
+      ],
+      "rubric_id": "rubric_pims_generic_doc",
+      "docx_spec": {
+        "has_title_pg": true,
+        "meta_table_headerless": true,
+        "history_rows_preallocated": 8,
+        "has_native_ooxml_comments": true,
+        "comment_count": 21
+      }
+    },
+    {
+      "id": 5,
+      "template_code": "TPL-27701-05",
+      "slug": "tpl-context-proc",
+      "title": "Procedimiento para el Contexto e Identificación de Requisitos PIMS",
+      "kind": "iso27701_pims",
+      "folder_group": "02_",
+      "tier": "T2",
+      "pims_role": "A",
+      "is_mandatory_iso": false,
+      "file_format": "docx",
+      "gestitel_module": "gap-requirements",
+      "iso_clauses": [
+        "4.1",
+        "4.2"
+      ],
+      "annex_a_controls": [
+        "A.3.13"
+      ],
+      "law_29733_refs": [
+        "Ley 29733",
+        "D.S. 016-2024-JUS"
+      ],
+      "source_office_path": "02_Contexto_y_identificacion_de_requisitos_PIMS/Procedimiento_para_contexto_y_identificacion_de_requisitos_PIMS_ES.docx",
+      "source_md_path": "02_Contexto_y_identificacion_de_requisitos_PIMS/md/Procedimiento_para_contexto_y_identificacion_de_requisitos_PIMS_ES.md",
+      "master_sha256": "3ad5c127b8f103284af7e3e4ff1e78e9f4ecd22f02b735091a4af16f16c8a6c6",
+      "md_sha256": "bcf4a4b73d978835981244ff9decfaf3e5dfd1293308dda2d73cbeb0b45925e7",
+      "placeholder_schema": [
+        "[nombre de la organización]",
+        "[nivel de confidencialidad]",
+        "[logo de la organización]",
+        "[1. Objetivo, alcance y usuarios]",
+        "[2. Documentos de referencia]",
+        "[3.1. Cuestiones externas e internas]",
+        "[3.2. Evaluación de relevancia del cambio climático]",
+        "[5. Revisión, actualización y evaluación del cumplimiento]",
+        "[6. Gestión de registros guardados en base a este documento]",
+        "[7. Validez y gestión de documentos]",
+        "[8. Apéndices]",
+        "[alta dirección]",
+        "[Delegado de Protección de Datos / DPO]",
+        "[cargo / Delegado de Protección de Datos / DPO]",
+        "[alta dirección / propietarios de procesos]",
+        "[ubicación en Intranet / repositorio PIMS]",
+        "[cargo / DPO]",
+        "[6 meses]",
+        "[una vez al año]",
+        "[Intranet / repositorio PIMS]",
+        "[3 años para versiones anteriores]",
+        "[fecha]",
+        "[cargo]",
+        "[nombre]",
+        "[firma]",
+        "[versión]"
+      ],
+      "audicode_skills": [
+        "pims-template-architect"
+      ],
+      "audicode_rules": [
+        "R-023"
+      ],
+      "rubric_id": "rubric_pims_generic_doc",
+      "docx_spec": {
+        "has_title_pg": true,
+        "meta_table_headerless": true,
+        "history_rows_preallocated": 8,
+        "has_native_ooxml_comments": true,
+        "comment_count": 15
+      }
+    },
+    {
+      "id": 6,
+      "template_code": "TPL-27701-06",
+      "slug": "tpl-context-roles-matrix",
+      "title": "Apéndice 1: Matriz de Contexto, Roles PIMS y Cambio Climático",
+      "kind": "iso27701_pims",
+      "folder_group": "02_",
+      "tier": "T2",
+      "pims_role": "A",
+      "is_mandatory_iso": true,
+      "file_format": "docx",
+      "gestitel_module": "processes",
+      "iso_clauses": [
+        "4.1"
+      ],
+      "annex_a_controls": [],
+      "law_29733_refs": [
+        "Ley 29733",
+        "D.S. 016-2024-JUS"
+      ],
+      "source_office_path": "02_Contexto_y_identificacion_de_requisitos_PIMS/Apendice_1_Matriz_contexto_roles_y_cambio_climatico_PIMS_ES.docx",
+      "source_md_path": "02_Contexto_y_identificacion_de_requisitos_PIMS/md/Apendice_1_Matriz_contexto_roles_y_cambio_climatico_PIMS_ES.md",
+      "master_sha256": "19ef05d0da932ed5aeaaf09be6e9c945dbcbbac23c3bfdb6c86cc26c753b4e55",
+      "md_sha256": "e50098c0200e14c6077ef14042143fda949463abb2089c7b5880f73eaf9fd616",
+      "placeholder_schema": [
+        "[nombre de la organización]",
+        "[nivel de confidencialidad]",
+        "[logo de la organización]",
+        "[1. Cuestiones externas e internas relevantes para el PIMS (Cl. 4.1)]",
+        "[2. Evaluación obligatoria de relevancia del cambio climático (Cl. 4.1)]",
+        "[3. Matriz de roles PIMS por proceso de tratamiento de PII (Cl. 4.1)]",
+        "[4. Gestión de registros y aprobación]",
+        "[Sí / No]",
+        "[Completar análisis]",
+        "[Completar]",
+        "[Relevante / No relevante]",
+        "[Resumen ejecutivo de la determinación según Cl. 4.1]",
+        "[Resumen]",
+        "[Referencia a 6.1 / 9.3.2 b)]",
+        "[Intranet / repositorio PIMS]",
+        "[cargo / DPO]",
+        "[3 años para versiones anteriores]",
+        "[cargo]",
+        "[nombre]",
+        "[firma]",
+        "[versión]",
+        "[fecha]"
+      ],
+      "audicode_skills": [
+        "consent-process-determination"
+      ],
+      "audicode_rules": [
+        "R-023",
+        "R-025"
+      ],
+      "rubric_id": "rubric_pims_generic_doc",
+      "docx_spec": {
+        "has_title_pg": true,
+        "meta_table_headerless": true,
+        "history_rows_preallocated": 8,
+        "has_native_ooxml_comments": true,
+        "comment_count": 10
+      }
+    },
+    {
+      "id": 7,
+      "template_code": "TPL-27701-07",
+      "slug": "tpl-legal-reqs-list",
+      "title": "Apéndice 2: Lista de Requisitos Legales de Privacidad y Partes Interesadas",
+      "kind": "iso27701_pims",
+      "folder_group": "02_",
+      "tier": "T2",
+      "pims_role": "A",
+      "is_mandatory_iso": true,
+      "file_format": "docx",
+      "gestitel_module": "gap-requirements",
+      "iso_clauses": [
+        "4.2"
+      ],
+      "annex_a_controls": [
+        "A.3.13"
+      ],
+      "law_29733_refs": [
+        "Ley 29733",
+        "D.S. 016-2024-JUS",
+        "Ley 30220"
+      ],
+      "source_office_path": "02_Contexto_y_identificacion_de_requisitos_PIMS/Apendice_2_Lista_de_requisitos_legales_privacidad_y_partes_interesadas_ES.docx",
+      "source_md_path": "02_Contexto_y_identificacion_de_requisitos_PIMS/md/Apendice_2_Lista_de_requisitos_legales_privacidad_y_partes_interesadas_ES.md",
+      "master_sha256": "7bd9812a4a08cf1432fb6e590e05cf33b85f5956858ce311323dedf65aa021ac",
+      "md_sha256": "3f327badc2412f89f3df3e82080171d59abf370553194c1c12c491ac79ce679e",
+      "placeholder_schema": [
+        "[nombre de la organización]",
+        "[nivel de confidencialidad]",
+        "[versión]",
+        "[fecha]"
+      ],
+      "audicode_skills": [
+        "consent-process-determination"
+      ],
+      "audicode_rules": [
+        "R-023"
+      ],
+      "rubric_id": "rubric_pims_generic_doc",
+      "docx_spec": {
+        "has_title_pg": false,
+        "meta_table_headerless": true,
+        "history_rows_preallocated": 0,
+        "has_native_ooxml_comments": true,
+        "comment_count": 7
+      }
+    },
+    {
+      "id": 8,
+      "template_code": "TPL-27701-08",
+      "slug": "tpl-pims-scope",
+      "title": "Documento sobre el Alcance del PIMS",
+      "kind": "iso27701_pims",
+      "folder_group": "03_",
+      "tier": "T2",
+      "pims_role": "A",
+      "is_mandatory_iso": true,
+      "file_format": "docx",
+      "gestitel_module": "processes",
+      "iso_clauses": [
+        "4.3"
+      ],
+      "annex_a_controls": [],
+      "law_29733_refs": [
+        "Ley 29733"
+      ],
+      "source_office_path": "03_Documento_sobre_el_alcance_del_PIMS/Documento_sobre_el_alcance_del_PIMS_ES.docx",
+      "source_md_path": "03_Documento_sobre_el_alcance_del_PIMS/md/Documento_sobre_el_alcance_del_PIMS_ES.md",
+      "master_sha256": "13b2e790a0d24d47ff9e2cab6307ff628e4cc1817a9d82e25f7e7c1efc7445c5",
+      "md_sha256": "dd592d004a1a57c0acc5636c3fe1cd26f3b8fc28df1f7937f4022d044bc63c69",
+      "placeholder_schema": [
+        "[nombre de la organización]",
+        "[nivel de confidencialidad]",
+        "[logo de la organización]",
+        "[1. Objetivo, alcance y usuarios]",
+        "[2. Documentos de referencia]",
+        "[3. Definición del alcance del PIMS (Cl. 4.3)]",
+        "[3.1. Tratamientos de PII y roles aplicables]",
+        "[3.2. Procesos, productos y servicios]",
+        "[3.3. Unidades organizativas]",
+        "[3.4. Ubicaciones y jurisdicciones]",
+        "[3.5. Sistemas, redes, infraestructura de TI e interfaces con terceros]",
+        "[3.6. Exclusiones del alcance]",
+        "[4. Gestión de registros guardados en base a este documento]",
+        "[5. Validez y gestión de documentos]",
+        "[alta dirección]",
+        "[Delegado de Protección de Datos / DPO]",
+        "[otros cargos o partes autorizadas]",
+        "[Plan del proyecto para la implementación del PIMS]",
+        "[Intranet / repositorio PIMS]",
+        "[cargo / DPO]",
+        "[3 años / vigencia de la certificación]",
+        "[fecha]",
+        "[cargo / Delegado de Protección de Datos / DPO]",
+        "[cargo]",
+        "[nombre]",
+        "[firma]",
+        "[versión]"
+      ],
+      "audicode_skills": [
+        "pims-template-architect"
+      ],
+      "audicode_rules": [
+        "R-023"
+      ],
+      "rubric_id": "rubric_pims_generic_doc",
+      "docx_spec": {
+        "has_title_pg": true,
+        "meta_table_headerless": true,
+        "history_rows_preallocated": 8,
+        "has_native_ooxml_comments": true,
+        "comment_count": 17
+      }
+    },
+    {
+      "id": 9,
+      "template_code": "TPL-27701-09",
+      "slug": "tpl-privacy-policy",
+      "title": "Política de Privacidad del PIMS",
+      "kind": "iso27701_pims",
+      "folder_group": "04_",
+      "tier": "T1",
+      "pims_role": "A",
+      "is_mandatory_iso": true,
+      "file_format": "docx",
+      "gestitel_module": "documents",
+      "iso_clauses": [
+        "5.2",
+        "5.1",
+        "5.3",
+        "10.1"
+      ],
+      "annex_a_controls": [
+        "A.3.3",
+        "A.3.4"
+      ],
+      "law_29733_refs": [
+        "Ley 29733 Art. 18",
+        "D.S. 016-2024-JUS"
+      ],
+      "source_office_path": "04_Politica_de_privacidad/Politica_de_privacidad_PIMS_ES.docx",
+      "source_md_path": "04_Politica_de_privacidad/md/Politica_de_privacidad_PIMS_ES.md",
+      "master_sha256": "f8b9c3349386c79ec8e68e3394f23f3dfa4de25302e8a5b26fb37097219abcf8",
+      "md_sha256": "71ba20e11a2802c4193b6c27307e2d9ec2da08b1393a43defaf7258575b4cbc5",
+      "placeholder_schema": [
+        "[nombre de la organización]",
+        "[nivel de confidencialidad]",
+        "[logo de la organización]",
+        "[1. Objetivo, alcance y usuarios]",
+        "[2. Documentos de referencia]",
+        "[3. Terminología básica sobre privacidad y PIMS]",
+        "[4. Gestión de la privacidad y del PIMS]",
+        "[4.1. Objetivos de privacidad y medición (Cl. 6.2 y 9.1)]",
+        "[4.4. Compromiso con la mejora continua (Cl. 5.2 d) y 10.1)]",
+        "[4.5. Roles, responsabilidades y autoridades (Cl. 5.3 y A.3.4)]",
+        "[5. Apoyo de la alta dirección para la implementación del PIMS (Cl. 5.1 y 7.1)]",
+        "[6. Gestión de registros guardados en base a este documento]",
+        "[7. Validez y gestión de documentos]",
+        "[Procedimiento para gestión de incidentes y brechas de PII]",
+        "[cargo / Delegado de Protección de Datos / DPO]",
+        "[enumerar cargos autorizados]",
+        "[alta dirección]",
+        "[una vez al año]",
+        "[cargo / DPO]",
+        "[semestralmente / anualmente]",
+        "[cargo de alta dirección]",
+        "[Delegado de Protección de Datos / DPO / cargo designado]",
+        "[cargo / RR. HH. / DPO]",
+        "[cargo / canal de incidentes]",
+        "[Intranet, sitio web corporativo, inducción y cláusulas contractuales]",
+        "[cargo u organismo directivo supremo dentro del alcance del PIMS]",
+        "[Intranet / plataforma de capacitación / RR. HH.]",
+        "[3 años / duración de la relación laboral + plazo legal]",
+        "[fecha]",
+        "[nombre]",
+        "[firma]",
+        "[versión]",
+        "[X %]"
+      ],
+      "audicode_skills": [
+        "privacy-policy-reviewer"
+      ],
+      "audicode_rules": [
+        "R-014",
+        "R-023"
+      ],
+      "rubric_id": "rubric_privacy_policy_52",
+      "docx_spec": {
+        "has_title_pg": true,
+        "meta_table_headerless": true,
+        "history_rows_preallocated": 8,
+        "has_native_ooxml_comments": true,
+        "comment_count": 20
+      }
+    },
+    {
+      "id": 10,
+      "template_code": "TPL-27701-10",
+      "slug": "tpl-training-plan",
+      "title": "Plan de Capacitación y Concienciación PIMS",
+      "kind": "iso27701_pims",
+      "folder_group": "09_",
+      "tier": "T3",
+      "pims_role": "A",
+      "is_mandatory_iso": true,
+      "file_format": "docx",
+      "gestitel_module": "trainings",
+      "iso_clauses": [
+        "7.2",
+        "7.3"
+      ],
+      "annex_a_controls": [
+        "A.3.17"
+      ],
+      "law_29733_refs": [
+        "Ley 29733"
+      ],
+      "source_office_path": "09_Plan_de_capacitacion_y_concienciacion_PIMS/Plan_de_capacitacion_y_concienciacion_PIMS_ES.docx",
+      "source_md_path": "09_Plan_de_capacitacion_y_concienciacion_PIMS/md/Plan_de_capacitacion_y_concienciacion_PIMS_ES.md",
+      "master_sha256": "64d0ee624697a1fc092c0e7db9aac733405798b9663177c4650f224603aa0ba4",
+      "md_sha256": "c174d61be26d95eadda5ff78278d28b0cb2f67c89990a9947c882a309443e9ca",
+      "placeholder_schema": [
+        "[nombre de la organización]",
+        "[nivel de confidencialidad]",
+        "[otros métodos habituales en la organización]",
+        "[otros métodos]",
+        "[cargo / Delegado de Protección de Datos / DPO]",
+        "[cargo / Recursos Humanos]",
+        "[cargo / DPO]",
+        "[cargo]",
+        "[descripción del lugar de archivo / repositorio PIMS]",
+        "[cargo(s)]",
+        "[cantidad]",
+        "[versión]",
+        "[fecha]"
+      ],
+      "audicode_skills": [
+        "pims-template-architect"
+      ],
+      "audicode_rules": [
+        "R-023"
+      ],
+      "rubric_id": "rubric_pims_generic_doc",
+      "docx_spec": {
+        "has_title_pg": false,
+        "meta_table_headerless": true,
+        "history_rows_preallocated": 12,
+        "has_native_ooxml_comments": true,
+        "comment_count": 19
+      }
+    },
+    {
+      "id": 11,
+      "template_code": "TPL-27701-11",
+      "slug": "tpl-mgmt-review-minutes",
+      "title": "Minutas de Revisión por parte de la Dirección PIMS",
+      "kind": "iso27701_pims",
+      "folder_group": "11_",
+      "tier": "T3",
+      "pims_role": "A",
+      "is_mandatory_iso": true,
+      "file_format": "docx",
+      "gestitel_module": "audits",
+      "iso_clauses": [
+        "9.3.1",
+        "9.3.2",
+        "9.3.3"
+      ],
+      "annex_a_controls": [],
+      "law_29733_refs": [
+        "D.S. 016-2024-JUS"
+      ],
+      "source_office_path": "11_Minutas_de_revision_por_parte_de_la_direccion_PIMS/Minutas_de_revision_por_parte_de_la_direccion_PIMS_ES.docx",
+      "source_md_path": "11_Minutas_de_revision_por_parte_de_la_direccion_PIMS/md/Minutas_de_revision_por_parte_de_la_direccion_PIMS_ES.md",
+      "master_sha256": "57f9fc9aa24543cb5d4e0329333020fd0d8c7cf0edb1a44b095f90a5be7a424a",
+      "md_sha256": "297e6bd28d608be10107dfd8bfb4e9ced59b8cd04a74991e0e19889b92405372",
+      "placeholder_schema": [
+        "[nombre de la organización]",
+        "[nivel de confidencialidad]",
+        "[nombre del organismo directivo]",
+        "[fecha]",
+        "[nombre y cargo]",
+        "[Delegado de Protección de Datos / DPO]",
+        "[ajustes a indicadores de desempeño de privacidad y frecuencia de monitoreo]",
+        "[cargo de alta dirección]",
+        "[nombre]",
+        "[firma]",
+        "[versión]"
+      ],
+      "audicode_skills": [
+        "pims-internal-audit-companion"
+      ],
+      "audicode_rules": [
+        "R-023"
+      ],
+      "rubric_id": "rubric_pims_generic_doc",
+      "docx_spec": {
+        "has_title_pg": false,
+        "meta_table_headerless": false,
+        "history_rows_preallocated": 0,
+        "has_native_ooxml_comments": true,
+        "comment_count": 17
+      }
+    },
+    {
+      "id": 12,
+      "template_code": "TPL-27701-12",
+      "slug": "tpl-corrective-proc",
+      "title": "Procedimiento para Medidas Correctivas PIMS",
+      "kind": "iso27701_pims",
+      "folder_group": "12_",
+      "tier": "T3",
+      "pims_role": "A",
+      "is_mandatory_iso": false,
+      "file_format": "docx",
+      "gestitel_module": "audits",
+      "iso_clauses": [
+        "10.1",
+        "10.2"
+      ],
+      "annex_a_controls": [],
+      "law_29733_refs": [
+        "Ley 29733"
+      ],
+      "source_office_path": "12_Procedimiento_para_medidas_correctivas_PIMS/Procedimiento_para_medidas_correctivas_PIMS_ES.docx",
+      "source_md_path": "12_Procedimiento_para_medidas_correctivas_PIMS/md/Procedimiento_para_medidas_correctivas_PIMS_ES.md",
+      "master_sha256": "d594ffa71558669646f98712bb75fc30b84dd2afb10f96d901be03db113ad518",
+      "md_sha256": "a121bbdc7a50dd1b4f9ed9f4e981702cf86a1e1a35eb830d425ed03ad697f1d4",
+      "placeholder_schema": [
+        "[nombre de la organización]",
+        "[nivel de confidencialidad]",
+        "[logo de la organización]",
+        "[1. Objetivo, alcance y usuarios]",
+        "[2. Documentos de referencia]",
+        "[3. No conformidades, correcciones y medidas correctivas (Cl. 10.2 y 10.1)]",
+        "[3.1. No conformidades y corrección inmediata]",
+        "[3.2. Análisis de causas y acciones correctivas]",
+        "[3.3. Implementación, verificación de eficacia y mejora continua]",
+        "[4. Gestión de registros guardados en base a este documento]",
+        "[5. Validez y gestión de documentos]",
+        "[6. Apéndices]",
+        "[Delegado de Protección de Datos / DPO]",
+        "[cargo / DPO]",
+        "[cargo / DPO / Auditor interno]",
+        "[nombre de la carpeta física o repositorio en Intranet / sistema de tickets]",
+        "[3 años / plazo legal aplicable]",
+        "[fecha]",
+        "[cargo / Delegado de Protección de Datos / DPO]",
+        "[cargo]",
+        "[nombre]",
+        "[firma]",
+        "[versión]"
+      ],
+      "audicode_skills": [
+        "pims-internal-audit-companion"
+      ],
+      "audicode_rules": [
+        "R-023",
+        "R-026"
+      ],
+      "rubric_id": "rubric_pims_generic_doc",
+      "docx_spec": {
+        "has_title_pg": true,
+        "meta_table_headerless": true,
+        "history_rows_preallocated": 8,
+        "has_native_ooxml_comments": true,
+        "comment_count": 17
+      }
+    },
+    {
+      "id": 13,
+      "template_code": "TPL-27701-13",
+      "slug": "tpl-corrective-form",
+      "title": "Apéndice: Formulario para Medidas Correctivas PIMS",
+      "kind": "iso27701_pims",
+      "folder_group": "12_",
+      "tier": "T3",
+      "pims_role": "A",
+      "is_mandatory_iso": true,
+      "file_format": "docx",
+      "gestitel_module": "audits",
+      "iso_clauses": [
+        "10.2"
+      ],
+      "annex_a_controls": [],
+      "law_29733_refs": [
+        "D.S. 016-2024-JUS"
+      ],
+      "source_office_path": "12_Procedimiento_para_medidas_correctivas_PIMS/Apendice_Formulario_para_medidas_correctivas_PIMS_ES.docx",
+      "source_md_path": "12_Procedimiento_para_medidas_correctivas_PIMS/md/Apendice_Formulario_para_medidas_correctivas_PIMS_ES.md",
+      "master_sha256": "7b18d6cbe5dd9efdc4a84c7dacfff9f8b2cc5f496244ced0f0c97fd25236ce50",
+      "md_sha256": "73426ab8415a00b25fc67d06e62ca89d40f0e2051d47ca9d3a1142acabbe7697",
+      "placeholder_schema": [
+        "[nombre de la organización]",
+        "[nivel de confidencialidad]",
+        "[versión]",
+        "[fecha]"
+      ],
+      "audicode_skills": [
+        "pims-internal-audit-companion"
+      ],
+      "audicode_rules": [
+        "R-023",
+        "R-026"
+      ],
+      "rubric_id": "rubric_pims_generic_doc",
+      "docx_spec": {
+        "has_title_pg": false,
+        "meta_table_headerless": true,
+        "history_rows_preallocated": 0,
+        "has_native_ooxml_comments": true,
+        "comment_count": 5
+      }
+    },
+    {
+      "id": 14,
+      "template_code": "TPL-27701-14",
+      "slug": "tpl-risk-methodology",
+      "title": "Metodología de Evaluación y Tratamiento de Riesgos PIMS",
+      "kind": "iso27701_pims",
+      "folder_group": "05_",
+      "tier": "T2",
+      "pims_role": "A",
+      "is_mandatory_iso": true,
+      "file_format": "docx",
+      "gestitel_module": "methodology",
+      "iso_clauses": [
+        "6.1.2",
+        "6.1.3",
+        "8.2",
+        "8.3"
+      ],
+      "annex_a_controls": [],
+      "law_29733_refs": [
+        "Ley 29733",
+        "D.S. 016-2024-JUS"
+      ],
+      "source_office_path": "05_Metodologia_de_evaluacion_y_tratamiento_de_riesgos_PIMS/Metodologia_de_evaluacion_y_tratamiento_de_riesgos_PIMS_ES.docx",
+      "source_md_path": "05_Metodologia_de_evaluacion_y_tratamiento_de_riesgos_PIMS/md/Metodologia_de_evaluacion_y_tratamiento_de_riesgos_PIMS_ES.md",
+      "master_sha256": "ee6a15745b884a66af33c7c0c9c0c16a015f027f2afa26b9720f07fba852863c",
+      "md_sha256": "6dacacfc929893fa96b77182185e09223bd3e8bdcad476344b068fe8050cf014",
+      "placeholder_schema": [
+        "[nombre de la organización]",
+        "[nivel de confidencialidad]",
+        "[logo de la organización]",
+        "[1. Objetivo, alcance y usuarios]",
+        "[2. Documentos de referencia]",
+        "[3. Metodología de evaluación y tratamiento de riesgos de privacidad]",
+        "[3.1. Evaluación de riesgos de privacidad (6.1.2 y 8.2)]",
+        "[3.1.1. Criterios y proceso de evaluación]",
+        "[3.1.2. Activos, procesos de PII, amenazas y vulnerabilidades]",
+        "[3.1.3. Identificación de los propietarios de riesgos]",
+        "[3.2. Criterios para la aceptación de riesgos]",
+        "[3.3. Tratamiento de riesgos de privacidad (6.1.3 a)–h) y 8.3)]",
+        "[3.4. Revisiones periódicas de la evaluación y el tratamiento de riesgos]",
+        "[3.5. Declaración de aplicabilidad y Plan de tratamiento de riesgos PIMS]",
+        "[3.6. Informes]",
+        "[4. Gestión de registros guardados en base a este documento]",
+        "[5. Validez y gestión de documentos]",
+        "[6. Apéndices]",
+        "[cargo responsable del PIMS]",
+        "[alta dirección]",
+        "[mensual/trimestral]",
+        "[repositorio seguro del PIMS]",
+        "[cargo propietario del registro]",
+        "[cargo]",
+        "[plazo legal]",
+        "[cargo propietario del informe]",
+        "[mínimo 3 años]",
+        "[cargo propietario de la SoA]",
+        "[cargo propietario del plan]",
+        "[fecha]",
+        "[nombre]",
+        "[firma]",
+        "[versión]"
+      ],
+      "audicode_skills": [
+        "pims-soa-risk-auditor"
+      ],
+      "audicode_rules": [
+        "R-023",
+        "R-024"
+      ],
+      "rubric_id": "rubric_pims_generic_doc",
+      "docx_spec": {
+        "has_title_pg": true,
+        "meta_table_headerless": true,
+        "history_rows_preallocated": 8,
+        "has_native_ooxml_comments": true,
+        "comment_count": 19
+      }
+    },
+    {
+      "id": 15,
+      "template_code": "TPL-27701-15",
+      "slug": "tpl-risk-eval-xlsx",
+      "title": "Apéndice 1: Cuadro de Evaluación de Riesgos PIMS",
+      "kind": "iso27701_pims",
+      "folder_group": "05_",
+      "tier": "T2",
+      "pims_role": "A",
+      "is_mandatory_iso": true,
+      "file_format": "xlsx",
+      "gestitel_module": "risks",
+      "iso_clauses": [
+        "6.1.2",
+        "8.2"
+      ],
+      "annex_a_controls": [],
+      "law_29733_refs": [
+        "D.S. 016-2024-JUS"
+      ],
+      "source_office_path": "05_Metodologia_de_evaluacion_y_tratamiento_de_riesgos_PIMS/Apendice_1_Cuadro_de_evaluacion_de_riesgos_PIMS_ES.xlsx",
+      "source_md_path": "05_Metodologia_de_evaluacion_y_tratamiento_de_riesgos_PIMS/md/Apendice_1_Cuadro_de_evaluacion_de_riesgos_PIMS_ES.md",
+      "master_sha256": "35432cd709aca84b4650c5a3723cbb830455500ca243911e28c82915abc24438",
+      "md_sha256": "8f9f1d5b1c161c4dd336b1548fe7b93917f67886f1e93c5fc508b85cf9c1617c",
+      "placeholder_schema": [
+        "[nombre de la organización]",
+        "[nivel de confidencialidad]",
+        "[logo de la organización]",
+        "[Hoja: Cuadro evaluación riesgos PIMS]",
+        "[Hoja: Categorías de activos y PII]",
+        "[Hoja: Amenazas de privacidad y seg.]",
+        "[Hoja: Vulnerabilidades de privacidad]",
+        "[fecha]",
+        "[cargo]",
+        "[nombre]",
+        "[firma]",
+        "[versión]"
+      ],
+      "audicode_skills": [
+        "pims-soa-risk-auditor",
+        "pia-reviewer"
+      ],
+      "audicode_rules": [
+        "R-024"
+      ],
+      "rubric_id": "rubric_risks_eval_xlsx",
+      "excel_spec": {
+        "data_sheet": "Evaluación de riesgos",
+        "header_row": 3,
+        "first_data_row": 4,
+        "protected_formula_sheets": [
+          "Resumen",
+          "Escalas y criterios"
+        ],
+        "columns_count": 14,
+        "sheets": [
+          "Cuadro evaluación riesgos PIMS",
+          "Categorías de activos y PII",
+          "Amenazas de privacidad y seg.",
+          "Vulnerabilidades de privacidad"
+        ],
+        "formula_count": 200,
+        "has_native_ooxml_comments": true,
+        "comment_count": 6
+      }
+    },
+    {
+      "id": 16,
+      "template_code": "TPL-27701-16",
+      "slug": "tpl-risk-treat-xlsx",
+      "title": "Apéndice 2: Cuadro de Tratamiento de Riesgos PIMS",
+      "kind": "iso27701_pims",
+      "folder_group": "05_",
+      "tier": "T2",
+      "pims_role": "A",
+      "is_mandatory_iso": true,
+      "file_format": "xlsx",
+      "gestitel_module": "risks",
+      "iso_clauses": [
+        "6.1.3",
+        "8.3"
+      ],
+      "annex_a_controls": [
+        "A.1",
+        "A.2",
+        "A.3"
+      ],
+      "law_29733_refs": [
+        "D.S. 016-2024-JUS"
+      ],
+      "source_office_path": "05_Metodologia_de_evaluacion_y_tratamiento_de_riesgos_PIMS/Apendice_2_Cuadro_de_tratamiento_de_riesgos_PIMS_ES.xlsx",
+      "source_md_path": "05_Metodologia_de_evaluacion_y_tratamiento_de_riesgos_PIMS/md/Apendice_2_Cuadro_de_tratamiento_de_riesgos_PIMS_ES.md",
+      "master_sha256": "693113f2f295bb95d0da8eca58a2e90e2ad8faadb9fbc559b66b16d07e7290fc",
+      "md_sha256": "c52ac2ed74ae1bf98808c97816a49f81f0adc2241d1f660440c14dbef49c5817",
+      "placeholder_schema": [
+        "[nombre de la organización]",
+        "[nivel de confidencialidad]",
+        "[logo de la organización]",
+        "[Hoja: Cuadro tratamiento riesgos PIMS]",
+        "[Hoja: Opciones]",
+        "[Hoja: Controles A.1 Controller]",
+        "[Hoja: Controles A.2 Processor]",
+        "[Hoja: Controles A.3 Seguridad]",
+        "[fecha]",
+        "[cargo]",
+        "[nombre]",
+        "[firma]",
+        "[versión]"
+      ],
+      "audicode_skills": [
+        "pims-soa-risk-auditor"
+      ],
+      "audicode_rules": [
+        "R-024",
+        "R-025"
+      ],
+      "rubric_id": "rubric_risks_treat_xlsx",
+      "excel_spec": {
+        "data_sheet": "Tratamiento de riesgos",
+        "header_row": 4,
+        "first_data_row": 5,
+        "protected_formula_sheets": [
+          "Resumen",
+          "Controles Anexo A"
+        ],
+        "columns_count": 17,
+        "sheets": [
+          "Cuadro tratamiento riesgos PIMS",
+          "Opciones",
+          "Controles A.1 Controller",
+          "Controles A.2 Processor",
+          "Controles A.3 Seguridad"
+        ],
+        "formula_count": 100,
+        "has_native_ooxml_comments": true,
+        "comment_count": 5
+      }
+    },
+    {
+      "id": 17,
+      "template_code": "TPL-27701-17",
+      "slug": "tpl-risk-report",
+      "title": "Apéndice 3: Informe sobre Evaluación y Tratamiento de Riesgos PIMS",
+      "kind": "iso27701_pims",
+      "folder_group": "05_",
+      "tier": "T2",
+      "pims_role": "A",
+      "is_mandatory_iso": true,
+      "file_format": "docx",
+      "gestitel_module": "risks",
+      "iso_clauses": [
+        "8.2",
+        "8.3"
+      ],
+      "annex_a_controls": [],
+      "law_29733_refs": [
+        "D.S. 016-2024-JUS"
+      ],
+      "source_office_path": "05_Metodologia_de_evaluacion_y_tratamiento_de_riesgos_PIMS/Apendice_3_Informe_sobre_evaluacion_y_tratamiento_PIMS_ES.docx",
+      "source_md_path": "05_Metodologia_de_evaluacion_y_tratamiento_de_riesgos_PIMS/md/Apendice_3_Informe_sobre_evaluacion_y_tratamiento_PIMS_ES.md",
+      "master_sha256": "60c05e3c94b0f4934a4f64f48e0f4e89989c3b41e896f0daa4ec3904cbbac734",
+      "md_sha256": "2af33037139e9121e4c4c768228d734156d721bff0535fd2c9b0584ac51b4f4b",
+      "placeholder_schema": [
+        "[nombre de la organización]",
+        "[nivel de confidencialidad]",
+        "[logo de la organización]",
+        "[1. Objetivo, alcance y usuarios]",
+        "[2. Documentos de referencia]",
+        "[3. Proceso de evaluación y tratamiento de riesgos de privacidad]",
+        "[3.1. Objetivo de la gestión de riesgos de privacidad]",
+        "[3.2. Alcance y rol PIMS evaluado (PII Controller / PII Processor)]",
+        "[3.3. Período de tiempo]",
+        "[3.4. Participantes en el proceso y recolección de información]",
+        "[3.5. Breve resumen de la metodología aplicada (doble impacto)]",
+        "[3.6. Resumen de impactos a los titulares de PII (PII principals)]",
+        "[3.7. Resumen de los documentos utilizados y resultados consolidados]",
+        "[4. Validez y gestión de documentos]",
+        "[5. Apéndices]",
+        "[especificar el período]",
+        "[cargo responsable del PIMS / DPO]",
+        "[indicar unidades organizativas y procesos de tratamiento de PII]",
+        "[clientes, empleados, usuarios finales, menores, proveedores, etc.]",
+        "[indicar países/organizaciones o \"No aplica\"]",
+        "[dd/mm/aaaa]",
+        "[nombre y cargo]",
+        "[fecha]",
+        "[cargo]",
+        "[nombre]",
+        "[firma]",
+        "[versión]"
+      ],
+      "audicode_skills": [
+        "pims-soa-risk-auditor"
+      ],
+      "audicode_rules": [
+        "R-023",
+        "R-024"
+      ],
+      "rubric_id": "rubric_pims_generic_doc",
+      "docx_spec": {
+        "has_title_pg": true,
+        "meta_table_headerless": true,
+        "history_rows_preallocated": 8,
+        "has_native_ooxml_comments": true,
+        "comment_count": 8
+      }
+    },
+    {
+      "id": 18,
+      "template_code": "TPL-27701-18",
+      "slug": "tpl-soa-full",
+      "title": "Declaración de Aplicabilidad (SoA) PIMS Completo (78 Controles)",
+      "kind": "iso27701_pims",
+      "folder_group": "06_",
+      "tier": "T1",
+      "pims_role": "A",
+      "is_mandatory_iso": true,
+      "file_format": "docx",
+      "gestitel_module": "gap-requirements",
+      "iso_clauses": [
+        "6.1.3"
+      ],
+      "annex_a_controls": [
+        "A.1",
+        "A.2",
+        "A.3"
+      ],
+      "law_29733_refs": [
+        "Ley 29733",
+        "D.S. 016-2024-JUS"
+      ],
+      "source_office_path": "06_Declaracion_de_aplicabilidad_PIMS/Declaracion_de_aplicabilidad_PIMS_Completo_ES.docx",
+      "source_md_path": "06_Declaracion_de_aplicabilidad_PIMS/md/Declaracion_de_aplicabilidad_PIMS_Completo_ES.md",
+      "master_sha256": "b27d20bbe941cc396e2a2eac0ae13ebcafc120e03e3ffe21b3643f1547115e7c",
+      "md_sha256": "7d6f5aca3f291850adaeebbf29463a28941a0d0b7af54f59fed3e32ae096a49c",
+      "placeholder_schema": [
+        "[nombre de la organización]",
+        "[nivel de confidencialidad]",
+        "[logo de la organización]",
+        "[1. Objetivo, alcance y usuarios]",
+        "[2. Documentos de referencia]",
+        "[3. Aplicabilidad de los controles del Anexo A de ISO/IEC 27701:2025]",
+        "[4. Aceptación de los riesgos residuales]",
+        "[5. Validez y gestión de documentos]",
+        "[alta dirección]",
+        "[fecha]",
+        "[cargo]",
+        "[nombre]",
+        "[firma]",
+        "[versión]"
+      ],
+      "audicode_skills": [
+        "pims-soa-risk-auditor"
+      ],
+      "audicode_rules": [
+        "R-023",
+        "R-025"
+      ],
+      "rubric_id": "rubric_soa_pims",
+      "docx_spec": {
+        "has_title_pg": true,
+        "meta_table_headerless": true,
+        "history_rows_preallocated": 8,
+        "has_native_ooxml_comments": true,
+        "comment_count": 26
+      }
+    },
+    {
+      "id": 19,
+      "template_code": "TPL-27701-19",
+      "slug": "tpl-soa-controller",
+      "title": "Declaración de Aplicabilidad (SoA) — PII Controller (60 Controles)",
+      "kind": "iso27701_pims",
+      "folder_group": "06_",
+      "tier": "T1",
+      "pims_role": "C",
+      "is_mandatory_iso": true,
+      "file_format": "docx",
+      "gestitel_module": "gap-requirements",
+      "iso_clauses": [
+        "6.1.3"
+      ],
+      "annex_a_controls": [
+        "A.1",
+        "A.3"
+      ],
+      "law_29733_refs": [
+        "Ley 29733",
+        "D.S. 016-2024-JUS"
+      ],
+      "source_office_path": "06_Declaracion_de_aplicabilidad_PIMS/Declaracion_de_aplicabilidad_PII_Controller_ES.docx",
+      "source_md_path": "06_Declaracion_de_aplicabilidad_PIMS/md/Declaracion_de_aplicabilidad_PII_Controller_ES.md",
+      "master_sha256": "59f9f2667f8bad047b7a2393258a0546471a905a10c7462863241c3b39f74a4d",
+      "md_sha256": "df502083b06d799856660608985f068721e8adab5641360858e38e5349f80c13",
+      "placeholder_schema": [
+        "[nombre de la organización]",
+        "[nivel de confidencialidad]",
+        "[logo de la organización]",
+        "[1. Objetivo, alcance y usuarios]",
+        "[2. Documentos de referencia]",
+        "[3. Aplicabilidad de los controles del Anexo A de ISO/IEC 27701:2025]",
+        "[4. Aceptación de los riesgos residuales]",
+        "[5. Validez y gestión de documentos]",
+        "[alta dirección]",
+        "[fecha]",
+        "[cargo]",
+        "[nombre]",
+        "[firma]",
+        "[versión]"
+      ],
+      "audicode_skills": [
+        "pims-soa-risk-auditor"
+      ],
+      "audicode_rules": [
+        "R-023",
+        "R-025"
+      ],
+      "rubric_id": "rubric_soa_pims",
+      "docx_spec": {
+        "has_title_pg": true,
+        "meta_table_headerless": true,
+        "history_rows_preallocated": 8,
+        "has_native_ooxml_comments": true,
+        "comment_count": 21
+      }
+    },
+    {
+      "id": 20,
+      "template_code": "TPL-27701-20",
+      "slug": "tpl-soa-processor",
+      "title": "Declaración de Aplicabilidad (SoA) — PII Processor (47 Controles)",
+      "kind": "iso27701_pims",
+      "folder_group": "06_",
+      "tier": "T2",
+      "pims_role": "P",
+      "is_mandatory_iso": true,
+      "file_format": "docx",
+      "gestitel_module": "gap-requirements",
+      "iso_clauses": [
+        "6.1.3"
+      ],
+      "annex_a_controls": [
+        "A.2",
+        "A.3"
+      ],
+      "law_29733_refs": [
+        "Ley 29733 Art. 21",
+        "D.S. 016-2024-JUS"
+      ],
+      "source_office_path": "06_Declaracion_de_aplicabilidad_PIMS/Declaracion_de_aplicabilidad_PII_Processor_ES.docx",
+      "source_md_path": "06_Declaracion_de_aplicabilidad_PIMS/md/Declaracion_de_aplicabilidad_PII_Processor_ES.md",
+      "master_sha256": "2aca3169291bb6d646d8d78ccfbb996955cbdc7b7912f3b2255a5b7a65f8908a",
+      "md_sha256": "b2e29ba5ecb7a0d037656b03233758ab664584a6b2f99ee349d5aae622cfa930",
+      "placeholder_schema": [
+        "[nombre de la organización]",
+        "[nivel de confidencialidad]",
+        "[logo de la organización]",
+        "[1. Objetivo, alcance y usuarios]",
+        "[2. Documentos de referencia]",
+        "[3. Aplicabilidad de los controles del Anexo A de ISO/IEC 27701:2025]",
+        "[4. Aceptación de los riesgos residuales]",
+        "[5. Validez y gestión de documentos]",
+        "[alta dirección]",
+        "[fecha]",
+        "[cargo]",
+        "[nombre]",
+        "[firma]",
+        "[versión]"
+      ],
+      "audicode_skills": [
+        "pims-soa-risk-auditor"
+      ],
+      "audicode_rules": [
+        "R-015",
+        "R-022",
+        "R-023",
+        "R-025"
+      ],
+      "rubric_id": "rubric_soa_pims",
+      "docx_spec": {
+        "has_title_pg": true,
+        "meta_table_headerless": true,
+        "history_rows_preallocated": 8,
+        "has_native_ooxml_comments": true,
+        "comment_count": 21
+      }
+    },
+    {
+      "id": 21,
+      "template_code": "TPL-27701-21",
+      "slug": "tpl-risk-treat-plan",
+      "title": "Plan de Tratamiento de Riesgos PIMS",
+      "kind": "iso27701_pims",
+      "folder_group": "07_",
+      "tier": "T2",
+      "pims_role": "A",
+      "is_mandatory_iso": true,
+      "file_format": "docx",
+      "gestitel_module": "risks",
+      "iso_clauses": [
+        "6.1.3",
+        "6.2",
+        "8.3"
+      ],
+      "annex_a_controls": [],
+      "law_29733_refs": [
+        "D.S. 016-2024-JUS"
+      ],
+      "source_office_path": "07_Plan_de_tratamiento_de_riesgos_de_privacidad/Plan_de_tratamiento_de_riesgos_PIMS_ES.docx",
+      "source_md_path": "07_Plan_de_tratamiento_de_riesgos_de_privacidad/md/Plan_de_tratamiento_de_riesgos_PIMS_ES.md",
+      "master_sha256": "797c55acd124d2f3381fd7e68c2eebc3da6415f3d31737628d320707f8bc2ae6",
+      "md_sha256": "005bd76b9d97822343c112927cfc8e2cd3dfc1e9cfee1b71cfcd8f547201b661",
+      "placeholder_schema": [
+        "[nombre de la organización]",
+        "[nivel de confidencialidad]",
+        "[logo de la organización]",
+        "[1. Objetivo y alcance]",
+        "[2. Documentos de referencia]",
+        "[3. Plan de tratamiento de riesgos de privacidad]",
+        "[4. Aprobación y gestión del plan]",
+        "[alta dirección]",
+        "[cargo]",
+        "[nombre]",
+        "[firma]",
+        "[versión]",
+        "[fecha]"
+      ],
+      "audicode_skills": [
+        "pims-soa-risk-auditor"
+      ],
+      "audicode_rules": [
+        "R-023",
+        "R-024"
+      ],
+      "rubric_id": "rubric_pims_generic_doc",
+      "docx_spec": {
+        "has_title_pg": true,
+        "meta_table_headerless": true,
+        "history_rows_preallocated": 8,
+        "has_native_ooxml_comments": true,
+        "comment_count": 14
+      }
+    },
+    {
+      "id": 22,
+      "template_code": "TPL-27701-22",
+      "slug": "tpl-audit-proc",
+      "title": "Procedimiento para Auditoría Interna PIMS",
+      "kind": "iso27701_pims",
+      "folder_group": "10_",
+      "tier": "T2",
+      "pims_role": "A",
+      "is_mandatory_iso": false,
+      "file_format": "docx",
+      "gestitel_module": "audits",
+      "iso_clauses": [
+        "9.2.1",
+        "9.2.2"
+      ],
+      "annex_a_controls": [
+        "A.3.15"
+      ],
+      "law_29733_refs": [
+        "Ley 29733"
+      ],
+      "source_office_path": "10_Procedimiento_para_Auditoria_interna_PIMS/Procedimiento_para_auditoria_interna_PIMS_ES.docx",
+      "source_md_path": "10_Procedimiento_para_Auditoria_interna_PIMS/md/Procedimiento_para_auditoria_interna_PIMS_ES.md",
+      "master_sha256": "23e9d94eff1f55cd80e2545b68650284002aaefc76ca2369c49cef6a8426326a",
+      "md_sha256": "e339f8a8a270eed67b870898dd211e04f8a85f6e0677551c94a2f5e653438004",
+      "placeholder_schema": [
+        "[nombre de la organización]",
+        "[nivel de confidencialidad]",
+        "[logo de la organización]",
+        "[1. Objetivo, alcance y usuarios]",
+        "[2. Documentos de referencia]",
+        "[3. Auditoría interna del PIMS]",
+        "[3.1. Objetivo de la auditoría interna (9.2.1)]",
+        "[3.2. Planificación y programa de auditoría interna (9.2.2 a))]",
+        "[3.3. Designación de auditores internos (9.2.2 b))]",
+        "[3.4. Realización de auditorías internas individuales y reporte (9.2.2 c) y 10.2)]",
+        "[4. Gestión de registros guardados en base a este documento]",
+        "[5. Validez y gestión de documentos]",
+        "[6. Apéndices]",
+        "[alta dirección]",
+        "[cargo responsable del PIMS / DPO]",
+        "[cargo responsable del PIMS / alta dirección]",
+        "[cargo]",
+        "[alta dirección / gerencia pertinente]",
+        "[repositorio del PIMS]",
+        "[cargo aprobador]",
+        "[mínimo 3 años]",
+        "[fecha]",
+        "[nombre]",
+        "[firma]",
+        "[versión]"
+      ],
+      "audicode_skills": [
+        "pims-internal-audit-companion"
+      ],
+      "audicode_rules": [
+        "R-023"
+      ],
+      "rubric_id": "rubric_pims_generic_doc",
+      "docx_spec": {
+        "has_title_pg": true,
+        "meta_table_headerless": true,
+        "history_rows_preallocated": 8,
+        "has_native_ooxml_comments": true,
+        "comment_count": 15
+      }
+    },
+    {
+      "id": 23,
+      "template_code": "TPL-27701-23",
+      "slug": "tpl-audit-program",
+      "title": "Apéndice 1: Programa Anual de Auditoría Interna PIMS",
+      "kind": "iso27701_pims",
+      "folder_group": "10_",
+      "tier": "T2",
+      "pims_role": "A",
+      "is_mandatory_iso": true,
+      "file_format": "docx",
+      "gestitel_module": "audits",
+      "iso_clauses": [
+        "9.2.2"
+      ],
+      "annex_a_controls": [],
+      "law_29733_refs": [
+        "D.S. 016-2024-JUS"
+      ],
+      "source_office_path": "10_Procedimiento_para_Auditoria_interna_PIMS/Apendice_1_Programa_anual_de_auditoria_interna_PIMS_ES.docx",
+      "source_md_path": "10_Procedimiento_para_Auditoria_interna_PIMS/md/Apendice_1_Programa_anual_de_auditoria_interna_PIMS_ES.md",
+      "master_sha256": "ca7baa418400f3d960c394e9eaeffd22647a8f797b6d08bd9a57f8ba83b8ae2d",
+      "md_sha256": "dad3953d2526e0528c4f16ca2b62d302395da43deac35e0cd014cc7f6ac03d62",
+      "placeholder_schema": [
+        "[nombre de la organización]",
+        "[nivel de confidencialidad]",
+        "[logo de la organización]",
+        "[1. Programa anual de auditoría interna PIMS]",
+        "[fecha]",
+        "[cargo]",
+        "[nombre]",
+        "[firma]",
+        "[versión]"
+      ],
+      "audicode_skills": [
+        "pims-internal-audit-companion"
+      ],
+      "audicode_rules": [
+        "R-023"
+      ],
+      "rubric_id": "rubric_pims_generic_doc",
+      "docx_spec": {
+        "has_title_pg": true,
+        "meta_table_headerless": true,
+        "history_rows_preallocated": 8,
+        "has_native_ooxml_comments": true,
+        "comment_count": 11
+      }
+    },
+    {
+      "id": 24,
+      "template_code": "TPL-27701-24",
+      "slug": "tpl-audit-report",
+      "title": "Apéndice 2: Informe de Auditoría Interna PIMS",
+      "kind": "iso27701_pims",
+      "folder_group": "10_",
+      "tier": "T2",
+      "pims_role": "A",
+      "is_mandatory_iso": true,
+      "file_format": "docx",
+      "gestitel_module": "audits",
+      "iso_clauses": [
+        "9.2.2",
+        "10.2"
+      ],
+      "annex_a_controls": [],
+      "law_29733_refs": [
+        "D.S. 016-2024-JUS"
+      ],
+      "source_office_path": "10_Procedimiento_para_Auditoria_interna_PIMS/Apendice_2_Informe_de_auditoria_interna_PIMS_ES.docx",
+      "source_md_path": "10_Procedimiento_para_Auditoria_interna_PIMS/md/Apendice_2_Informe_de_auditoria_interna_PIMS_ES.md",
+      "master_sha256": "4ddeb09c0218ebb1d82080d0271686bca0c85289e5e77a527d7c5b70ef19a168",
+      "md_sha256": "9d4466bed9b60dd85eec8bc9421301fc10170b3bbc9e89a9a263f0b195bb9b4d",
+      "placeholder_schema": [
+        "[nombre de la organización]",
+        "[nivel de confidencialidad]",
+        "[logo de la organización]",
+        "[1. Datos generales y resultados de la auditoría interna PIMS]",
+        "[cargo]",
+        "[nombre]",
+        "[firma]",
+        "[versión]",
+        "[fecha]"
+      ],
+      "audicode_skills": [
+        "pims-internal-audit-companion"
+      ],
+      "audicode_rules": [
+        "R-023",
+        "R-026"
+      ],
+      "rubric_id": "rubric_pims_generic_doc",
+      "docx_spec": {
+        "has_title_pg": true,
+        "meta_table_headerless": true,
+        "history_rows_preallocated": 8,
+        "has_native_ooxml_comments": true,
+        "comment_count": 12
+      }
+    },
+    {
+      "id": 25,
+      "template_code": "TPL-27701-25",
+      "slug": "tpl-audit-check-full",
+      "title": "Apéndice 3: Lista de Apoyo Auditoría PIMS Completo (78 Controles)",
+      "kind": "iso27701_pims",
+      "folder_group": "10_",
+      "tier": "T2",
+      "pims_role": "A",
+      "is_mandatory_iso": false,
+      "file_format": "docx",
+      "gestitel_module": "audits",
+      "iso_clauses": [
+        "9.2.1",
+        "4-10"
+      ],
+      "annex_a_controls": [
+        "A.1",
+        "A.2",
+        "A.3"
+      ],
+      "law_29733_refs": [
+        "Ley 29733"
+      ],
+      "source_office_path": "10_Procedimiento_para_Auditoria_interna_PIMS/Apendice_3_Lista_de_apoyo_auditoria_PIMS_Completo_ES.docx",
+      "source_md_path": "10_Procedimiento_para_Auditoria_interna_PIMS/md/Apendice_3_Lista_de_apoyo_auditoria_PIMS_Completo_ES.md",
+      "master_sha256": "fd63d6f8e82259fcf73dfbb566a9c75f65451898f710f4036f6154edb4308b35",
+      "md_sha256": "6c78fde20e1a4e90ff4d09183af1cbb76979cf46e50cdb41ad0b703bfd444616",
+      "placeholder_schema": [
+        "[nombre de la organización]",
+        "[nivel de confidencialidad]",
+        "[logo de la organización]",
+        "[1. Lista de apoyo — Cláusulas 4.1 a 10.2 de ISO/IEC 27701:2025]",
+        "[2. Lista de apoyo — Controles para PII Controllers (Tabla A.1: 31 controles)]",
+        "[3. Lista de apoyo — Controles para PII Processors (Tabla A.2: 18 controles)]",
+        "[31]",
+        "[18]",
+        "[29]",
+        "[cargo]",
+        "[nombre]",
+        "[firma]",
+        "[versión]",
+        "[fecha]"
+      ],
+      "audicode_skills": [
+        "pims-internal-audit-companion"
+      ],
+      "audicode_rules": [
+        "R-023",
+        "R-025"
+      ],
+      "rubric_id": "rubric_pims_generic_doc",
+      "docx_spec": {
+        "has_title_pg": true,
+        "meta_table_headerless": true,
+        "history_rows_preallocated": 8,
+        "has_native_ooxml_comments": true,
+        "comment_count": 21
+      }
+    },
+    {
+      "id": 26,
+      "template_code": "TPL-27701-26",
+      "slug": "tpl-audit-check-ctrl",
+      "title": "Apéndice 3a: Lista de Apoyo Auditoría — PII Controller (60 Controles)",
+      "kind": "iso27701_pims",
+      "folder_group": "10_",
+      "tier": "T2",
+      "pims_role": "C",
+      "is_mandatory_iso": false,
+      "file_format": "docx",
+      "gestitel_module": "audits",
+      "iso_clauses": [
+        "9.2.1",
+        "4-10"
+      ],
+      "annex_a_controls": [
+        "A.1",
+        "A.3"
+      ],
+      "law_29733_refs": [
+        "Ley 29733"
+      ],
+      "source_office_path": "10_Procedimiento_para_Auditoria_interna_PIMS/Apendice_3a_Lista_de_apoyo_auditoria_PII_Controller_ES.docx",
+      "source_md_path": "10_Procedimiento_para_Auditoria_interna_PIMS/md/Apendice_3a_Lista_de_apoyo_auditoria_PII_Controller_ES.md",
+      "master_sha256": "b417bc2cde174b87ea0d669f771821c2a02fdcffbc753d58551d76d42e3146b4",
+      "md_sha256": "ff9db29728ea1265c13933f2d1b48c4c3676e848d5f09e0550a119098fb1aa69",
+      "placeholder_schema": [
+        "[nombre de la organización]",
+        "[nivel de confidencialidad]",
+        "[logo de la organización]",
+        "[1. Lista de apoyo — Cláusulas 4.1 a 10.2 de ISO/IEC 27701:2025]",
+        "[2. Lista de apoyo — Controles para PII Controllers (Tabla A.1: 31 controles)]",
+        "[31]",
+        "[29]",
+        "[cargo]",
+        "[nombre]",
+        "[firma]",
+        "[versión]",
+        "[fecha]"
+      ],
+      "audicode_skills": [
+        "pims-internal-audit-companion"
+      ],
+      "audicode_rules": [
+        "R-023",
+        "R-025"
+      ],
+      "rubric_id": "rubric_pims_generic_doc",
+      "docx_spec": {
+        "has_title_pg": true,
+        "meta_table_headerless": true,
+        "history_rows_preallocated": 8,
+        "has_native_ooxml_comments": true,
+        "comment_count": 17
+      }
+    },
+    {
+      "id": 27,
+      "template_code": "TPL-27701-27",
+      "slug": "tpl-audit-check-proc",
+      "title": "Apéndice 3b: Lista de Apoyo Auditoría — PII Processor (47 Controles)",
+      "kind": "iso27701_pims",
+      "folder_group": "10_",
+      "tier": "T2",
+      "pims_role": "P",
+      "is_mandatory_iso": false,
+      "file_format": "docx",
+      "gestitel_module": "audits",
+      "iso_clauses": [
+        "9.2.1",
+        "4-10"
+      ],
+      "annex_a_controls": [
+        "A.2",
+        "A.3"
+      ],
+      "law_29733_refs": [
+        "Ley 29733 Art. 21"
+      ],
+      "source_office_path": "10_Procedimiento_para_Auditoria_interna_PIMS/Apendice_3b_Lista_de_apoyo_auditoria_PII_Processor_ES.docx",
+      "source_md_path": "10_Procedimiento_para_Auditoria_interna_PIMS/md/Apendice_3b_Lista_de_apoyo_auditoria_PII_Processor_ES.md",
+      "master_sha256": "1b9b5721c91fc1be28ec93250f89376b07ba4069c5d8b8f3a4c586039de67029",
+      "md_sha256": "7aa49455dfbeefe6a083060774dfa5a3bf753eee3e57e10dabfce9987dc2afca",
+      "placeholder_schema": [
+        "[nombre de la organización]",
+        "[nivel de confidencialidad]",
+        "[logo de la organización]",
+        "[1. Lista de apoyo — Cláusulas 4.1 a 10.2 de ISO/IEC 27701:2025]",
+        "[2. Lista de apoyo — Controles para PII Processors (Tabla A.2: 18 controles)]",
+        "[18]",
+        "[29]",
+        "[cargo]",
+        "[nombre]",
+        "[firma]",
+        "[versión]",
+        "[fecha]"
+      ],
+      "audicode_skills": [
+        "pims-internal-audit-companion"
+      ],
+      "audicode_rules": [
+        "R-023",
+        "R-025"
+      ],
+      "rubric_id": "rubric_pims_generic_doc",
+      "docx_spec": {
+        "has_title_pg": true,
+        "meta_table_headerless": true,
+        "history_rows_preallocated": 8,
+        "has_native_ooxml_comments": true,
+        "comment_count": 17
+      }
+    },
+    {
+      "id": 28,
+      "template_code": "TPL-27701-28",
+      "slug": "tpl-ropa-controller",
+      "title": "Registro de Actividades de Tratamiento (ROPA) — PII Controller",
+      "kind": "iso27701_pims",
+      "folder_group": "08_",
+      "tier": "T1",
+      "pims_role": "C",
+      "is_mandatory_iso": true,
+      "file_format": "xlsx",
+      "gestitel_module": "processes",
+      "iso_clauses": [
+        "8.1"
+      ],
+      "annex_a_controls": [
+        "A.1.2.9",
+        "A.1.2.2",
+        "A.1.2.3",
+        "A.1.2.8",
+        "A.1.4.8",
+        "A.1.5.2",
+        "A.1.5.3"
+      ],
+      "law_29733_refs": [
+        "Ley 29733 Arts. 6, 12, 14, 15"
+      ],
+      "source_office_path": "08_Controles_y_operacion_PIMS/PII_Controller/Registro_de_actividades_de_tratamiento_ROPA_Controller_ES.xlsx",
+      "source_md_path": "08_Controles_y_operacion_PIMS/PII_Controller/md/Registro_de_actividades_de_tratamiento_ROPA_Controller_ES.md",
+      "master_sha256": "363b843f527af5d969f9fc4213c59dea769658cb10326e72814ca69dd8749c5a",
+      "md_sha256": "1c15737a24182a47aded473d8b1af12516079cb347474d2122e26df966756d6e",
+      "placeholder_schema": [
+        "[nombre de la organización]",
+        "[nivel de confidencialidad]",
+        "[logo de la organización]",
+        "[código del documento]",
+        "[versión]",
+        "[DD-MM-AAAA]",
+        "[nombre y cargo]",
+        "[1. Propósito y alcance del registro]",
+        "[2. Hoja: ROPA Controller]",
+        "[3. Hoja: Bases legales y categorías]",
+        "[4. Hoja: Resumen KPIs]",
+        "[5. Notas de implementación para libro Excel (.xlsx)]",
+        "[6. Control del registro y aprobación]",
+        "[Notas y comentarios de la plantilla]",
+        "[referencia normativa]",
+        "[p. ej., Clientes / Usuarios]",
+        "[estándar / vulnerable]",
+        "[p. ej., Empleados / Candidatos]",
+        "[estándar / laboral]",
+        "[p. ej., Menores de edad]",
+        "[protección reforzada]",
+        "[p. ej., Proveedores / Contactos]",
+        "[estándar]",
+        "[PII estándar: identificación, contacto, facturación]",
+        "[PII especial/sensible: salud, biometría, origen, creencias]",
+        "[calculado]",
+        "[N/A - Inventario completo]",
+        "[estado]",
+        "[calculado %]",
+        "[ruta en repositorio / Intranet segura]",
+        "[cargo del responsable]",
+        "[p. ej., mientras dure el tratamiento + X años según ley]",
+        "[cargo del aprobador]",
+        "[nombre del aprobador]",
+        "[firma]",
+        "[fecha]"
+      ],
+      "audicode_skills": [
+        "consent-process-determination",
+        "data-minimization-checker"
+      ],
+      "audicode_rules": [
+        "R-001",
+        "R-016",
+        "R-019"
+      ],
+      "rubric_id": "rubric_ropa_controller_xlsx",
+      "excel_spec": {
+        "data_sheet": "ROPA Controller",
+        "header_row": 3,
+        "first_data_row": 4,
+        "protected_formula_sheets": [
+          "Resumen KPIs",
+          "Bases legales y categorías"
+        ],
+        "columns_count": 14,
+        "sheets": [
+          "ROPA Controller",
+          "Bases legales y categorías",
+          "Resumen KPIs"
+        ],
+        "formula_count": 6,
+        "has_native_ooxml_comments": true,
+        "comment_count": 6
+      }
+    },
+    {
+      "id": 29,
+      "template_code": "TPL-27701-29",
+      "slug": "tpl-eipd-dpia",
+      "title": "Procedimiento y Formulario de Evaluación de Impacto (EIPD / DPIA)",
+      "kind": "iso27701_pims",
+      "folder_group": "08_",
+      "tier": "T1",
+      "pims_role": "C",
+      "is_mandatory_iso": true,
+      "file_format": "docx",
+      "gestitel_module": "risks",
+      "iso_clauses": [
+        "6.1.2",
+        "8.2"
+      ],
+      "annex_a_controls": [
+        "A.1.2.6",
+        "A.1.4.2"
+      ],
+      "law_29733_refs": [
+        "D.S. 016-2024-JUS",
+        "Ley 29733 Art. 13.5"
+      ],
+      "source_office_path": "08_Controles_y_operacion_PIMS/PII_Controller/Procedimiento_y_Formulario_EIPD_DPIA_ES.docx",
+      "source_md_path": "08_Controles_y_operacion_PIMS/PII_Controller/md/Procedimiento_y_Formulario_EIPD_DPIA_ES.md",
+      "master_sha256": "bedcfd464480b077717b4052d7ee4cf5cdcf6b7523bf6016eb009b59665aa6d8",
+      "md_sha256": "ce27a706cc28656f3703684d77f55474a5682f759f4d3d0ca61c6ca28e74bae9",
+      "placeholder_schema": [
+        "[nombre de la organización]",
+        "[nivel de confidencialidad]",
+        "[logo de la organización]",
+        "[código del documento]",
+        "[versión]",
+        "[DD-MM-AAAA]",
+        "[nombre y cargo]",
+        "[1. Objetivo, alcance y usuarios]",
+        "[2. Referencias normativas y documentales]",
+        "[3. Criterios de activación y umbrales de alto riesgo]",
+        "[4. Proceso de ejecución de la EIPD / DPIA]",
+        "[5. Consulta al DPO y a la autoridad de control]",
+        "[6. Gestión de registros y validez del documento]",
+        "[7. Apéndice: Formulario EIPD / DPIA]",
+        "[Notas y comentarios de la plantilla]",
+        "[requisito legal aplicable]",
+        "[criterio organizacional]",
+        "[referencia regulatoria]",
+        "[nombre de la autoridad supervisora]",
+        "[frecuencia, p. ej., 12 meses]",
+        "[repositorio documental seguro]",
+        "[cargo del DPO / Privacidad]",
+        "[duración del tratamiento + X años]",
+        "[cargo]",
+        "[cargo del aprobador]",
+        "[nombre del aprobador]",
+        "[firma]",
+        "[EIPD-AAAA-NNN]",
+        "[ID ROPA]",
+        "[nombre del tratamiento]",
+        "[nombre, área y cargo]",
+        "[códigos aplicables]",
+        "[descripción operativa, volumen de titulares, frecuencia, cobertura geográfica]",
+        "[finalidades documentadas]",
+        "[titulares / PII normales / PII sensibles]",
+        "[sistemas, repositorios, referencia o enlace a diagrama de flujo]",
+        "[proveedores, países/organizaciones y garantías]",
+        "[especificar base legal y evidencia]",
+        "[describir mecanismo]",
+        "[canal y momento de entrega]",
+        "[justificación de cada dato y controles de privacidad por defecto]",
+        "[mecanismo de verificación/actualización]",
+        "[plazo exacto y método de borrado/anonimización]",
+        "[flujo de atención y supervisión humana si aplica]",
+        "[p. ej., suplantación de identidad, daño reputacional o financiero]",
+        "[Alto/Medio/Bajo]",
+        "[p. ej., pérdida de control sobre los datos, discriminación]",
+        "[p. ej., denegación de servicio, decisiones erróneas]",
+        "[otro riesgo específico, p. ej., sesgo algorítmico o transferencia sin garantías]",
+        "[consecuencia]",
+        "[otro riesgo específico]",
+        "[p. ej., cifrado, MFA, control de acceso A.3.8–A.3.9, seudonimización]",
+        "[Bajo/Medio/Alto]",
+        "[p. ej., minimización en formularios, bloqueo de campos opcionales]",
+        "[p. ej., copias de respaldo A.3.24, controles de integridad]",
+        "[medidas]",
+        "[Favorable / Favorable con condiciones / Desfavorable — adjuntar observaciones]",
+        "[número de expediente, fecha y resolución o \"No aplica\"]",
+        "[fecha]"
+      ],
+      "audicode_skills": [
+        "pia-reviewer",
+        "data-minimization-checker"
+      ],
+      "audicode_rules": [
+        "R-010",
+        "R-020",
+        "R-023"
+      ],
+      "rubric_id": "rubric_eipd_dpia",
+      "docx_spec": {
+        "has_title_pg": true,
+        "meta_table_headerless": true,
+        "history_rows_preallocated": 8,
+        "has_native_ooxml_comments": true,
+        "comment_count": 10
+      }
+    },
+    {
+      "id": 30,
+      "template_code": "TPL-27701-30",
+      "slug": "tpl-consent-notice",
+      "title": "Procedimiento y Registro de Consentimiento y Aviso de Privacidad",
+      "kind": "iso27701_pims",
+      "folder_group": "08_",
+      "tier": "T1",
+      "pims_role": "C",
+      "is_mandatory_iso": true,
+      "file_format": "docx",
+      "gestitel_module": "consents",
+      "iso_clauses": [
+        "7.5.2",
+        "8.1"
+      ],
+      "annex_a_controls": [
+        "A.1.2.4",
+        "A.1.2.5",
+        "A.1.3.3",
+        "A.1.3.4",
+        "A.1.3.5",
+        "A.1.3.8"
+      ],
+      "law_29733_refs": [
+        "Ley 29733 Arts. 12, 13, 18",
+        "D.S. 016-2024-JUS"
+      ],
+      "source_office_path": "08_Controles_y_operacion_PIMS/PII_Controller/Procedimiento_y_Registro_de_consentimiento_y_aviso_privacidad_ES.docx",
+      "source_md_path": "08_Controles_y_operacion_PIMS/PII_Controller/md/Procedimiento_y_Registro_de_consentimiento_y_aviso_privacidad_ES.md",
+      "master_sha256": "51a8921b7eb4601453494704eaca002270f235a798b1f2eceb43b92c062c320a",
+      "md_sha256": "6943e6e367125dba336385772f94cb666c925976f0a88e94449d0c6ed26ce128",
+      "placeholder_schema": [
+        "[nombre de la organización]",
+        "[nivel de confidencialidad]",
+        "[logo de la organización]",
+        "[código del documento]",
+        "[versión]",
+        "[DD-MM-AAAA]",
+        "[nombre y cargo]",
+        "[1. Objetivo, alcance y referencias]",
+        "[3. Simetría y gestión de modificación o revocación (A.1.3.5)]",
+        "[4. Requisitos mínimos del Aviso de Privacidad (A.1.3.3 – A.1.3.4)]",
+        "[5. Plantilla de Aviso de Privacidad en blanco]",
+        "[6. Registro de Evidencias de Consentimiento (Consent Ledger)]",
+        "[7. Gestión de registros y aprobación]",
+        "[Notas y comentarios de la plantilla]",
+        "[X días hábiles / horas]",
+        "[razón social completa]",
+        "[dirección física]",
+        "[correo@organizacion.com]",
+        "[contacto DPO]",
+        "[enumerar categorías de PII]",
+        "[fuente / categoría de origen]",
+        "[describir finalidad]",
+        "[p. ej., ejecución de contrato / obligación legal]",
+        "[consecuencia]",
+        "[p. ej., envío de promociones / analítica]",
+        "[categorías de destinatarios / encargados]",
+        "[países / organizaciones internacionales]",
+        "[plazo o criterio de conservación]",
+        "[correo o enlace web de autoservicio]",
+        "[nombre y enlace de la autoridad de protección de datos]",
+        "[canal de notificación]",
+        "[base de datos / repositorio PIMS]",
+        "[cargo del responsable]",
+        "[duración del consentimiento + plazo legal de prescripción]",
+        "[repositorio documental]",
+        "[plazo legal de prescripción]",
+        "[cargo del aprobador]",
+        "[nombre del aprobador]",
+        "[firma]",
+        "[fecha]"
+      ],
+      "audicode_skills": [
+        "consent-validity-checker",
+        "consent-validator",
+        "consent-ledger-auditor",
+        "privacy-notice-reviewer",
+        "consent-audit-on-write"
+      ],
+      "audicode_rules": [
+        "R-001",
+        "R-004",
+        "R-005",
+        "R-006",
+        "R-007",
+        "R-008",
+        "R-009",
+        "R-010",
+        "R-011",
+        "R-012",
+        "R-013",
+        "R-014",
+        "R-017",
+        "R-018",
+        "R-023"
+      ],
+      "rubric_id": "rubric_privacy_notice_b133_art18",
+      "docx_spec": {
+        "has_title_pg": true,
+        "meta_table_headerless": true,
+        "history_rows_preallocated": 8,
+        "has_native_ooxml_comments": true,
+        "comment_count": 12
+      }
+    },
+    {
+      "id": 31,
+      "template_code": "TPL-27701-31",
+      "slug": "tpl-arco-dsar",
+      "title": "Procedimiento y Formulario de Derechos de Titulares (ARCO / DSAR)",
+      "kind": "iso27701_pims",
+      "folder_group": "08_",
+      "tier": "T1",
+      "pims_role": "C",
+      "is_mandatory_iso": true,
+      "file_format": "docx",
+      "gestitel_module": "arcop-requests",
+      "iso_clauses": [
+        "8.1"
+      ],
+      "annex_a_controls": [
+        "A.1.3.2",
+        "A.1.3.6",
+        "A.1.3.7",
+        "A.1.3.8",
+        "A.1.3.9",
+        "A.1.3.10",
+        "A.1.3.11"
+      ],
+      "law_29733_refs": [
+        "Ley 29733 Arts. 18-22",
+        "D.S. 016-2024-JUS"
+      ],
+      "source_office_path": "08_Controles_y_operacion_PIMS/PII_Controller/Procedimiento_y_Formulario_derechos_titulares_ARCO_DSAR_ES.docx",
+      "source_md_path": "08_Controles_y_operacion_PIMS/PII_Controller/md/Procedimiento_y_Formulario_derechos_titulares_ARCO_DSAR_ES.md",
+      "master_sha256": "3aaeef4cfe60528a394b6e373847ff3f8308eb99a29cf2c79a8c6294e1efc1cb",
+      "md_sha256": "807e1261bdf777ada70a6d8b78ce53bf1740990656af6c2029aaceade0a6adb7",
+      "placeholder_schema": [
+        "[nombre de la organización]",
+        "[nivel de confidencialidad]",
+        "[logo de la organización]",
+        "[código del documento]",
+        "[versión]",
+        "[DD-MM-AAAA]",
+        "[nombre y cargo]",
+        "[1. Objetivo, alcance y canales de recepción (A.1.3.2)]",
+        "[2. Verificación de identidad y plazos de respuesta (A.1.3.10)]",
+        "[3. Flujo de atención según tipo de derecho (A.1.3.6 – A.1.3.11)]",
+        "[4. Notificación a terceros y encargados (A.1.3.8)]",
+        "[5. Registro de Solicitudes de Derechos de Titulares (DSAR)]",
+        "[6. Gestión de registros y aprobación]",
+        "[7. Apéndice: Formulario de Solicitud de Derechos de Titulares (ARCO / DSAR)]",
+        "[Notas y comentarios de la plantilla]",
+        "[portal web / correo electrónico de privacidad / formulario físico en sede]",
+        "[X horas / días hábiles]",
+        "[X días hábiles / calendario según ley aplicable]",
+        "[X días adicionales]",
+        "[cargo]",
+        "[repositorio seguro PIMS]",
+        "[plazo legal de prescripción]",
+        "[cargo del aprobador]",
+        "[nombre del aprobador]",
+        "[firma]",
+        "[________]",
+        "[Web / Correo / Presencial]",
+        "[____________________]",
+        "[Nombre y cargo]",
+        "[Indicar proveedores/terceros notificados o \"No aplica\"]",
+        "[fecha]"
+      ],
+      "audicode_skills": [
+        "pii-rights-manager"
+      ],
+      "audicode_rules": [
+        "R-003",
+        "R-013",
+        "R-018",
+        "R-023"
+      ],
+      "rubric_id": "rubric_arco_dsar",
+      "docx_spec": {
+        "has_title_pg": true,
+        "meta_table_headerless": true,
+        "history_rows_preallocated": 8,
+        "has_native_ooxml_comments": true,
+        "comment_count": 10
+      }
+    },
+    {
+      "id": 32,
+      "template_code": "TPL-27701-32",
+      "slug": "tpl-transfers-disclosures",
+      "title": "Registro de Transferencias Transfronterizas y Divulgaciones",
+      "kind": "iso27701_pims",
+      "folder_group": "08_",
+      "tier": "T1",
+      "pims_role": "C",
+      "is_mandatory_iso": true,
+      "file_format": "xlsx",
+      "gestitel_module": "consents",
+      "iso_clauses": [
+        "8.1"
+      ],
+      "annex_a_controls": [
+        "A.1.2.7",
+        "A.1.5.2",
+        "A.1.5.3",
+        "A.1.5.4",
+        "A.1.5.5"
+      ],
+      "law_29733_refs": [
+        "Ley 29733 Art. 15",
+        "D.S. 016-2024-JUS"
+      ],
+      "source_office_path": "08_Controles_y_operacion_PIMS/PII_Controller/Registro_de_transferencias_transfronterizas_y_divulgaciones_ES.xlsx",
+      "source_md_path": "08_Controles_y_operacion_PIMS/PII_Controller/md/Registro_de_transferencias_transfronterizas_y_divulgaciones_ES.md",
+      "master_sha256": "d46793d03fbdebe74ad99d10cda53c60b8f0a66654f420bcad9cadcdc3261bdc",
+      "md_sha256": "50b1649b53f2c95bded462ea149a9634df0e4dc8d5f61390ca528e3ca4374f43",
+      "placeholder_schema": [
+        "[nombre de la organización]",
+        "[nivel de confidencialidad]",
+        "[logo de la organización]",
+        "[código del documento]",
+        "[versión]",
+        "[DD-MM-AAAA]",
+        "[nombre y cargo]",
+        "[1. Propósito y alcance del registro]",
+        "[2. Hoja: Transferencias internacionales]",
+        "[3. Hoja: Divulgaciones a terceros]",
+        "[4. Hoja: Encargados y DPA]",
+        "[5. Notas de implementación para libro Excel (.xlsx)]",
+        "[6. Control del registro y aprobación]",
+        "[Notas y comentarios de la plantilla]",
+        "[repositorio seguro PIMS]",
+        "[cargo del responsable]",
+        "[plazo legal de retención definido en política]",
+        "[cargo del aprobador]",
+        "[nombre del aprobador]",
+        "[firma]",
+        "[fecha]"
+      ],
+      "audicode_skills": [
+        "pii-transfer-auditor"
+      ],
+      "audicode_rules": [
+        "R-015",
+        "R-021",
+        "R-022"
+      ],
+      "rubric_id": "rubric_transfers_xlsx",
+      "excel_spec": {
+        "data_sheet": "Transferencias internacionales",
+        "header_row": 3,
+        "first_data_row": 4,
+        "protected_formula_sheets": [
+          "Catálogos"
+        ],
+        "columns_count": 11,
+        "sheets": [
+          "Transferencias internacionales",
+          "Divulgaciones a terceros",
+          "Encargados y DPA"
+        ],
+        "formula_count": 0,
+        "has_native_ooxml_comments": true,
+        "comment_count": 5
+      }
+    },
+    {
+      "id": 33,
+      "template_code": "TPL-27701-33",
+      "slug": "tpl-ropa-processor",
+      "title": "Registro de Actividades de Tratamiento (ROPA) — PII Processor",
+      "kind": "iso27701_pims",
+      "folder_group": "08_",
+      "tier": "T1",
+      "pims_role": "P",
+      "is_mandatory_iso": true,
+      "file_format": "xlsx",
+      "gestitel_module": "processes",
+      "iso_clauses": [
+        "8.1"
+      ],
+      "annex_a_controls": [
+        "A.2.2.7",
+        "A.2.2.2",
+        "A.2.2.3",
+        "A.2.4.3",
+        "A.2.5.3",
+        "A.2.5.7"
+      ],
+      "law_29733_refs": [
+        "Ley 29733 Art. 21",
+        "D.S. 016-2024-JUS"
+      ],
+      "source_office_path": "08_Controles_y_operacion_PIMS/PII_Processor/Registro_de_actividades_de_tratamiento_ROPA_Processor_ES.xlsx",
+      "source_md_path": "08_Controles_y_operacion_PIMS/PII_Processor/md/Registro_de_actividades_de_tratamiento_ROPA_Processor_ES.md",
+      "master_sha256": "db413fa2ed1bb3d40f6e25eee6705c733ced1adbe4c0812094bd8dc4f323a423",
+      "md_sha256": "3285a59c7df5d45496830ba769587d37a60ffb86e7d161efc0ccd898f79f98e5",
+      "placeholder_schema": [
+        "[nombre de la organización]",
+        "[nivel de confidencialidad]",
+        "[logo de la organización]",
+        "[código del documento]",
+        "[versión]",
+        "[DD-MM-AAAA]",
+        "[nombre y cargo]",
+        "[1. Propósito y alcance del registro]",
+        "[2. Hoja: ROPA Processor]",
+        "[3. Hoja: Subencargados autorizados]",
+        "[4. Hoja: Resumen KPIs]",
+        "[5. Notas de implementación para libro Excel (.xlsx)]",
+        "[6. Control del registro y aprobación]",
+        "[Notas y comentarios de la plantilla]",
+        "[cargo del responsable del ROPA Processor]",
+        "[calculado]",
+        "[estado]",
+        "[calculado %]",
+        "[repositorio seguro PIMS]",
+        "[cargo del responsable]",
+        "[duración del contrato + plazo legal aplicable]",
+        "[cargo del aprobador]",
+        "[nombre del aprobador]",
+        "[firma]",
+        "[fecha]"
+      ],
+      "audicode_skills": [
+        "processor-contract-validator"
+      ],
+      "audicode_rules": [
+        "R-015",
+        "R-022"
+      ],
+      "rubric_id": "rubric_ropa_processor_xlsx",
+      "excel_spec": {
+        "data_sheet": "ROPA Processor",
+        "header_row": 3,
+        "first_data_row": 4,
+        "protected_formula_sheets": [
+          "Resumen KPIs"
+        ],
+        "columns_count": 11,
+        "sheets": [
+          "ROPA Processor",
+          "Subencargados autorizados",
+          "Resumen KPIs"
+        ],
+        "formula_count": 6,
+        "has_native_ooxml_comments": true,
+        "comment_count": 5
+      }
+    },
+    {
+      "id": 34,
+      "template_code": "TPL-27701-34",
+      "slug": "tpl-dpa-subprocessors",
+      "title": "Acuerdo de Encargo (DPA) y Control de Subencargados",
+      "kind": "iso27701_pims",
+      "folder_group": "08_",
+      "tier": "T1",
+      "pims_role": "P",
+      "is_mandatory_iso": true,
+      "file_format": "docx",
+      "gestitel_module": "documents",
+      "iso_clauses": [
+        "8.1"
+      ],
+      "annex_a_controls": [
+        "A.2.2.2",
+        "A.2.2.3",
+        "A.2.2.4",
+        "A.2.2.5",
+        "A.2.2.6",
+        "A.2.4.2",
+        "A.2.4.3",
+        "A.2.5.7",
+        "A.2.5.8",
+        "A.2.5.9"
+      ],
+      "law_29733_refs": [
+        "Ley 29733 Art. 21",
+        "D.S. 016-2024-JUS"
+      ],
+      "source_office_path": "08_Controles_y_operacion_PIMS/PII_Processor/Acuerdo_de_encargo_DPA_y_control_de_subencargados_ES.docx",
+      "source_md_path": "08_Controles_y_operacion_PIMS/PII_Processor/md/Acuerdo_de_encargo_DPA_y_control_de_subencargados_ES.md",
+      "master_sha256": "8cf337dd231030effc6d7f2daaf388e9de7a69996ea0d758802400a8237929dc",
+      "md_sha256": "f8f0d47816dc3bae10e6a236b7ebb0ca113476a0d6bf49ce5d0985f3facfb5df",
+      "placeholder_schema": [
+        "[nombre de la organización]",
+        "[nivel de confidencialidad]",
+        "[logo de la organización]",
+        "[código del documento]",
+        "[versión]",
+        "[DD-MM-AAAA]",
+        "[nombre y cargo]",
+        "[1. Objetivo y alcance]",
+        "[2. Cláusulas tipo en blanco de Acuerdo de Encargo de Tratamiento (DPA)]",
+        "[3. Procedimiento operativo de instrucciones infractoras (A.2.2.5)]",
+        "[5. Procedimiento de autorización y cambio de subencargados (A.2.5.7 – A.2.5.9)]",
+        "[6. Registro de Actas de Devolución / Destrucción y Avisos de Subencargados]",
+        "[7. Gestión de registros y aprobación]",
+        "[Notas y comentarios de la plantilla]",
+        "[razón social del Cliente]",
+        "[domicilio del cliente]",
+        "[domicilio]",
+        "[referencia y fecha del contrato]",
+        "[duración vinculada al Contrato Principal]",
+        "[finalidad específica definida por el Cliente]",
+        "[enumerar categorías de PII y titulares]",
+        "[X horas]",
+        "[X días calendario]",
+        "[Anexo de Países / Subencargados]",
+        "[X horas / días]",
+        "[X días]",
+        "[repositorio legal / PIMS]",
+        "[cargo]",
+        "[duración del contrato + plazo legal de prescripción]",
+        "[cargo del aprobador]",
+        "[nombre del aprobador]",
+        "[firma]",
+        "[fecha]"
+      ],
+      "audicode_skills": [
+        "processor-contract-validator",
+        "processor-terms-reviewer"
+      ],
+      "audicode_rules": [
+        "R-015",
+        "R-022",
+        "R-023"
+      ],
+      "rubric_id": "rubric_processor_dpa_10",
+      "docx_spec": {
+        "has_title_pg": true,
+        "meta_table_headerless": true,
+        "history_rows_preallocated": 8,
+        "has_native_ooxml_comments": true,
+        "comment_count": 10
+      }
+    },
+    {
+      "id": 35,
+      "template_code": "TPL-27701-35",
+      "slug": "tpl-processor-assist",
+      "title": "Registro de Asistencia a Clientes y Notificaciones de Divulgación",
+      "kind": "iso27701_pims",
+      "folder_group": "08_",
+      "tier": "T1",
+      "pims_role": "P",
+      "is_mandatory_iso": true,
+      "file_format": "docx",
+      "gestitel_module": "arcop-requests",
+      "iso_clauses": [
+        "8.1"
+      ],
+      "annex_a_controls": [
+        "A.2.3.2",
+        "A.2.5.2",
+        "A.2.5.4",
+        "A.2.5.5",
+        "A.2.5.6"
+      ],
+      "law_29733_refs": [
+        "Ley 29733 Art. 21"
+      ],
+      "source_office_path": "08_Controles_y_operacion_PIMS/PII_Processor/Registro_asistencia_clientes_y_notificaciones_divulgacion_ES.docx",
+      "source_md_path": "08_Controles_y_operacion_PIMS/PII_Processor/md/Registro_asistencia_clientes_y_notificaciones_divulgacion_ES.md",
+      "master_sha256": "d9ffe5d9f2d51c2a393088e6d0108a7b6eae8b8c17ba08860363511557375326",
+      "md_sha256": "a3759cc012c8f9f21064b010b03dde3f928788a12258da7578e09471a4c8f0af",
+      "placeholder_schema": [
+        "[nombre de la organización]",
+        "[nivel de confidencialidad]",
+        "[logo de la organización]",
+        "[código del documento]",
+        "[versión]",
+        "[DD-MM-AAAA]",
+        "[nombre y cargo]",
+        "[1. Objetivo y procedimiento operativo breve]",
+        "[2. Registro 1: Asistencia al Cliente para derechos de titulares (A.2.3.2)]",
+        "[5. Gestión de registros y aprobación]",
+        "[Notas y comentarios de la plantilla]",
+        "[X horas/días]",
+        "[X horas]",
+        "[X días]",
+        "[repositorio seguro PIMS]",
+        "[cargo del responsable]",
+        "[plazo contractual + prescripción legal]",
+        "[cargo del aprobador]",
+        "[nombre del aprobador]",
+        "[firma]",
+        "[fecha]"
+      ],
+      "audicode_skills": [
+        "processor-contract-validator",
+        "pii-rights-manager"
+      ],
+      "audicode_rules": [
+        "R-022",
+        "R-023"
+      ],
+      "rubric_id": "rubric_pims_generic_doc",
+      "docx_spec": {
+        "has_title_pg": true,
+        "meta_table_headerless": true,
+        "history_rows_preallocated": 8,
+        "has_native_ooxml_comments": true,
+        "comment_count": 8
+      }
+    },
+    {
+      "id": 36,
+      "template_code": "TPL-27701-36",
+      "slug": "tpl-infosec-program",
+      "title": "Programa de Seguridad de la Información del PIMS",
+      "kind": "iso27701_pims",
+      "folder_group": "08_",
+      "tier": "T2",
+      "pims_role": "A",
+      "is_mandatory_iso": true,
+      "file_format": "docx",
+      "gestitel_module": "assets",
+      "iso_clauses": [
+        "6.1.3"
+      ],
+      "annex_a_controls": [
+        "A.3.3",
+        "A.3.4",
+        "A.3.5",
+        "A.3.6",
+        "A.3.7",
+        "A.3.8",
+        "A.3.9",
+        "A.3.10",
+        "A.3.11",
+        "A.3.12",
+        "A.3.13",
+        "A.3.14",
+        "A.3.15",
+        "A.3.16",
+        "A.3.17",
+        "A.3.18",
+        "A.3.19",
+        "A.3.20",
+        "A.3.21",
+        "A.3.22",
+        "A.3.23",
+        "A.3.24",
+        "A.3.25",
+        "A.3.26",
+        "A.3.27",
+        "A.3.28",
+        "A.3.29",
+        "A.3.30",
+        "A.3.31"
+      ],
+      "law_29733_refs": [
+        "D.L. 1412",
+        "D.S. 016-2024-JUS"
+      ],
+      "source_office_path": "08_Controles_y_operacion_PIMS/Comunes_Seguridad_y_Operacion/Programa_de_seguridad_de_la_informacion_PIMS_ES.docx",
+      "source_md_path": "08_Controles_y_operacion_PIMS/Comunes_Seguridad_y_Operacion/md/Programa_de_seguridad_de_la_informacion_PIMS_ES.md",
+      "master_sha256": "ddd7801ca6873fb38d90a90fc058fba0ee5ba61a662112b9a888206587c8d80d",
+      "md_sha256": "33e96c292935eb9b40060d6028efa4875ae048becbc642470dfe83a7b533bdb4",
+      "placeholder_schema": [
+        "[nombre de la organización]",
+        "[nivel de confidencialidad]",
+        "[logo de la organización]",
+        "[código del documento]",
+        "[versión]",
+        "[DD-MM-AAAA]",
+        "[nombre y cargo]",
+        "[1. Objetivo, alcance y mandato normativo (6.1.3 c)]",
+        "[2. Gobernanza y los 15 dominios mínimos del Programa (6.1.3 c)]",
+        "[4. Revisión, mantenimiento y alineación con ISO/IEC 27001 / 27002]",
+        "[5. Gestión de registros y aprobación]",
+        "[Notas y comentarios de la plantilla]",
+        "[Metodología de riesgos PIMS/SGSI — 6.1.2, 8.2]",
+        "[cargo]",
+        "[Implementado / En curso]",
+        "[Política de Seguridad de la Información y Privacidad]",
+        "[Matriz de roles y responsabilidades PIMS — 5.3]",
+        "[Procedimiento RRHH, capacitación y NDAs]",
+        "[Inventario de activos, clasificación y medios]",
+        "[Política de control de acceso, IAM y autenticación]",
+        "[Procedimientos de respaldo, logs y endpoints]",
+        "[Política de transferencia segura y segmentación de red]",
+        "[Estándar SDLC seguro y datos de prueba]",
+        "[Procedimiento y acuerdos de seguridad con proveedores]",
+        "[Procedimiento de brechas de PII e incidentes]",
+        "[Plan de continuidad y recuperación ante desastres]",
+        "[Programa de auditoría interna y revisión independiente]",
+        "[Política de uso de criptografía y gestión de claves]",
+        "[Normativa de escritorio limpio, acceso físico y equipos]",
+        "[especificar política aprobada, publicada y revisada]",
+        "[código/enlace]",
+        "[asignación formal de roles de seguridad sobre PII]",
+        "[esquema de clasificación considerando PII]",
+        "[procedimiento de etiquetado físico y digital de PII]",
+        "[reglas, acuerdos y canales cifrados de transferencia]",
+        "[ciclo de vida completo de identidades vinculadas a PII]",
+        "[provisión, revisión periódica, modificación y revocación]",
+        "[cláusulas de seguridad de PII y auditorías en contratos]",
+        "[procesos, roles y planes para incidentes/brechas PII]",
+        "[respuesta, contención, registro forense y notificaciones]",
+        "[matriz actualizada de requisitos de seguridad y PII]",
+        "[protección contra pérdida, destrucción, falsificación o acceso no autorizado]",
+        "[auditorías independientes planificadas y ante cambios]",
+        "[revisiones técnicas y de cumplimiento regulares]",
+        "[plan anual de capacitación y concienciación sobre PII]",
+        "[NDAs revisados y firmados por personal y terceros]",
+        "[reglas para documentos, medios removibles y bloqueo de sesión]",
+        "[ciclo de vida: adquisición, uso, transporte y eliminación]",
+        "[verificación de borrado seguro o destrucción física previa]",
+        "[cifrado de disco, EDR/antimalware, MDM, parches]",
+        "[MFA, política de contraseñas, SSO y gestión de sesiones]",
+        "[backups cifrados de PII/sistemas y pruebas de restauración]",
+        "[generación, almacenamiento, protección y análisis de logs]",
+        "[algoritmos aprobados en reposo/tránsito y gestión de claves]",
+        "[reglas SDLC seguro aplicadas a sistemas con PII]",
+        "[especificación y aprobación de requisitos al desarrollar/adquirir]",
+        "[principios documentados de ingeniería segura y defensa en profundidad]",
+        "[dirección, monitoreo y revisión de desarrollos tercerizados]",
+        "[selección, enmascaramiento/anonimización y protección de datos de prueba]",
+        "[12 meses]",
+        "[repositorio documental PIMS/SGSI]",
+        "[cargo del CISO / Responsable Seguridad]",
+        "[p. ej., 5 años / ciclo de certificación]",
+        "[cargo del aprobador]",
+        "[nombre del aprobador]",
+        "[firma]",
+        "[fecha]"
+      ],
+      "audicode_skills": [
+        "data-minimization-checker"
+      ],
+      "audicode_rules": [
+        "R-023"
+      ],
+      "rubric_id": "rubric_pims_generic_doc",
+      "docx_spec": {
+        "has_title_pg": true,
+        "meta_table_headerless": true,
+        "history_rows_preallocated": 8,
+        "has_native_ooxml_comments": true,
+        "comment_count": 10
+      }
+    },
+    {
+      "id": 37,
+      "template_code": "TPL-27701-37",
+      "slug": "tpl-pii-breach",
+      "title": "Procedimiento y Formulario de Brechas de Datos Personales (PII)",
+      "kind": "iso27701_pims",
+      "folder_group": "08_",
+      "tier": "T2",
+      "pims_role": "A",
+      "is_mandatory_iso": true,
+      "file_format": "docx",
+      "gestitel_module": "incidents",
+      "iso_clauses": [
+        "8.1",
+        "10.2"
+      ],
+      "annex_a_controls": [
+        "A.3.11",
+        "A.3.12"
+      ],
+      "law_29733_refs": [
+        "D.S. 016-2024-JUS (48h ANPDP)"
+      ],
+      "source_office_path": "08_Controles_y_operacion_PIMS/Comunes_Seguridad_y_Operacion/Procedimiento_y_Formulario_brechas_datos_personales_PII_ES.docx",
+      "source_md_path": "08_Controles_y_operacion_PIMS/Comunes_Seguridad_y_Operacion/md/Procedimiento_y_Formulario_brechas_datos_personales_PII_ES.md",
+      "master_sha256": "6b1da76aff1518d571cdc95dd60e8a930c406d49ff77cc44b8b960b83b399c95",
+      "md_sha256": "d49f8159fb46927c783ef13f170119f9617a33c48ecd680663466b49ff0c8e4e",
+      "placeholder_schema": [
+        "[nombre de la organización]",
+        "[nivel de confidencialidad]",
+        "[logo de la organización]",
+        "[código del documento]",
+        "[versión]",
+        "[DD-MM-AAAA]",
+        "[nombre y cargo]",
+        "[1. Objetivo, alcance y preparación (A.3.11)]",
+        "[2. Detección, triaje y contención inicial (A.3.12)]",
+        "[3. Evaluación de riesgo para los titulares]",
+        "[4. Protocolo de notificación según rol PIMS (B.3.12)]",
+        "[5. Preservación de evidencias y registro forense (B.3.12)]",
+        "[6. Gestión de registros y aprobación]",
+        "[7. Apéndice: Formulario de Registro y Notificación de Brecha de PII]",
+        "[Notas y comentarios de la plantilla]",
+        "[CSIRT / Comité de Respuesta a Brechas]",
+        "[correo / teléfono / mesa de ayuda]",
+        "[X horas]",
+        "[Bajo/Medio/Alto]",
+        "[72 horas]",
+        "[autoridad competente]",
+        "[bóveda segura de incidentes / PIMS]",
+        "[cargo del DPO / CISO]",
+        "[plazo legal de prescripción / mínimo 5 años]",
+        "[cargo del aprobador]",
+        "[nombre del aprobador]",
+        "[firma]",
+        "[BRE-AAAA-NNN]",
+        "[DD-MM-AAAA HH:MM]",
+        "[Nombre y cargo/entidad]",
+        "[Nombre/Equipo receptor]",
+        "[Categorías normales / sensibles, estado de cifrado]",
+        "[________]",
+        "[Impacto para titulares y para la organización/cliente]",
+        "[Nombre y cargo]",
+        "[Nombre/Correo/Teléfono DPO]",
+        "[ID de medida correctiva / ruta de archivo forense]",
+        "[________________]",
+        "[fecha]"
+      ],
+      "audicode_skills": [
+        "incident-response-planner"
+      ],
+      "audicode_rules": [
+        "R-023",
+        "R-026"
+      ],
+      "rubric_id": "rubric_pii_breach",
+      "docx_spec": {
+        "has_title_pg": true,
+        "meta_table_headerless": true,
+        "history_rows_preallocated": 8,
+        "has_native_ooxml_comments": true,
+        "comment_count": 10
+      }
+    },
+    {
+      "id": 38,
+      "template_code": "TPL-27701-38",
+      "slug": "tpl-objectives-kpis",
+      "title": "Matriz de Objetivos de Privacidad y Seguimiento de KPIs PIMS",
+      "kind": "iso27701_pims",
+      "folder_group": "08_",
+      "tier": "T2",
+      "pims_role": "A",
+      "is_mandatory_iso": true,
+      "file_format": "xlsx",
+      "gestitel_module": "dashboard",
+      "iso_clauses": [
+        "6.2",
+        "9.1"
+      ],
+      "annex_a_controls": [],
+      "law_29733_refs": [
+        "D.S. 016-2024-JUS"
+      ],
+      "source_office_path": "08_Controles_y_operacion_PIMS/Comunes_Seguridad_y_Operacion/Matriz_objetivos_privacidad_y_seguimiento_KPIs_PIMS_ES.xlsx",
+      "source_md_path": "08_Controles_y_operacion_PIMS/Comunes_Seguridad_y_Operacion/md/Matriz_objetivos_privacidad_y_seguimiento_KPIs_PIMS_ES.md",
+      "master_sha256": "1e13655dd483fb93327d73c3f92b63b4f13308ca587484d7eb9e6d13929db966",
+      "md_sha256": "ba49d73e0143e2fa359f82fbe63fffbadb3b9e2d300057447963e0d7e1863fa0",
+      "placeholder_schema": [
+        "[nombre de la organización]",
+        "[nivel de confidencialidad]",
+        "[logo de la organización]",
+        "[código del documento]",
+        "[versión]",
+        "[DD-MM-AAAA]",
+        "[nombre y cargo]",
+        "[1. Propósito y requisitos normativos (6.2 y 9.1)]",
+        "[2. Hoja: Objetivos de privacidad 6.2]",
+        "[3. Hoja: Seguimiento y KPIs 9.1]",
+        "[4. Hoja: Resultados periódicos]",
+        "[5. Notas de implementación para libro Excel (.xlsx)]",
+        "[6. Control del registro y aprobación]",
+        "[Notas y comentarios de la plantilla]",
+        "[repositorio PIMS]",
+        "[cargo del responsable]",
+        "[p. ej., mínimo 3 a 5 años para evidenciar mejora continua 10.1]",
+        "[cargo del aprobador]",
+        "[nombre del aprobador]",
+        "[firma]",
+        "[fecha]"
+      ],
+      "audicode_skills": [
+        "pims-internal-audit-companion"
+      ],
+      "audicode_rules": [
+        "R-025"
+      ],
+      "rubric_id": "rubric_kpis_xlsx",
+      "excel_spec": {
+        "data_sheet": "Seguimiento y KPIs 9.1",
+        "header_row": 3,
+        "first_data_row": 4,
+        "protected_formula_sheets": [
+          "Resultados periódicos"
+        ],
+        "columns_count": 10,
+        "sheets": [
+          "Objetivos de privacidad 6.2",
+          "Seguimiento y KPIs 9.1",
+          "Resultados periódicos"
+        ],
+        "formula_count": 400,
+        "has_native_ooxml_comments": true,
+        "comment_count": 5
+      }
+    },
+    {
+      "id": 39,
+      "template_code": "TPL-27701-39",
+      "slug": "tpl-comm-changes",
+      "title": "Plan de Comunicación y Gestión de Cambios del PIMS",
+      "kind": "iso27701_pims",
+      "folder_group": "08_",
+      "tier": "T2",
+      "pims_role": "A",
+      "is_mandatory_iso": true,
+      "file_format": "docx",
+      "gestitel_module": "processes",
+      "iso_clauses": [
+        "6.3",
+        "7.4",
+        "8.1"
+      ],
+      "annex_a_controls": [],
+      "law_29733_refs": [
+        "D.S. 016-2024-JUS"
+      ],
+      "source_office_path": "08_Controles_y_operacion_PIMS/Comunes_Seguridad_y_Operacion/Plan_de_comunicacion_y_gestion_cambios_PIMS_ES.docx",
+      "source_md_path": "08_Controles_y_operacion_PIMS/Comunes_Seguridad_y_Operacion/md/Plan_de_comunicacion_y_gestion_cambios_PIMS_ES.md",
+      "master_sha256": "620ac738433831d5769be38eb0dd51d3ba616339758db54b651d708579a7f94c",
+      "md_sha256": "36c7fda789a8bbf04356a80bebb3e4990c8831d2430d734cfd0a24e9ef55484d",
+      "placeholder_schema": [
+        "[nombre de la organización]",
+        "[nivel de confidencialidad]",
+        "[logo de la organización]",
+        "[código del documento]",
+        "[versión]",
+        "[DD-MM-AAAA]",
+        "[nombre y cargo]",
+        "[1. Objetivo, alcance y referencias]",
+        "[2. Matriz de Comunicación Interna y Externa del PIMS (7.4)]",
+        "[3. Procedimiento de Planificación y Control de Cambios (6.3 y 8.1)]",
+        "[4. Registro de Solicitudes y Evaluación de Cambios del PIMS]",
+        "[5. Control de Procesos, Productos y Servicios Provistos Externamente (8.1)]",
+        "[6. Gestión de registros y aprobación]",
+        "[Notas y comentarios de la plantilla]",
+        "[Intranet, correo corporativo, inducción]",
+        "[cargo]",
+        "[acuse / log de lectura]",
+        "[reunión ejecutiva, acta formal]",
+        "[minuta de revisión]",
+        "[boletín interno, sistema de tickets]",
+        "[registro de cambio]",
+        "[sitio web, formularios, correo electrónico]",
+        "[versión publicada]",
+        "[portal regulatorio, correo oficial cifrado]",
+        "[DPO / CISO]",
+        "[constancia de envío]",
+        "[X días]",
+        "[notificación contractual por escrito / portal]",
+        "[aviso enviado]",
+        "[otra comunicación relevante, p. ej., consultas de autoridad o proveedores]",
+        "[frecuencia / evento]",
+        "[destinatario]",
+        "[canal]",
+        "[evidencia]",
+        "[repositorio documental PIMS]",
+        "[cargo del responsable del PIMS]",
+        "[p. ej., mínimo 3 a 5 años]",
+        "[cargo del aprobador]",
+        "[nombre del aprobador]",
+        "[firma]",
+        "[fecha]"
+      ],
+      "audicode_skills": [
+        "pims-template-architect"
+      ],
+      "audicode_rules": [
+        "R-023"
+      ],
+      "rubric_id": "rubric_pims_generic_doc",
+      "docx_spec": {
+        "has_title_pg": true,
+        "meta_table_headerless": true,
+        "history_rows_preallocated": 8,
+        "has_native_ooxml_comments": true,
+        "comment_count": 10
+      }
+    }
+  ]
+}

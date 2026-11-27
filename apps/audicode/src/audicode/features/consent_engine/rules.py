@@ -418,3 +418,129 @@ def run_all_consent_rules(
         if c is not None:
             findings.append(c)
     return findings
+
+
+# =============================================================================
+# Cross-Template PIMS Rules R-019 .. R-026 (0 tokens, < 5 ms)
+# =============================================================================
+
+def check_r019_illicit_or_unconditional_clause(ctx: Dict[str, Any]) -> Optional[Finding]:
+    text = str(ctx.get("notice_text") or ctx.get("document_text") or "").lower()
+    illicit = ("de manera incondicional", "con carácter irrevocable", "consentimiento tácito", "por el solo uso")
+    hits = [p for p in illicit if p in text]
+    if hits:
+        return Finding(
+            rule_id="R-019",
+            severity="ERROR",
+            message=f"Cláusula ilícita o consentimiento incondicional detectado: {', '.join(hits)}.",
+            target_code=ctx.get("target_code") or "PIMS-DOC",
+            details={"matched": hits},
+        )
+    return None
+
+
+def check_r020_cross_border_without_safeguards(ctx: Dict[str, Any]) -> Optional[Finding]:
+    if ctx.get("has_cross_border_transfer") and (not ctx.get("destination_country") or not ctx.get("transfer_safeguard")):
+        return Finding(
+            rule_id="R-020",
+            severity="ERROR",
+            message="Flujo transfronterizo sin país de destino o garantía contractual (Art. 15 Ley 29733 / A.1.5.2).",
+            target_code=ctx.get("target_code") or "PIMS-ROPA",
+            details={"destination_country": ctx.get("destination_country"), "safeguard": ctx.get("transfer_safeguard")},
+        )
+    return None
+
+
+def check_r021_high_risk_without_dpia(ctx: Dict[str, Any]) -> Optional[Finding]:
+    if (ctx.get("has_sensitive_data") or ctx.get("high_risk")) and not ctx.get("dpia_code"):
+        return Finding(
+            rule_id="R-021",
+            severity="ERROR",
+            message="Tratamiento de alto riesgo o datos sensibles sin EIPD/DPIA (#31) vinculada.",
+            target_code=ctx.get("target_code") or "PIMS-DPIA",
+            details={"has_sensitive_data": bool(ctx.get("has_sensitive_data"))},
+        )
+    return None
+
+
+def check_r022_breach_without_anpd_notification(ctx: Dict[str, Any]) -> Optional[Finding]:
+    if ctx.get("is_pii_breach") and not ctx.get("anpd_notified_48h"):
+        return Finding(
+            rule_id="R-022",
+            severity="ERROR",
+            message="Brecha de PII sin registro de notificación oportuna a la ANPD (48h / #37-#38).",
+            target_code=ctx.get("target_code") or "PIMS-INC",
+            details={"anpd_notified_48h": False},
+        )
+    return None
+
+
+def check_r023_unclean_vigente_document(ctx: Dict[str, Any]) -> Optional[Finding]:
+    if str(ctx.get("doc_status", "")).upper() == "V":
+        ph = int(ctx.get("placeholder_count") or 0)
+        cm = int(ctx.get("comment_count") or 0)
+        if ph > 0 or cm > 0:
+            return Finding(
+                rule_id="R-023",
+                severity="ERROR",
+                message=f"Documento Vigente ('V') contiene {ph} placeholders y {cm} comentarios/notas sin limpiar.",
+                target_code=ctx.get("target_code") or "PIMS-DOC",
+                details={"placeholder_count": ph, "comment_count": cm},
+            )
+    return None
+
+
+def check_r024_soa_role_mismatch(ctx: Dict[str, Any]) -> Optional[Finding]:
+    org_role = str(ctx.get("org_pims_role") or "").upper()
+    soa_role = str(ctx.get("soa_role") or "").upper()
+    if org_role and soa_role and org_role != "BOTH" and soa_role != org_role:
+        return Finding(
+            rule_id="R-024",
+            severity="WARNING",
+            message=f"Desalineación SoA (#15): rol organizacional '{org_role}' vs SoA '{soa_role}'.",
+            target_code=ctx.get("target_code") or "PIMS-SOA",
+            details={"org_pims_role": org_role, "soa_role": soa_role},
+        )
+    return None
+
+
+def check_r025_missing_mandatory_document(ctx: Dict[str, Any]) -> Optional[Finding]:
+    missing = ctx.get("missing_mandatory_docs") or []
+    if missing:
+        return Finding(
+            rule_id="R-025",
+            severity="WARNING",
+            message=f"Faltan documentos obligatorios ISO/IEC 27701:2025: {', '.join(missing[:5])}.",
+            target_code=ctx.get("target_code") or "PIMS-DOCS",
+            details={"missing_count": len(missing)},
+        )
+    return None
+
+
+def check_r026_arcop_sla_exceeded(ctx: Dict[str, Any]) -> Optional[Finding]:
+    days = ctx.get("arcop_elapsed_business_days")
+    sla = int(ctx.get("arcop_sla_days") or 20)
+    if days is not None and int(days) > sla and not ctx.get("arcop_resolved"):
+        return Finding(
+            rule_id="R-026",
+            severity="ERROR",
+            message=f"Solicitud ARCO-P excede el plazo legal ({days} > {sla} días hábiles, D.S. 016-2024-JUS).",
+            target_code=ctx.get("target_code") or "PIMS-ARCO",
+            details={"elapsed_days": int(days), "sla_days": sla},
+        )
+    return None
+
+
+def run_cross_template_rules(context: Dict[str, Any]) -> List[Finding]:
+    """Runs deterministic cross-template rules R-019..R-026 in < 5 ms (0 tokens)."""
+    checks = [
+        check_r019_illicit_or_unconditional_clause(context),
+        check_r020_cross_border_without_safeguards(context),
+        check_r021_high_risk_without_dpia(context),
+        check_r022_breach_without_anpd_notification(context),
+        check_r023_unclean_vigente_document(context),
+        check_r024_soa_role_mismatch(context),
+        check_r025_missing_mandatory_document(context),
+        check_r026_arcop_sla_exceeded(context),
+    ]
+    return [c for c in checks if c is not None]

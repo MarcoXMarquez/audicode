@@ -148,3 +148,9 @@ AudiCode procesa todos los archivos adjuntos de forma **100% local en tu CPU** a
 - **Presentaciones de Arquitectura (.pptx)**: Diapositivas de diseño de sistemas, flujos de datos y arquitectura de IA se extraen como secciones Markdown estructuradas mediante markitdown.
 - **Cuestionarios y Matrices de Riesgo (.xlsx, .docx, .pdf)**: Evaluaciones de impacto y matrices de probabilidad/impacto se convierten en tablas Markdown completas (|---|) vía pymupdf4llm y markitdown.
 - **Diagramas y Capturas (.png, .jpg)**: Diagramas de flujo y esquemas se analizan con OCR local para extraer nombres de componentes, bases de datos y flujos de PII.
+
+## Plantillas ISO/IEC 27701:2025 Vinculadas
+
+- `#01` Política del PIMS
+- `#02` Plan de Proyecto e Implementación (15 pasos)
+- `#15` Declaración de Aplicabilidad (SoA ISO/IEC 27701:2025)

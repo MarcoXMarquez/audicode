@@ -15,6 +15,7 @@ from .arcop_routes import router as arcop_routes_router
 from .risks_routes import router as risks_routes_router
 from .trainings_routes import router as trainings_routes_router
 from .catalogs_routes import router as catalogs_routes_router
+from .pims_templates_routes import router as pims_templates_routes_router
 
 ALL_ROUTERS = [
     auth_routes_router,
@@ -32,6 +33,7 @@ ALL_ROUTERS = [
     risks_routes_router,
     trainings_routes_router,
     catalogs_routes_router,
+    pims_templates_routes_router,
 ]
 
 __all__ = [

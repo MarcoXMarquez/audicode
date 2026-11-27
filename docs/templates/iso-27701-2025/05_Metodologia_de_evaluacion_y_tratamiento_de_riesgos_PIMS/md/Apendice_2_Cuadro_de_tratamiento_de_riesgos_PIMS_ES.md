@@ -204,9 +204,10 @@ _________________________
 > *Plantilla PIMS adaptada a ISO/IEC 27701:2025 (2.ª edición).*
 
 ---
+
 ## Notas y comentarios de la plantilla
 
-[^c1]: **Uso del Apéndice 2:** Este documento refleja en Markdown la estructura de 5 hojas del libro Excel `Apendice_2_Cuadro_de_tratamiento_de_riesgos_PIMS_ES.xlsx`.
-[^c2]: **Codificación:** Mantenga la codificación coherente con el sistema documental del PIMS.
-[^c3]: **Anexo B:** Al definir los medios de implementación en la columna `M`, consulte la orientación normativa del Anexo B de ISO/IEC 27701:2025 (cláusula 6.1.3 h)).
-[^c4]: **Fórmula residual:** En Excel, verifique que la columna `P` utilice `=N5+O5` (o `=IF(O5<>"",N5+O5,"")` para evitar ceros en filas vacías).
+[^c1]: **Marco Marquez:** Este documento refleja en Markdown la estructura de 5 hojas del libro Excel `Apendice_2_Cuadro_de_tratamiento_de_riesgos_PIMS_ES.xlsx`.
+[^c2]: **Marco Marquez:** Mantenga la codificación coherente con el sistema documental del PIMS.
+[^c3]: **Marco Marquez:** Al definir los medios de implementación en la columna `M`, consulte la orientación normativa del Anexo B de ISO/IEC 27701:2025 (cláusula 6.1.3 h)).
+[^c4]: **Marco Marquez:** En Excel, verifique que la columna `P` utilice `=N5+O5` (o `=IF(O5<>"",N5+O5,"")` para evitar ceros en filas vacías).

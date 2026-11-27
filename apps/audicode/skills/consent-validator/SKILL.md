@@ -166,3 +166,9 @@ AudiCode procesa todos los archivos adjuntos de forma **100% local en tu CPU** a
 apidocr-onnxruntime). Los textos, botones ([Aceptar], [Rechazar]), enlaces y casillas ([x] Casilla marcada, [ ] Desmarcada) se extraen directamente en el prompt.
 - **Documentos (.pdf, .docx)**: Políticas de consentimiento y términos legales se convierten a Markdown limpio estructurado mediante pymupdf4llm y markitdown.
 - **Textos Extensos Pegados**: Los contratos o códigos extensos pegados (>12 líneas) se compactan en un snippet adjunto limpio sin saturar el campo de entrada.
+
+## Plantillas ISO/IEC 27701:2025 Vinculadas
+
+- `#01` Política del PIMS
+- `#02` Plan de Proyecto e Implementación (15 pasos)
+- `#15` Declaración de Aplicabilidad (SoA ISO/IEC 27701:2025)

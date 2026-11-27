@@ -7,7 +7,7 @@ import time
 import logging
 from typing import Dict, Any, Optional, List, Tuple
 from .schemas import AuditVerdict, Finding
-from .rules import run_all_consent_rules
+from .rules import run_all_consent_rules, run_cross_template_rules
 from .backends import ConsentBackend, LocalSQLiteBackend
 
 logger = logging.getLogger("consent_engine.audit_gate")
@@ -46,7 +46,7 @@ def execute_audit_gate(
     code = consent_data.get("consent_code")
     history = backend.get_consent_history(code) if code else []
 
-    # 5. Run all 18 rules
+    # 5. Run all 18 consent rules (+ optional R-019..R-026 cross-template rules)
     findings = run_all_consent_rules(
         consent=consent_data,
         all_consents=all_consents,
@@ -55,6 +55,9 @@ def execute_audit_gate(
         process=process,
         history_entries=history,
     )
+    cross_ctx = consent_data.get("_cross_template_context")
+    if isinstance(cross_ctx, dict):
+        findings.extend(run_cross_template_rules(cross_ctx))
 
     # 6. Compute verdict
     has_error = any(f.severity == "ERROR" for f in findings)

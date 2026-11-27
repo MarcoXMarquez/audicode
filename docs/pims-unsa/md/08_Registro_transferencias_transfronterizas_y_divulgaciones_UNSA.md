@@ -127,8 +127,12 @@ _________________________
 > *Plantilla PIMS adaptada a ISO/IEC 27701:2025 (2.ª edición) — UNSA (Agente de Consentimiento AudiCode + GESTITEL).*
 
 ---
+
 ## Notas y comentarios de la plantilla
 
-[^c2]: Esta plantilla implementa **ISO/IEC 27701:2025, Tabla A.1, controles A.1.2.7, A.1.5.2, A.1.5.3, A.1.5.4 y A.1.5.5** y sus respectivas guías en el Anexo B, integrándose con el validador determinista `AudiCode` (`pii-transfer-auditor` y regla `R-015`).
-[^c4]: De acuerdo con `B.1.5.5`, se registran tanto las divulgaciones operativas recurrentes (SUNEDU, MINEDU, SUNAT/MEF/ESSALUD, BN/BCP, hospitales, empleadores) como las derivadas de requerimientos legales (transparencia AIP y mandatos judiciales), preservando la confidencialidad y disociación de titulares.
-[^c5]: Según `B.1.2.7`, por defecto se asumen aplicables todos los controles de la Tabla A.2; las brechas identificadas en `ENC-UNSA-001` a `ENC-UNSA-005` y `ENC-UNSA-007` se trasladan al Plan de Tratamiento de Riesgos de Privacidad y al bloque `A.1.2.7` de la Declaración de Aplicabilidad (`PIMS-UNSA-SOA-01`).
+[^c2]: **Marco Marquez:** Esta plantilla implementa **ISO/IEC 27701:2025, Tabla A.1, controles A.1.2.7, A.1.5.2, A.1.5.3, A.1.5.4 y A.1.5.5** y sus respectivas guías en el Anexo B, integrándose con el validador determinista `AudiCode` (`pii-transfer-auditor` y regla `R-015`).
+[^c4]: **Marco Marquez:** De acuerdo con `B.1.5.5`, se registran tanto las divulgaciones operativas recurrentes (SUNEDU, MINEDU, SUNAT/MEF/ESSALUD, BN/BCP, hospitales, empleadores) como las derivadas de requerimientos legales (transparencia AIP y mandatos judiciales), preservando la confidencialidad y disociación de titulares.
+[^c5]: **Marco Marquez:** Según `B.1.2.7`, por defecto se asumen aplicables todos los controles de la Tabla A.2; las brechas identificadas en `ENC-UNSA-001` a `ENC-UNSA-005` y `ENC-UNSA-007` se trasladan al Plan de Tratamiento de Riesgos de Privacidad y al bloque `A.1.2.7` de la Declaración de Aplicabilidad (`PIMS-UNSA-SOA-01`).
+[^c6]: **Marco Marquez:** TRF-UNSA-003 (Portal Web / Redes): brecha bloqueante R-011 por envío de IP/cookies a terceros sin base legal ni mecanismo internacional documentado.
+[^c7]: **Marco Marquez:** Trazabilidad cruzada obligatoria con los códigos de actividad del ROPA Controller (03_ROPA_Controller_UNSA_Consentimiento.xlsx).
+[^c8]: **Marco Marquez:** Revisar pestaña 3 (Encargados y DPA) donde figuran brechas críticas R-015 por falta de DPA formal en Moodle cloud y soporte biométrico.

@@ -146,15 +146,21 @@ _________________________
 > *Plantilla PIMS adaptada a ISO/IEC 27701:2025 (2.ª edición).*
 
 ---
+
 ## Notas y comentarios de la plantilla
 
-[^c1]: **Alcance normativo:** Adaptado íntegramente a las cláusulas 9.2.1, 9.2.2 a)–c) y 10.2 de ISO/IEC 27701:2025 (2.ª edición).
-[^c2]: **Roles PIMS:** Seleccione en la sección 3.4 el Apéndice de lista de apoyo acorde con el rol de su organización: Apéndice 3 (ambos roles), Apéndice 3a (solo *PII Controller*) o Apéndice 3b (solo *PII Processor*).
-[^c3]: **Instrucción de llenado:** Reemplace todos los campos entre corchetes `[ ]` con la información propia de su organización.
-[^c4]: **Codificación:** Ajuste el código al sistema documental vigente o elimine la línea si no aplica.
-[^c5]: **Alta dirección:** Órgano directivo o gerencia responsable dentro del alcance del PIMS.
-[^c6]: **Formación de auditores:** Se recomienda que los auditores internos cuenten con formación acreditada en ISO/IEC 27701:2025 e ISO 19011.
-[^c7]: **Responsable del archivo:** Generalmente quien aprueba el programa anual de auditoría.
-[^c8]: **Formato de protección:** Se recomienda archivar las evidencias firmadas en PDF de solo lectura.
-[^c9]: **Revisión periódica:** Frecuencia mínima anual recomendada.
-[^c10]: **Firma:** Requerida únicamente si el Procedimiento para control de documentos y registros establece firma formal.
+[^c1]: **Marco Marquez:** Adaptado íntegramente a las cláusulas 9.2.1, 9.2.2 a)–c) y 10.2 de ISO/IEC 27701:2025 (2.ª edición).
+[^c2]: **Marco Marquez:** Seleccione en la sección 3.4 el Apéndice de lista de apoyo acorde con el rol de su organización: Apéndice 3 (ambos roles), Apéndice 3a (solo *PII Controller*) o Apéndice 3b (solo *PII Processor*).
+[^c3]: **Marco Marquez:** Reemplace todos los campos entre corchetes `[ ]` con la información propia de su organización.
+[^c4]: **Marco Marquez:** Ajuste el código al sistema documental vigente o elimine la línea si no aplica.
+[^c5]: **Marco Marquez:** Órgano directivo o gerencia responsable dentro del alcance del PIMS.
+[^c6]: **Marco Marquez:** Se recomienda que los auditores internos cuenten con formación acreditada en ISO/IEC 27701:2025 e ISO 19011.
+[^c7]: **Marco Marquez:** Generalmente quien aprueba el programa anual de auditoría.
+[^c8]: **Marco Marquez:** Se recomienda archivar las evidencias firmadas en PDF de solo lectura.
+[^c9]: **Marco Marquez:** Frecuencia mínima anual recomendada.
+[^c10]: **Marco Marquez:** Requerida únicamente si el Procedimiento para control de documentos y registros establece firma formal.
+[^c11]: **Marco Marquez:** Reemplace por el nombre oficial de la organización.
+[^c12]: **Marco Marquez:** Los auditores internos no deben auditar su propio trabajo para garantizar objetividad e imparcialidad (9.2.2 b)).
+[^c13]: **Marco Marquez:** El programa de auditoría debe cubrir todas las cláusulas 4–10 y los controles aplicables de A.1, A.2 y A.3 en el ciclo anual.
+[^c14]: **Marco Marquez:** Toda no conformidad detectada debe derivar en una acción correctiva formal conforme a la cláusula 10.2.
+[^c15]: **Marco Marquez:** Conserve si su normativa documental exige firma manuscrita o digital.

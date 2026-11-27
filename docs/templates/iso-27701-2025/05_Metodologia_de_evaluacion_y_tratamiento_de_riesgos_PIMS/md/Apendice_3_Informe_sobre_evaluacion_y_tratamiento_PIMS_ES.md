@@ -147,8 +147,13 @@ _________________________
 > *Plantilla PIMS adaptada a ISO/IEC 27701:2025 (2.ª edición).*
 
 ---
+
 ## Notas y comentarios de la plantilla
 
-[^c1]: **Instrucción de llenado:** Reemplace todos los campos entre corchetes `[ ]` con los resultados reales del ciclo de evaluación y tratamiento (8.2 y 8.3).
-[^c2]: **Métodos de recolección:** Especifique si se utilizaron talleres de análisis, entrevistas, inventarios automatizados o cuestionarios de EIPD/PIA.
-[^c3]: **Firma:** Requerida únicamente si el Procedimiento para control de documentos y registros establece firma formal.
+[^c1]: **Marco Marquez:** Reemplace todos los campos entre corchetes `[ ]` con los resultados reales del ciclo de evaluación y tratamiento (8.2 y 8.3).
+[^c2]: **Marco Marquez:** Especifique si se utilizaron talleres de análisis, entrevistas, inventarios automatizados o cuestionarios de EIPD/PIA.
+[^c4]: **Marco Marquez:** Métodos de recolección: Especifique si se utilizaron talleres de análisis, entrevistas, inventarios automatizados o cuestionarios de EIPD/PIA.
+[^c5]: **Marco Marquez:** Reemplace por el nombre oficial de la organización.
+[^c6]: **Marco Marquez:** Resuma los riesgos críticos/altos detectados en el Apéndice 1, destacando aquellos con alto impacto sobre titulares de PII.
+[^c7]: **Marco Marquez:** Especifique claramente si el informe cubre tratamientos bajo el rol PII Controller, PII Processor o ambos.
+[^c8]: **Marco Marquez:** Los propietarios de riesgos y la Alta Dirección deben aprobar formalmente los riesgos residuales (6.1.3 y 8.3).

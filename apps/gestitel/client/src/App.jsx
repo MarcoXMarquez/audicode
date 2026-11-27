@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import Sidebar from './components/Sidebar';
 import ConsentsModule from './features/consents/ConsentsModule';
+import PimsTemplatesModule from './features/templates/PimsTemplatesModule';
 import NewConsentModal from './components/NewConsentModal';
 import AIAssistantDrawer from './components/AIAssistantDrawer';
 import { initialConsents } from './mock/mockData';
@@ -72,13 +73,17 @@ export default function App() {
 
       {/* Main View Area */}
       <main className="flex-1 flex flex-col min-w-0 overflow-hidden relative">
-        <ConsentsModule 
-          consents={consents}
-          onOpenNewModal={() => setIsNewModalOpen(true)}
-          onRevokeConsent={handleRevokeConsent}
-          onImportExcel={handleImportExcel}
-          onOpenDetailModal={handleOpenDetailModal}
-        />
+        {activeModule === 'pims-templates' ? (
+          <PimsTemplatesModule />
+        ) : (
+          <ConsentsModule 
+            consents={consents}
+            onOpenNewModal={() => setIsNewModalOpen(true)}
+            onRevokeConsent={handleRevokeConsent}
+            onImportExcel={handleImportExcel}
+            onOpenDetailModal={handleOpenDetailModal}
+          />
+        )}
 
         {/* Floating Button "Abrir asistente IA" */}
         <button

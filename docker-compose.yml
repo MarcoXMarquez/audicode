@@ -30,6 +30,12 @@ services:
     environment:
       DATABASE_URL: postgresql://gestitel:gestitel_password@postgres:5432/gestitel_db
       PORT: 8000
+      PIMS_TEMPLATES_ROOT: /app/templates/iso-27701-2025
+      PIMS_UNSA_DIR: /app/docs/pims-unsa
+    volumes:
+      - ./docs/templates/iso-27701-2025:/app/templates/iso-27701-2025:ro
+      - ./docs/pims-unsa:/app/docs/pims-unsa:ro
+      - ./packages/pims_template_engine:/app/packages/pims_template_engine:ro
     ports:
       - "8000:8000"
 
@@ -48,10 +54,15 @@ services:
       AUTH_ENABLED: "false"
       GESTITEL_API_URL: http://gestitel:8000
       DATABASE_URL: postgresql://gestitel:gestitel_password@postgres:5432/gestitel_db
+      PIMS_TEMPLATES_ROOT: /app/templates/iso-27701-2025
+      PIMS_UNSA_DIR: /app/docs/pims-unsa
     ports:
       - "7000:7000"
     volumes:
       - ./apps/audicode/temp:/app/temp
+      - ./docs/templates/iso-27701-2025:/app/templates/iso-27701-2025:ro
+      - ./docs/pims-unsa:/app/docs/pims-unsa:ro
+      - ./packages/pims_template_engine:/app/packages/pims_template_engine:ro
 
 volumes:
   gestitel_pgdata:

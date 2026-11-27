@@ -10,6 +10,8 @@ from app.config import settings
 from app.core import excel_io
 from app.core.state import state
 from app.repository import DocumentRepo
+from app.repository.pims_templates_repo import DocumentVersionRepo
+from app.core.pims_engine import scan_unfilled_placeholders
 
 router = APIRouter()
 
@@ -20,12 +22,17 @@ router = APIRouter()
 
 @router.get("/api/documents/stats/")
 async def documents_stats():
+    by_status = {"V": 0, "R": 0, "B": 0, "O": 0}
+    for d in state.documents_db:
+        st = d.get("status", "B")
+        by_status[st] = by_status.get(st, 0) + 1
+    total = len(state.documents_db)
     return {
-        "total": len(state.documents_db),
-        "by_status": {"V": len(state.documents_db), "R": 0, "B": 0, "O": 0},
-        "document_limit": 20,
-        "documents_used": len(state.documents_db),
-        "documents_remaining": 20 - len(state.documents_db)
+        "total": total,
+        "by_status": by_status,
+        "document_limit": None,
+        "documents_used": total,
+        "documents_remaining": None,
     }
 
 @router.get("/api/documents/")
@@ -118,37 +125,74 @@ async def delete_document(doc_id: int):
     return {"success": True}
 
 @router.post("/api/documents/{doc_id}/approve/")
-async def approve_document(doc_id: int):
+async def approve_document(doc_id: int, request: Request):
+    force = False
+    try:
+        body = await request.json()
+        if isinstance(body, dict):
+            force = bool(body.get("force", False))
+    except Exception:
+        pass
+
     for d in state.documents_db:
         if d.get("id") == doc_id:
+            file_path = d.get("file_path") or d.get("file") or ""
+            if file_path and not file_path.startswith("/media/") and os.path.isfile(file_path):
+                scan = scan_unfilled_placeholders(file_path)
+                if not scan.get("clean", True) and not force:
+                    raise HTTPException(
+                        status_code=422,
+                        detail={
+                            "rule": "R-023",
+                            "message": "El documento contiene placeholders, notas de plantilla o comentarios sin limpiar antes de pasar a Vigente ('V').",
+                            "placeholders_found": scan.get("count", 0),
+                            "comments_found": scan.get("comment_count", 0),
+                            "scan": scan,
+                        },
+                    )
             d["status"] = "V"
+            d["updated_at"] = datetime.now(timezone.utc).isoformat()
             return d
     raise HTTPException(status_code=404, detail="Documento no encontrado")
 
 @router.get("/api/documents/{doc_id}/versions/")
 async def get_document_versions(doc_id: int):
+    versions = DocumentVersionRepo.list_by_doc(doc_id)
+    if versions:
+        return versions
+    doc = next((d for d in state.documents_db if d.get("id") == doc_id), None)
+    if not doc:
+        return []
     return [
         {
             "id": 1,
-            "version_number": "1.0",
-            "change_summary": "Versión inicial aprobada",
-            "created_at": "2026-02-01T10:00:00Z",
-            "created_by": "DPO / Auditor B7",
-            "file": "/media/documents/POL-SGSI-UNSA-001.docx"
+            "document_id": doc_id,
+            "version_number": doc.get("version", "1.0"),
+            "change_summary": "Versión inicial registrada",
+            "created_at": doc.get("updated_at") or "2026-02-01T10:00:00Z",
+            "created_by": doc.get("owner") or "DPO / PIMS UNSA",
+            "file": doc.get("file") or f"/media/documents/{doc.get('code', 'DOC')}.docx",
         }
     ]
 
 @router.post("/api/documents/{doc_id}/versions/")
-async def create_document_version(doc_id: int, req: Request):
-    data = await req.json()
-    return {
-        "id": 2,
-        "version_number": data.get("version_number", "2.0"),
-        "change_summary": data.get("change_summary", "Actualización normativa"),
-        "created_at": datetime.now(timezone.utc).isoformat(),
-        "created_by": "grupob7",
-        "file": "/media/documents/POL-SGSI-UNSA-001.docx"
-    }
+async def create_document_version(doc_id: int, request: Request):
+    payload = await request.json()
+    doc = next((d for d in state.documents_db if d.get("id") == doc_id), None)
+    if not doc:
+        raise HTTPException(status_code=404, detail="Documento no encontrado")
+    record = DocumentVersionRepo.create_version(
+        doc_id=doc_id,
+        version_number=str(payload.get("version_number") or payload.get("version") or "1.1"),
+        change_summary=str(payload.get("change_summary") or "Actualización documental"),
+        created_by=str(payload.get("created_by") or "DPO / PIMS UNSA"),
+        file_path=str(payload.get("file") or payload.get("file_path") or doc.get("file") or ""),
+        sha256_hash=str(payload.get("sha256_hash") or ""),
+    )
+    doc["version"] = record["version_number"]
+    doc["updated_at"] = record["created_at"]
+    return record
+
 
 
 

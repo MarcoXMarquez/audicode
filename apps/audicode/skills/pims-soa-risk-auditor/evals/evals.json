@@ -1,0 +1,10 @@
+{
+  "skill_name": "pims-soa-risk-auditor",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Verificar alineación de SoA #15 para rol BOTH (78 controles: 31 A.1 + 18 A.2 + 29 A.3).",
+      "expected_output": "aligned=True con 78 controles esperados"
+    }
+  ]
+}

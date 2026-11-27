@@ -24,10 +24,14 @@ if not logging.getLogger().handlers:
     logging.basicConfig(level=logging.INFO)
 
 connection_pool: Optional[Any] = None
+_db_init_attempted: bool = False
 
 
 def init_db_pool() -> None:
-    global connection_pool
+    global connection_pool, _db_init_attempted
+    if _db_init_attempted and connection_pool is None:
+        return
+    _db_init_attempted = True
     if connection_pool is None:
         if psycopg2 is None or pool is None:
             logger.warning("psycopg2 driver not available. Operating in resilient memory mode.")
@@ -39,6 +43,7 @@ def init_db_pool() -> None:
                 minconn=1,
                 maxconn=20,
                 dsn=DATABASE_URL,
+                connect_timeout=1,
                 options="-c search_path=demo,public",
             )
             logger.info("PostgreSQL connection pool initialized successfully.")

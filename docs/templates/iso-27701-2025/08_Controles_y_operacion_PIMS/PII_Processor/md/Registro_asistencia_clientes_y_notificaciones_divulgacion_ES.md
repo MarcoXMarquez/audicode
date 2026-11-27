@@ -123,8 +123,14 @@ _________________________
 > *Plantilla PIMS adaptada a ISO/IEC 27701:2025 (2.ª edición).*
 
 ---
+
 ## Notas y comentarios de la plantilla
 
-[^c1]: Inserte aquí el logotipo oficial de la organización.
-[^c2]: Esta plantilla implementa **ISO/IEC 27701:2025, Tabla A.2, controles A.2.3.2, A.2.5.2, A.2.5.4, A.2.5.5 y A.2.5.6** y sus guías en Anexo B.
-[^c3]: Asigne un código único conforme al procedimiento de control de información documentada (`7.5.2`).
+[^c1]: **Marco Marquez:** Inserte aquí el logotipo oficial de la organización.
+[^c2]: **Marco Marquez:** Esta plantilla implementa **ISO/IEC 27701:2025, Tabla A.2, controles A.2.3.2, A.2.5.2, A.2.5.4, A.2.5.5 y A.2.5.6** y sus guías en Anexo B.
+[^c3]: **Marco Marquez:** Asigne un código único conforme al procedimiento de control de información documentada (`7.5.2`).
+[^c4]: **Marco Marquez:** Indique la denominación de la organización Encargada del tratamiento (PII Processor).
+[^c5]: **Marco Marquez:** Registre toda solicitud recibida directamente de titulares o del Cliente para atender derechos ARCO/DSAR, EIPD o consultas de autoridad (A.2.3.2).
+[^c6]: **Marco Marquez:** Documente cualquier requerimiento legal vinculante de autoridades para divulgar PII, notificando al Cliente salvo prohibición legal expresa (A.2.5.4–A.2.5.6).
+[^c7]: **Marco Marquez:** Mantenga trazabilidad exacta de fecha, hora, categoría de PII, destinatario y motivo de toda divulgación a terceros (A.2.5.4).
+[^c8]: **Marco Marquez:** Notifique previamente al Cliente cualquier cambio de país u organización receptora en transferencias internacionales para permitir su objeción.

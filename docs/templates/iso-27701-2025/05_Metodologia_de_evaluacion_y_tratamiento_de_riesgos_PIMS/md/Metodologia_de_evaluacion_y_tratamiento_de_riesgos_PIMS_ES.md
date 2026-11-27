@@ -188,20 +188,25 @@ _________________________
 > *Plantilla PIMS adaptada a ISO/IEC 27701:2025 (2.ª edición).*
 
 ---
+
 ## Notas y comentarios de la plantilla
 
-[^c1]: **Guía PIMS:** Esta plantilla está alineada íntegramente a las cláusulas 6.1.2, 6.1.3 a)–h), 8.2 y 8.3 de ISO/IEC 27701:2025 (2.ª edición), que integra SGSI y PIMS en un único sistema de gestión independiente.
-[^c2]: **Guía PIMS:** Consulte la norma **ISO/IEC 27557** como referencia complementaria para la gestión organizacional de riesgos de privacidad.
-[^c3]: **Instrucción de llenado:** Reemplace todos los campos delimitados entre corchetes `[ ]` con la información propia de su organización.
-[^c4]: **Codificación:** Ajuste el código al sistema vigente de control de documentos y registros de la organización; elimine la fila si no aplica.
-[^c5]: **Política de proveedores:** Elimine o adapte la referencia si la organización gestiona los contratos con encargados/subencargados en un procedimiento distinto.
-[^c6]: **Requisitos legales:** Adapte los umbrales de impacto y plazos cuando la legislación aplicable de protección de datos (p. ej., RGPD, leyes nacionales de PII) imponga criterios más estrictos.
-[^c7]: **Simplificación de roles:** En organizaciones medianas o pequeñas, el propietario del activo o proceso de PII puede coincidir con el propietario del riesgo.
-[^c8]: **Catálogo de activos y PII:** Amplíe el catálogo del Apéndice 1 con todas las categorías de PII, sistemas, flujos transfronterizos y subencargados propios del alcance.
-[^c9]: **Propietarios de riesgos:** Asegure que ningún riesgo quede sin propietario asignado (6.1.2 c) 2)).
-[^c10]: **Procesos externalizados:** Cuando la organización actúe como *PII Controller*, todo *PII Processor* debe regirse por un contrato escrito conforme a A.1.2.7 y Tabla A.2.
-[^c11]: **Aceptación de riesgos residuales:** Si la aceptación se documenta en un acta de dirección separada en lugar de la SoA, indique aquí el documento exacto de aprobación.
-[^c12]: **Frecuencia de reporte:** Recomendación base mensual o trimestral; ajústese según el apetito de riesgo y ciclo de gobierno de la organización.
-[^c13]: **Retención:** Defina plazos de retención compatibles con los requisitos legales de demostración de cumplimiento (*accountability*).
-[^c14]: **Revisión anual:** Frecuencia mínima recomendada; actualice inmediatamente ante cambios de alcance o regulación.
-[^c15]: **Firma:** Requerida únicamente si el Procedimiento de control de documentos exige firma manuscrita o electrónica formal.
+[^c1]: **Marco Marquez:** Esta plantilla está alineada íntegramente a las cláusulas 6.1.2, 6.1.3 a)–h), 8.2 y 8.3 de ISO/IEC 27701:2025 (2.ª edición), que integra SGSI y PIMS en un único sistema de gestión independiente.
+[^c2]: **Marco Marquez:** Consulte la norma **ISO/IEC 27557** como referencia complementaria para la gestión organizacional de riesgos de privacidad.
+[^c3]: **Marco Marquez:** Reemplace todos los campos delimitados entre corchetes `[ ]` con la información propia de su organización.
+[^c4]: **Marco Marquez:** Ajuste el código al sistema vigente de control de documentos y registros de la organización; elimine la fila si no aplica.
+[^c5]: **Marco Marquez:** Elimine o adapte la referencia si la organización gestiona los contratos con encargados/subencargados en un procedimiento distinto.
+[^c6]: **Marco Marquez:** Adapte los umbrales de impacto y plazos cuando la legislación aplicable de protección de datos (p. ej., RGPD, leyes nacionales de PII) imponga criterios más estrictos.
+[^c7]: **Marco Marquez:** En organizaciones medianas o pequeñas, el propietario del activo o proceso de PII puede coincidir con el propietario del riesgo.
+[^c8]: **Marco Marquez:** Amplíe el catálogo del Apéndice 1 con todas las categorías de PII, sistemas, flujos transfronterizos y subencargados propios del alcance.
+[^c9]: **Marco Marquez:** Asegure que ningún riesgo quede sin propietario asignado (6.1.2 c) 2)).
+[^c10]: **Marco Marquez:** Cuando la organización actúe como *PII Controller*, todo *PII Processor* debe regirse por un contrato escrito conforme a A.1.2.7 y Tabla A.2.
+[^c11]: **Marco Marquez:** Si la aceptación se documenta en un acta de dirección separada en lugar de la SoA, indique aquí el documento exacto de aprobación.
+[^c12]: **Marco Marquez:** Recomendación base mensual o trimestral; ajústese según el apetito de riesgo y ciclo de gobierno de la organización.
+[^c13]: **Marco Marquez:** Defina plazos de retención compatibles con los requisitos legales de demostración de cumplimiento (*accountability*).
+[^c14]: **Marco Marquez:** Frecuencia mínima recomendada; actualice inmediatamente ante cambios de alcance o regulación.
+[^c15]: **Marco Marquez:** Indique el nombre de la organización.
+[^c16]: **Marco Marquez:** Diferencia clave de ISO/IEC 27701:2025: evalúe siempre el impacto tanto para la organización como para los derechos y libertades de los titulares de PII.
+[^c17]: **Marco Marquez:** Defina el umbral de aceptación del riesgo aprobado por la Alta Dirección antes de iniciar la evaluación.
+[^c18]: **Marco Marquez:** Puede consultar ISO/IEC 27557 como guía complementaria para la gestión de riesgos de privacidad organizacionales.
+[^c19]: **Marco Marquez:** Solo si se requiere firma física o electrónica conforme al procedimiento documental.

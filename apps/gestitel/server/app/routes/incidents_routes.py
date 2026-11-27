@@ -7,8 +7,15 @@ from fastapi import APIRouter, HTTPException, Query, Request
 from fastapi.responses import StreamingResponse
 
 from app.core.state import state
+from app.repository.pims_ops_repo import incidents_store
 
 router = APIRouter()
+
+
+def _sync_incidents():
+    items = incidents_store.list_all(state.incidents_db)
+    state.incidents_db = items
+    return items
 
 
 # ==========================================
@@ -45,29 +52,36 @@ async def get_incident_by_id(incident_id: int):
 
 @router.post("/api/incidents/")
 async def create_incident(req: Request):
+    _sync_incidents()
     data = await req.json()
-    new_id = len(state.incidents_db) + 1
+    new_id = max([i.get("id", 0) for i in state.incidents_db] + [0]) + 1
     data["id"] = new_id
     if "code" not in data:
         data["code"] = f"INC-{new_id:03d}"
     if "status" not in data:
         data["status"] = "Abierto"
+    incidents_store.upsert(data)
     state.incidents_db.append(data)
     return data
 
 @router.api_route("/api/incidents/{incident_id}/", methods=["PATCH", "PUT"])
 async def update_incident(incident_id: int, req: Request):
+    _sync_incidents()
     data = await req.json()
     for inc in state.incidents_db:
         if inc.get("id") == incident_id:
             inc.update(data)
+            incidents_store.upsert(inc)
             return inc
     data["id"] = incident_id
+    incidents_store.upsert(data)
     state.incidents_db.append(data)
     return data
 
 @router.delete("/api/incidents/{incident_id}/")
 async def delete_incident(incident_id: int):
+    _sync_incidents()
+    incidents_store.delete(incident_id)
     state.incidents_db = [inc for inc in state.incidents_db if inc.get("id") != incident_id]
     return {"success": True}
 

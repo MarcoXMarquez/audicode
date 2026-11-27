@@ -65,8 +65,12 @@ Del contraste entre los instrumentos vigentes de la UNSA y los requisitos identi
 > *Plantilla PIMS adaptada a ISO/IEC 27701:2025 (2.ª edición) — UNSA (Agente de Consentimiento AudiCode + GESTITEL).*
 
 ---
+
 ## Notas y comentarios de la plantilla
 
-[^c1]: Conforme a la cláusula `4.2` de ISO/IEC 27701:2025, se incluyen obligatoriamente los distintos grupos de titulares de PII (estudiantes, postulantes, menores, pacientes universitarios, egresados, docentes, administrativos, visitantes, proveedores personas naturales), además de autoridades de supervisión (ANPDP), reguladores sectoriales (SUNEDU, MINEDU, PCM, CGR), encargados y corresponsables.
-[^c2]: Incluye legislación nacional peruana de protección de datos vigente (Ley N.º 29733 y su nuevo Reglamento D.S. N.º 016-2024-JUS), normativa universitaria y de gobierno digital, instrumentos internos aprobados por Consejo Universitario (ROF, Mapa de Procesos 2026, PEI 2025–2030, TUPA, FUT) y compromisos contractuales (`4.2`, `A.3.13`).
-[^c3]: La cláusula `4.2` exige determinar explícitamente cuáles requisitos pertinentes se abordan a través del PIMS; todos los requisitos listados cuentan con mecanismo de cobertura asignado en `GESTITEL`, `AudiCode` y los procedimientos PIMS de la UNSA.
+[^c1]: **Marco Marquez:** Conforme a la cláusula `4.2` de ISO/IEC 27701:2025, se incluyen obligatoriamente los distintos grupos de titulares de PII (estudiantes, postulantes, menores, pacientes universitarios, egresados, docentes, administrativos, visitantes, proveedores personas naturales), además de autoridades de supervisión (ANPDP), reguladores sectoriales (SUNEDU, MINEDU, PCM, CGR), encargados y corresponsables.
+[^c2]: **Marco Marquez:** Incluye legislación nacional peruana de protección de datos vigente (Ley N.º 29733 y su nuevo Reglamento D.S. N.º 016-2024-JUS), normativa universitaria y de gobierno digital, instrumentos internos aprobados por Consejo Universitario (ROF, Mapa de Procesos 2026, PEI 2025–2030, TUPA, FUT) y compromisos contractuales (`4.2`, `A.3.13`).
+[^c3]: **Marco Marquez:** La cláusula `4.2` exige determinar explícitamente cuáles requisitos pertinentes se abordan a través del PIMS; todos los requisitos listados cuentan con mecanismo de cobertura asignado en `GESTITEL`, `AudiCode` y los procedimientos PIMS de la UNSA.
+[^c4]: **Marco Marquez:** Matriz legal UNSA bajo Cláusula 4.2 y control A.3.13: consolida Ley N.º 29733, D.S. N.º 016-2024-JUS, Ley Universitaria N.º 30220 y normativa SUNEDU/MINEDU.
+[^c5]: **Marco Marquez:** Hallazgo forense #1 de la auditoría UNSA sobre el ROF vigente (RCU N.º 0306-2022).
+[^c6]: **Marco Marquez:** Hallazgo forense #2 sobre el FUT (RCU N.º 0262-2020), remediado mediante la Sección 5.2 de UNSA-PIMS-PRO-002.

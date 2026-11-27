@@ -199,3 +199,14 @@ _________________________
 ---
 > **Pie de página:** `Procedimiento y Registro de Consentimiento y Aviso de Privacidad — UNSA` | `ver. 2.0 del 24-11-2026` | `Página 1 de 1`
 > *Documento institucional adaptado a ISO/IEC 27701:2025 (2.ª edición), Ley N.º 29733 y D.S. N.º 016-2024-JUS.*
+
+---
+
+## Notas y comentarios de la plantilla
+
+[^c1]: **Marco Marquez:** Plantilla núcleo del Agente de Consentimiento (AudiCode): sirve como referencia determinista para reglas R-001 a R-018 y rúbrica de 13 elementos B.1.3.3.
+[^c2]: **Marco Marquez:** Marcador de brecha real UNSA (R-014): se mantiene explícito en borrador/revisión hasta la designación formal del ODP.
+[^c3]: **Marco Marquez:** Implementa los controles A.1.2.4 y A.1.2.5: prohíbe casillas premarcadas (R-011), exige consentimiento escrito para biometría/salud (R-003) y valida tutor para menores (R-013).
+[^c4]: **Marco Marquez:** Modelo validado contra los 13 requisitos B.1.3.3 de ISO/IEC 27701:2025 y los 6 incisos del Art. 18 de la Ley N.º 29733.
+[^c5]: **Marco Marquez:** Remediación directa de la brecha detectada en el FUT (RCU N.º 0262-2020), incorporando finalidad, banco de datos, canal ARCO y firma diferenciada.
+[^c6]: **Marco Marquez:** Pendiente de aprobación formal por Alta Dirección (01.03 Rectorado) antes de pasar a estado Vigente ('V').

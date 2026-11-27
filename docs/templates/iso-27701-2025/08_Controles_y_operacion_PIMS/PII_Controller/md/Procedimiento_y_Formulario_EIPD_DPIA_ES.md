@@ -181,8 +181,16 @@ _________________________
 > *Plantilla PIMS adaptada a ISO/IEC 27701:2025 (2.ª edición).*
 
 ---
+
 ## Notas y comentarios de la plantilla
 
-[^c1]: Inserte aquí el logotipo oficial de la organización.
-[^c2]: Esta plantilla implementa **ISO/IEC 27701:2025, control A.1.2.6** (guía `B.1.2.6`) y la evaluación de riesgos de privacidad de **6.1.2** y **8.2**.
-[^c3]: Asigne un identificador único conforme al procedimiento de control documental del PIMS (`7.5.2`).
+[^c1]: **Marco Marquez:** Inserte aquí el logotipo oficial de la organización.
+[^c2]: **Marco Marquez:** Esta plantilla implementa **ISO/IEC 27701:2025, control A.1.2.6** (guía `B.1.2.6`) y la evaluación de riesgos de privacidad de **6.1.2** y **8.2**.
+[^c3]: **Marco Marquez:** Asigne un identificador único conforme al procedimiento de control documental del PIMS (`7.5.2`).
+[^c4]: **Marco Marquez:** Indique la denominación oficial de la organización Responsable del tratamiento.
+[^c5]: **Marco Marquez:** Es obligatorio ejecutar la EIPD/DPIA antes de iniciar tratamientos con datos biométricos, salud, perfilamiento automatizado o vigilancia sistemática (A.1.2.6).
+[^c6]: **Marco Marquez:** Describa el flujo completo de datos (recolección, almacenamiento, uso, cesión y eliminación) y los activos tecnológicos involucrados.
+[^c7]: **Marco Marquez:** Justifique la base legal, minimización de datos (A.1.4.3) y proporcionalidad frente a la finalidad declarada.
+[^c8]: **Marco Marquez:** Evalúe amenazas sobre confidencialidad, integridad y disponibilidad considerando el daño potencial a los titulares.
+[^c9]: **Marco Marquez:** Defina controles técnicos y organizativos para reducir el riesgo residual a un nivel aceptable.
+[^c10]: **Marco Marquez:** Recabe el dictamen formal del DPO; si el riesgo residual sigue siendo alto, evalúe consulta previa a la autoridad de control.

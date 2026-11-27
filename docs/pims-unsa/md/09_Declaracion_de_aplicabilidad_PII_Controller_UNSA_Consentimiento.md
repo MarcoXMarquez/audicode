@@ -181,15 +181,20 @@ _________________________
 > *Plantilla PIMS adaptada a ISO/IEC 27701:2025 (2.ª edición) — UNSA (Agente de Consentimiento AudiCode + GESTITEL).*
 
 ---
+
 ## Notas y comentarios de la plantilla
 
-[^c1]: **Alcance de la SoA:** Conforme a ISO/IEC 27701:2025 (`4.1` y `6.1.3 e)`), la UNSA adopta la Declaración de Aplicabilidad para **Responsable del tratamiento (*PII Controller*)** porque en todos los procesos Nivel 0 (`E1–S6`) determina los fines y medios del tratamiento de PII, supervisando a terceros encargados mediante la Tabla A.2 en sus contratos DPA (`A.1.2.7`).
-[^c2]: **Cobertura completa 60/60:** Se evalúan los 31 controles de Tabla A.1 (`A.1.2.2`–`A.1.5.5`) y los 29 controles de Tabla A.3 (`A.3.3`–`A.3.31`). Todos resultan aplicables (`SÍ`) dada la naturaleza pública universitaria, tratamiento de menores, datos sensibles de salud/biometría, flujos transfronterizos y desarrollo/operación de sistemas TIC propios.
-[^c5]: **Justificación:** Basada en resultados de auditoría previa (`EXTRACCION_ROF_PROCESOS_PEI.md`, `EXTRACCION_TUPA_FUT_POLITICAS.md`), normativa peruana (`Ley N.º 29733`, `D.S. N.º 016-2024-JUS`, `Ley N.º 30220`, `D.Leg. N.º 1412`) y evaluación de riesgos PIMS (`6.1.2`).
-[^c6]: **Objetivo del control:** Objetivo medible y contextualizado al entorno académico, administrativo y tecnológico de la UNSA.
-[^c7]: **Método de implementación (Anexo B):** Evidencia concreta en el ecosistema **AudiCode** (`R-001`–`R-018` y 8 skills), **GESTITEL** (`server/app/routes/`, tablas PostgreSQL `core_*`), documentos `PIMS-UNSA-*` y órganos del ROF (`RCU N.º 0306-2022`).
-[^c8]: **Estado:** Clasificado en `"Implementado en AudiCode/GESTITEL"`, `"Parcial — brecha detectada en auditoría"` o `"Planificado"`, permitiendo trazabilidad directa hacia el Plan de Tratamiento de Riesgos de Privacidad.
-[^c9]: **Aceptación de riesgos residuales (`6.1.3 g)`):** Formalizada por la Alta Dirección de la UNSA conforme a la Metodología de evaluación y tratamiento de riesgos PIMS.
-[^c10]: **Tabla de riesgos residuales ≥ 3:** Incluye únicamente los riesgos transitorios en ventana de regularización normativa/contractual (`≤ 90 días`).
-[^c11]: **Revisión periódica:** Mínimo anual y ante actualización del ROF (`RCU N.º 0306-2022`), Mapa de Procesos o nuevos proyectos del Plan de Gobierno Digital (`AEI 04.03`).
-[^c12]: **Aprobación:** Suscrita por la máxima autoridad ejecutiva institucional (`01.03 Rectorado`, Art. 11° ROF) en representación de la Alta Dirección (`6.1.3 g)`).
+[^c1]: **Marco Marquez:** Conforme a ISO/IEC 27701:2025 (`4.1` y `6.1.3 e)`), la UNSA adopta la Declaración de Aplicabilidad para **Responsable del tratamiento (*PII Controller*)** porque en todos los procesos Nivel 0 (`E1–S6`) determina los fines y medios del tratamiento de PII, supervisando a terceros encargados mediante la Tabla A.2 en sus contratos DPA (`A.1.2.7`).
+[^c2]: **Marco Marquez:** Se evalúan los 31 controles de Tabla A.1 (`A.1.2.2`–`A.1.5.5`) y los 29 controles de Tabla A.3 (`A.3.3`–`A.3.31`). Todos resultan aplicables (`SÍ`) dada la naturaleza pública universitaria, tratamiento de menores, datos sensibles de salud/biometría, flujos transfronterizos y desarrollo/operación de sistemas TIC propios.
+[^c5]: **Marco Marquez:** Basada en resultados de auditoría previa (`EXTRACCION_ROF_PROCESOS_PEI.md`, `EXTRACCION_TUPA_FUT_POLITICAS.md`), normativa peruana (`Ley N.º 29733`, `D.S. N.º 016-2024-JUS`, `Ley N.º 30220`, `D.Leg. N.º 1412`) y evaluación de riesgos PIMS (`6.1.2`).
+[^c6]: **Marco Marquez:** Objetivo medible y contextualizado al entorno académico, administrativo y tecnológico de la UNSA.
+[^c7]: **Marco Marquez:** Evidencia concreta en el ecosistema **AudiCode** (`R-001`–`R-018` y 8 skills), **GESTITEL** (`server/app/routes/`, tablas PostgreSQL `core_*`), documentos `PIMS-UNSA-*` y órganos del ROF (`RCU N.º 0306-2022`).
+[^c8]: **Marco Marquez:** Clasificado en `"Implementado en AudiCode/GESTITEL"`, `"Parcial — brecha detectada en auditoría"` o `"Planificado"`, permitiendo trazabilidad directa hacia el Plan de Tratamiento de Riesgos de Privacidad.
+[^c9]: **Marco Marquez:** Formalizada por la Alta Dirección de la UNSA conforme a la Metodología de evaluación y tratamiento de riesgos PIMS.
+[^c10]: **Marco Marquez:** Incluye únicamente los riesgos transitorios en ventana de regularización normativa/contractual (`≤ 90 días`).
+[^c11]: **Marco Marquez:** Mínimo anual y ante actualización del ROF (`RCU N.º 0306-2022`), Mapa de Procesos o nuevos proyectos del Plan de Gobierno Digital (`AEI 04.03`).
+[^c12]: **Marco Marquez:** Suscrita por la máxima autoridad ejecutiva institucional (`01.03 Rectorado`, Art. 11° ROF) en representación de la Alta Dirección (`6.1.3 g)`).
+[^c13]: **Marco Marquez:** Aceptación de riesgos residuales (6.1.3 g)): Formalizada por la Alta Dirección de la UNSA conforme a la Metodología de evaluación y tratamiento de riesgos PIMS.
+[^c14]: **Marco Marquez:** Tabla de riesgos residuales ≥ 3: Incluye únicamente los riesgos transitorios en ventana de regularización normativa/contractual (≤ 90 días).
+[^c15]: **Marco Marquez:** Revisión periódica: Mínimo anual y ante actualización del ROF (RCU N.º 0306-2022), Mapa de Procesos o nuevos proyectos del Plan de Gobierno Digital (AEI 04.03).
+[^c16]: **Marco Marquez:** Aprobación: Suscrita por la máxima autoridad ejecutiva institucional (01.03 Rectorado, Art. 11° ROF) en representación de la Alta Dirección (6.1.3 g)).

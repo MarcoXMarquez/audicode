@@ -34,6 +34,7 @@ import { renderConsentsView, renderKPIs, renderTable } from "./views/consents.js
 import { renderDocumentsView } from "./views/documents.js";
 import { renderFindingsView } from "./views/findings.js";
 import { renderProcessesView } from "./views/processes.js";
+import { renderTemplatesView } from "./views/templates.js";
 
 function initDOM() {
   document.body.setAttribute("data-mode", "consent");
@@ -82,13 +83,17 @@ function initDOM() {
               <span>${svgIcon("uploadCloud")} Auditoría de Archivos</span>
               <span class="pims-nav-badge">Batch</span>
             </li>
+            <li class="pims-nav-item" data-view="templates">
+              <span>${svgIcon("columns")} Plantillas PIMS 27701</span>
+              <span class="pims-nav-badge" style="background:rgba(56,189,248,0.2);color:#38bdf8;">39</span>
+            </li>
           </ul>
 
           <div class="pims-nav-section-title" style="margin-top:20px;">CAPACIDADES TÉCNICAS</div>
           <ul class="pims-nav-list">
-            <li class="pims-nav-item" id="btn-nav-mcp-tools" style="cursor:pointer;" title="Clic para explorar las 7 herramientas MCP del agente">
+            <li class="pims-nav-item" id="btn-nav-mcp-tools" style="cursor:pointer;" title="Clic para explorar las 13 herramientas MCP del agente">
               <span>${svgIcon("server")} consent_pims</span>
-              <span class="pims-nav-badge" style="background:rgba(37,99,235,0.3);color:#60a5fa;">7 tools</span>
+              <span class="pims-nav-badge" style="background:rgba(37,99,235,0.3);color:#60a5fa;">13 tools</span>
             </li>
             <li class="pims-nav-item" id="btn-nav-audit-gate" style="cursor:pointer;" title="Clic para explorar la compuerta determinística Audit-on-Write">
               <span>${svgIcon("shield")} Audit-on-Write</span>
@@ -503,6 +508,9 @@ function renderView() {
   } else if (state.currentView === "auditor") {
     if (crumb) crumb.textContent = "Auditoría Forense de Archivos (PDF / Word / Excel)";
     renderAuditorView(container);
+  } else if (state.currentView === "templates") {
+    if (crumb) crumb.textContent = "Biblioteca Maestra ISO/IEC 27701:2025 (39 Plantillas)";
+    renderTemplatesView(container);
   }
   updateContextualPromptChips();
 }

@@ -182,3 +182,9 @@ AudiCode procesa todos los archivos adjuntos de forma **100% local en tu CPU** a
 - **Inventarios de Proveedores y Destinos Cloud (.xlsx, .csv)**: Listas de proveedores SaaS, datacenters y países receptores se convierten en tablas Markdown mediante markitdown.
 - **Evaluaciones de Impacto de Transferencia (TIA) y Cláusulas SCC (.pdf, .docx)**: Contratos con anexos transfronterizos y dictámenes TIA se procesan vía pymupdf4llm y markitdown.
 - **Capturas de Consola Cloud (.png, .jpg)**: Capturas de configuración regional de AWS/GCP/Azure se leen mediante OCR local para confirmar ubicaciones geográficas de buckets y clusters.
+
+## Plantillas ISO/IEC 27701:2025 Vinculadas
+
+- `#01` Política del PIMS
+- `#02` Plan de Proyecto e Implementación (15 pasos)
+- `#15` Declaración de Aplicabilidad (SoA ISO/IEC 27701:2025)

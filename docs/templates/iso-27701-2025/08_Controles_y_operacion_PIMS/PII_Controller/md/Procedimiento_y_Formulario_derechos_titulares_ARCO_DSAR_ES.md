@@ -172,9 +172,16 @@ _________________________
 > *Plantilla PIMS adaptada a ISO/IEC 27701:2025 (2.ª edición).*
 
 ---
+
 ## Notas y comentarios de la plantilla
 
-[^c1]: Inserte aquí el logotipo oficial de la organización.
-[^c2]: Esta plantilla implementa los controles **A.1.3.2** y **A.1.3.6** a **A.1.3.11** (incluyendo **A.1.3.5** para revocación) de **ISO/IEC 27701:2025** (Tabla A.1 y Anexo B).
-[^c3]: Asigne un código único conforme al procedimiento de control de información documentada (`7.5.2`).
-[^c4]: No es necesario recabar firma manuscrita cuando la solicitud ingrese por medios electrónicos autenticados (`A.1.3.2`).
+[^c1]: **Marco Marquez:** Inserte aquí el logotipo oficial de la organización.
+[^c2]: **Marco Marquez:** Esta plantilla implementa los controles **A.1.3.2** y **A.1.3.6** a **A.1.3.11** (incluyendo **A.1.3.5** para revocación) de **ISO/IEC 27701:2025** (Tabla A.1 y Anexo B).
+[^c3]: **Marco Marquez:** Asigne un código único conforme al procedimiento de control de información documentada (`7.5.2`).
+[^c4]: **Marco Marquez:** Marco Marquez: Nota guía c4.
+[^c5]: **Marco Marquez:** Indique el nombre oficial de la organización.
+[^c6]: **Marco Marquez:** Verifique la identidad del solicitante antes de entregar o modificar PII, evitando solicitar datos excesivos adicionales.
+[^c7]: **Marco Marquez:** Ajuste los plazos máximos de respuesta (p. ej., 20 días para Acceso y 10 días para Rectificación/Cancelación/Oposición en Perú, o según su legislación).
+[^c8]: **Marco Marquez:** Si rectifica, suprime o revoca PII compartida con terceros o encargados, debe notificarles formalmente para que repliquen la acción.
+[^c9]: **Marco Marquez:** Si existen decisiones automatizadas o perfilado, garantice el derecho del titular a solicitar revisión e intervención humana.
+[^c10]: **Marco Marquez:** Habilite este formulario tanto en formato digital como presencial para asegurar accesibilidad sin barreras (A.1.3.2).

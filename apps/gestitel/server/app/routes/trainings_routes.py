@@ -7,8 +7,15 @@ from fastapi import APIRouter, Request
 from fastapi.responses import StreamingResponse
 
 from app.core.state import state
+from app.repository.pims_ops_repo import trainings_store
 
 router = APIRouter()
+
+
+def _sync_trainings():
+    items = trainings_store.list_all(state.trainings_db)
+    state.trainings_db = items
+    return items
 
 
 # ==========================================
@@ -26,6 +33,7 @@ async def get_trainings_stats():
 
 @router.get("/api/trainings/")
 async def get_trainings():
+    _sync_trainings()
     return {
         "count": len(state.trainings_db),
         "next": None,
@@ -35,6 +43,7 @@ async def get_trainings():
 
 @router.get("/api/trainings/{training_id}/")
 async def get_training_by_id(training_id: int):
+    _sync_trainings()
     for t in state.trainings_db:
         if t.get("id") == training_id:
             return t
@@ -42,25 +51,32 @@ async def get_training_by_id(training_id: int):
 
 @router.post("/api/trainings/")
 async def create_training(req: Request):
+    _sync_trainings()
     data = await req.json()
-    new_id = len(state.trainings_db) + 1
+    new_id = max([t.get("id", 0) for t in state.trainings_db] + [0]) + 1
     data["id"] = new_id
+    trainings_store.upsert(data)
     state.trainings_db.append(data)
     return data
 
 @router.api_route("/api/trainings/{training_id}/", methods=["PATCH", "PUT"])
 async def update_training(training_id: int, req: Request):
+    _sync_trainings()
     data = await req.json()
     for t in state.trainings_db:
         if t.get("id") == training_id:
             t.update(data)
+            trainings_store.upsert(t)
             return t
     data["id"] = training_id
+    trainings_store.upsert(data)
     state.trainings_db.append(data)
     return data
 
 @router.delete("/api/trainings/{training_id}/")
 async def delete_training(training_id: int):
+    _sync_trainings()
+    trainings_store.delete(training_id)
     state.trainings_db = [t for t in state.trainings_db if t.get("id") != training_id]
     return {"success": True}
 

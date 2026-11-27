@@ -181,3 +181,14 @@ _________________________
 ---
 > **Pie de página:** `Política de Privacidad del PIMS — UNSA` | `ver. 2.0 del 24-11-2026` | `Página 1 de 1`
 > *Documento institucional adaptado a ISO/IEC 27701:2025 (2.ª edición), Ley N.º 29733 y D.S. N.º 016-2024-JUS.*
+
+---
+
+## Notas y comentarios de la plantilla
+
+[^c1]: **Marco Marquez:** Código maestro de la Política de Privacidad PIMS UNSA v2.0 (Cláusula 5.2 ISO/IEC 27701:2025). Sustituye a la Política General de marzo 2021 e INFOUNSA.
+[^c2]: **Marco Marquez:** Corrección normativa crítica: actualiza las citas del derogado D.S. N.º 003-2013-JUS hacia el nuevo Reglamento vigente aprobado por D.S. N.º 016-2024-JUS.
+[^c3]: **Marco Marquez:** Brecha orgánica detectada en el ROF (RCU N.º 0306-2022): requiere formalización por Resolución Rectoral e incorporación al ROF conforme a los Arts. 38–39 del D.S. N.º 016-2024-JUS.
+[^c4]: **Marco Marquez:** Alineado al Mapa de Procesos Institucional 2026 (RCU N.º 0103-2026): cubre los 16 procesos Nivel 0 en Sede Arequipa y filiales Camaná, Pedregal y Mollendo.
+[^c5]: **Marco Marquez:** Vinculado directamente a la Matriz de Objetivos 6.2 y Seguimiento KPIs 9.1 (#38) y al tablero de métricas de AudiCode (/api/ce/summary).
+[^c6]: **Marco Marquez:** Bloqueante para promoción de estado 'R' (En revisión) a 'V' (Vigente) en GESTITEL: requiere firma del Rectorado y refrendo en core_documentversion.

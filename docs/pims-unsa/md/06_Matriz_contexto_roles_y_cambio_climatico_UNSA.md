@@ -107,8 +107,12 @@ _________________________
 > *Plantilla PIMS adaptada a ISO/IEC 27701:2025 (2.ª edición) — UNSA (Agente de Consentimiento AudiCode + GESTITEL).*
 
 ---
+
 ## Notas y comentarios de la plantilla
 
-[^c3]: Cuestiones determinadas a partir de fuentes primarias institucionales: `RCU N.º 0306-2022` (ROF 2022), `RCU N.º 0103-2026` (Mapa de Procesos 2026), `RCU N.º 0551-2024` (PEI 2025–2030), `RCU N.º 0936-2017` (TUPA), `RCU N.º 0262-2020` (FUT) y hallazgos de auditoría sobre las Políticas de Privacidad UNSA (2021) e INFOUNSA.
-[^c4]: Determinación documentada conforme al requisito expreso de la cláusula `4.1` de ISO/IEC 27701:2025 sobre evaluación del cambio climático.
-[^c5]: En el ámbito de los 16 procesos Nivel 0, la UNSA opera primordialmente como **Responsable del tratamiento (`PII Controller`)**, manteniendo roles diferenciados por instancia cuando participa en corresponsabilidad (`Joint PII Controller` en convenios `E5`, internados `M1`/`M2` o campañas `M4`) o cuando delega operación técnica en proveedores externos (`PII Processors` regidos por DPA conforme a `A.1.2.7` y la Tabla A.2).
+[^c3]: **Marco Marquez:** Cuestiones determinadas a partir de fuentes primarias institucionales: `RCU N.º 0306-2022` (ROF 2022), `RCU N.º 0103-2026` (Mapa de Procesos 2026), `RCU N.º 0551-2024` (PEI 2025–2030), `RCU N.º 0936-2017` (TUPA), `RCU N.º 0262-2020` (FUT) y hallazgos de auditoría sobre las Políticas de Privacidad UNSA (2021) e INFOUNSA.
+[^c4]: **Marco Marquez:** Determinación documentada conforme al requisito expreso de la cláusula `4.1` de ISO/IEC 27701:2025 sobre evaluación del cambio climático.
+[^c5]: **Marco Marquez:** En el ámbito de los 16 procesos Nivel 0, la UNSA opera primordialmente como **Responsable del tratamiento (`PII Controller`)**, manteniendo roles diferenciados por instancia cuando participa en corresponsabilidad (`Joint PII Controller` en convenios `E5`, internados `M1`/`M2` o campañas `M4`) o cuando delega operación técnica en proveedores externos (`PII Processors` regidos por DPA conforme a `A.1.2.7` y la Tabla A.2).
+[^c6]: **Marco Marquez:** Matriz de contexto organizacional y determinación de rol PIMS (Cláusula 4.1) aplicada a los 16 procesos Nivel 0 del Mapa de Procesos 2026.
+[^c7]: **Marco Marquez:** Entrada en vigencia del Reglamento D.S. N.º 016-2024-JUS: factor externo de prioridad crítica para actualización documental UNSA.
+[^c8]: **Marco Marquez:** Requisito explícito de la enmienda de Cláusula 4.1 en ISO/IEC 27701:2025, sustentado en el PEI 2025–2030 (RCU N.º 0551-2024) y ROF Art. 136.3.

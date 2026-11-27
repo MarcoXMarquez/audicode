@@ -38,8 +38,8 @@ def test_explain_rule_deterministic(backend):
     assert res.get("handled") is True
     assert res.get("tool_used") == "deterministic_tool:explain_rule"
     assert "R-017" in res.get("response")
-    assert "Transición sin bitácora histórica" in res.get("response")
-    assert "ISO/IEC 27701:2025 Cláusula 7.2.8" in res.get("response")
+    assert "bitácora histórica" in res.get("response")
+    assert "ISO/IEC 27701:2025 A.1.2.5" in res.get("response")
     assert "Mariana Lucía Zúñiga Paredes" in res.get("response")
     assert "Plan de Remediación Obligatorio" in res.get("response")
 

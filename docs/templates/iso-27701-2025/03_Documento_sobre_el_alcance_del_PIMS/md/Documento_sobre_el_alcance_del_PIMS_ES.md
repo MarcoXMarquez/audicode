@@ -124,17 +124,23 @@ _________________________
 > *Plantilla PIMS adaptada a ISO/IEC 27701:2025 (2.ª edición).*
 
 ---
+
 ## Notas y comentarios de la plantilla
 
-[^c1]: Este documento da cumplimiento obligatorio a la cláusula `4.3` de ISO/IEC 27701:2025, la cual exige mantener el alcance como información documentada e incluir explícitamente el tratamiento de PII.
-[^c2]: Se deben completar todos los campos marcados con corchetes `[ ]`.
-[^c3]: El sistema de codificación debe coincidir con el vigente en la organización; si no existe, puede eliminarse esta línea.
-[^c4]: Indicar los roles o cargos adicionales que deben acceder a este documento (por ejemplo, gerentes de unidad, responsables de TI o proveedores clave).
-[^c5]: Incluir esta referencia únicamente si se elaboró un Plan del proyecto PIMS.
-[^c6]: Conforme a `4.1`, si la organización actúa a la vez como *PII Controller* y como *PII Processor*, debe diferenciar claramente qué tratamientos corresponden a cada rol.
-[^c7]: Considere todas las interfaces con terceros (clientes *PII Controller*, encargados, subencargados y plataformas externas) que intercambien PII con los procesos en alcance.
-[^c8]: Por ejemplo, controles de acceso lógico/físico, segmentación organizativa y políticas diferenciadas de acceso a PII.
-[^c9]: Por ejemplo, oficinas, centros de procesamiento de datos, edificios separados o regiones geográficas de alojamiento en la nube.
-[^c10]: Por ejemplo, segmentación de red, cortafuegos, APIs cifradas (`A.1.4.10` / `A.2.4.4`), controles de identidad y acceso (`A.3.8`, `A.3.9`).
-[^c11]: Ajustar la frecuencia de revisión según la evolución de los servicios y tratamientos de PII de la organización.
-[^c12]: Solo es necesario si el Procedimiento para control de documentos y registros del PIMS establece firma en documentos impresos.
+[^c1]: **Marco Marquez:** Este documento da cumplimiento obligatorio a la cláusula `4.3` de ISO/IEC 27701:2025, la cual exige mantener el alcance como información documentada e incluir explícitamente el tratamiento de PII.
+[^c2]: **Marco Marquez:** Se deben completar todos los campos marcados con corchetes `[ ]`.
+[^c3]: **Marco Marquez:** El sistema de codificación debe coincidir con el vigente en la organización; si no existe, puede eliminarse esta línea.
+[^c4]: **Marco Marquez:** Indicar los roles o cargos adicionales que deben acceder a este documento (por ejemplo, gerentes de unidad, responsables de TI o proveedores clave).
+[^c5]: **Marco Marquez:** Incluir esta referencia únicamente si se elaboró un Plan del proyecto PIMS.
+[^c6]: **Marco Marquez:** Conforme a `4.1`, si la organización actúa a la vez como *PII Controller* y como *PII Processor*, debe diferenciar claramente qué tratamientos corresponden a cada rol.
+[^c7]: **Marco Marquez:** Considere todas las interfaces con terceros (clientes *PII Controller*, encargados, subencargados y plataformas externas) que intercambien PII con los procesos en alcance.
+[^c8]: **Marco Marquez:** Por ejemplo, controles de acceso lógico/físico, segmentación organizativa y políticas diferenciadas de acceso a PII.
+[^c9]: **Marco Marquez:** Por ejemplo, oficinas, centros de procesamiento de datos, edificios separados o regiones geográficas de alojamiento en la nube.
+[^c10]: **Marco Marquez:** Por ejemplo, segmentación de red, cortafuegos, APIs cifradas (`A.1.4.10` / `A.2.4.4`), controles de identidad y acceso (`A.3.8`, `A.3.9`).
+[^c11]: **Marco Marquez:** Ajustar la frecuencia de revisión según la evolución de los servicios y tratamientos de PII de la organización.
+[^c12]: **Marco Marquez:** Solo es necesario si el Procedimiento para control de documentos y registros del PIMS establece firma en documentos impresos.
+[^c13]: **Marco Marquez:** Reemplace todos los campos entre corchetes por los datos reales de la organización.
+[^c14]: **Marco Marquez:** En ISO/IEC 27701:2025 (4.3) el alcance debe reflejar tanto las ubicaciones/sistemas como los tratamientos de PII cubiertos.
+[^c15]: **Marco Marquez:** Defina claramente qué procesos, productos y servicios quedan dentro del PIMS y su interrelación.
+[^c16]: **Marco Marquez:** Cualquier exclusión debe estar justificada y no debe eximir a la organización de sus responsabilidades legales sobre PII.
+[^c17]: **Marco Marquez:** Conserve si el procedimiento de control documental requiere aprobación firmada.

@@ -165,8 +165,16 @@ _________________________
 > *Plantilla PIMS adaptada a ISO/IEC 27701:2025 (2.ª edición).*
 
 ---
+
 ## Notas y comentarios de la plantilla
 
-[^c1]: Inserte aquí el logotipo oficial de la organización.
-[^c2]: Esta plantilla implementa **ISO/IEC 27701:2025, Tabla A.3, controles A.3.11 y A.3.12** y su guía detallada en **B.3.11 y B.3.12** (tanto para *PII Controllers* como para *PII Processors*).
-[^c3]: Asigne un código único conforme al procedimiento de control de información documentada (`7.5.2`).
+[^c1]: **Marco Marquez:** Inserte aquí el logotipo oficial de la organización.
+[^c2]: **Marco Marquez:** Esta plantilla implementa **ISO/IEC 27701:2025, Tabla A.3, controles A.3.11 y A.3.12** y su guía detallada en **B.3.11 y B.3.12** (tanto para *PII Controllers* como para *PII Processors*).
+[^c3]: **Marco Marquez:** Asigne un código único conforme al procedimiento de control de información documentada (`7.5.2`).
+[^c4]: **Marco Marquez:** Indique la razón social de la organización.
+[^c5]: **Marco Marquez:** Ajuste el plazo máximo de notificación a la autoridad de supervisión y/o al cliente Controller según la legislación nacional aplicable y los DPA vigentes.
+[^c6]: **Marco Marquez:** Asegure la coordinación inmediata entre el equipo de respuesta a incidentes de seguridad (CSIRT/TI) y el DPO/Oficial de Privacidad.
+[^c7]: **Marco Marquez:** Conserve evidencia forense inalterada (logs, hashes, cronología) para demostrar diligencia ante auditorías o autoridades.
+[^c8]: **Marco Marquez:** Complete un formulario por cada incidente confirmado o sospecha grave que involucre PII.
+[^c9]: **Marco Marquez:** Especifique volumen aproximado de titulares afectados y si incluye datos sensibles o menores de edad.
+[^c10]: **Marco Marquez:** Registre acciones inmediatas (revocación de credenciales, aislamiento, bloqueo de accesos) y plan de remediación.

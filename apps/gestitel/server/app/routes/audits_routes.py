@@ -7,8 +7,16 @@ from fastapi import APIRouter, Query, Request
 from fastapi.responses import StreamingResponse
 
 from app.core.state import state
+from app.core.pims_engine import build_checklist_items_for_role
+from app.repository.pims_ops_repo import audits_store
 
 router = APIRouter()
+
+
+def _sync_audits():
+    items = audits_store.list_all(state.audits_db)
+    state.audits_db = items
+    return items
 
 
 # ==========================================
@@ -31,6 +39,7 @@ async def get_audits_stats():
 
 @router.get("/api/audits/")
 async def get_audits(page: int = Query(1, ge=1), page_size: int = Query(20, ge=1, le=100)):
+    _sync_audits()
     total = len(state.audits_db)
     start = (page - 1) * page_size
     end = start + page_size
@@ -43,6 +52,7 @@ async def get_audits(page: int = Query(1, ge=1), page_size: int = Query(20, ge=1
 
 @router.get("/api/audits/{audit_id}/")
 async def get_audit_by_id(audit_id: int):
+    _sync_audits()
     for a in state.audits_db:
         if a.get("id") == audit_id:
             return a
@@ -50,8 +60,9 @@ async def get_audit_by_id(audit_id: int):
 
 @router.post("/api/audits/")
 async def create_audit(req: Request):
+    _sync_audits()
     data = await req.json()
-    new_id = len(state.audits_db) + 1
+    new_id = max([a.get("id", 0) for a in state.audits_db] + [0]) + 1
     data["id"] = new_id
     if "code" not in data:
         data["code"] = f"AUD-2026-{new_id:03d}"
@@ -59,24 +70,31 @@ async def create_audit(req: Request):
         data["status"] = "planificada"
     if "hallazgos" not in data:
         data["hallazgos"] = []
-    if "checklist" not in data:
-        data["checklist"] = []
+    if not data.get("checklist"):
+        role_profile = data.get("role_profile", "BOTH")
+        data["checklist"] = build_checklist_items_for_role(role_profile)
+    audits_store.upsert(data)
     state.audits_db.append(data)
     return data
 
 @router.api_route("/api/audits/{audit_id}/", methods=["PATCH", "PUT"])
 async def update_audit(audit_id: int, req: Request):
+    _sync_audits()
     data = await req.json()
     for a in state.audits_db:
         if a.get("id") == audit_id:
             a.update(data)
+            audits_store.upsert(a)
             return a
     data["id"] = audit_id
+    audits_store.upsert(data)
     state.audits_db.append(data)
     return data
 
 @router.delete("/api/audits/{audit_id}/")
 async def delete_audit(audit_id: int):
+    _sync_audits()
+    audits_store.delete(audit_id)
     state.audits_db = [a for a in state.audits_db if a.get("id") != audit_id]
     return {"success": True}
 

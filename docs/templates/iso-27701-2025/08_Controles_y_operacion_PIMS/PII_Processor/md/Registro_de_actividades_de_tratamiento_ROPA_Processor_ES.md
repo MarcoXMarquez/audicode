@@ -139,11 +139,12 @@ _________________________
 > *Plantilla PIMS adaptada a ISO/IEC 27701:2025 (2.ª edición).*
 
 ---
+
 ## Notas y comentarios de la plantilla
 
-[^c1]: Inserte aquí el logotipo oficial de la organización.
-[^c2]: Esta plantilla responde a **ISO/IEC 27701:2025, Tabla A.2, control A.2.2.7** (*Records related to processing PII*) y guía **B.2.2.7**, integrando además trazabilidad de `A.2.2.2`, `A.2.2.3`, `A.2.4.3`, `A.2.5.2`, `A.2.5.3` y `A.2.5.7`.
-[^c3]: Asigne un código único conforme al procedimiento de control de información documentada (`7.5.2`).
-[^c4]: Debe existir un responsable designado de verificar que el registro refleje fielmente los contratos e instrucciones vigentes de cada cliente.
-[^c5]: De acuerdo con `B.2.5.7`, cuando la divulgación pública de subencargados incremente el riesgo de seguridad por encima de límites aceptables, la lista podrá entregarse bajo acuerdo de confidencialidad (NDA) o a petición del cliente; no obstante, la lista de países de transferencia debe estar disponible en todo caso.
-[^c6]: Las fórmulas usan sintaxis de Excel en español; adáptelas a inglés (`COUNTA`, `COUNTIF`, `COUNTIFS`, `IFERROR`) si su suite ofimática está configurada en inglés.
+[^c1]: **Marco Marquez:** Inserte aquí el logotipo oficial de la organización.
+[^c2]: **Marco Marquez:** Esta plantilla responde a **ISO/IEC 27701:2025, Tabla A.2, control A.2.2.7** (*Records related to processing PII*) y guía **B.2.2.7**, integrando además trazabilidad de `A.2.2.2`, `A.2.2.3`, `A.2.4.3`, `A.2.5.2`, `A.2.5.3` y `A.2.5.7`.
+[^c3]: **Marco Marquez:** Asigne un código único conforme al procedimiento de control de información documentada (`7.5.2`).
+[^c4]: **Marco Marquez:** Debe existir un responsable designado de verificar que el registro refleje fielmente los contratos e instrucciones vigentes de cada cliente.
+[^c5]: **Marco Marquez:** De acuerdo con `B.2.5.7`, cuando la divulgación pública de subencargados incremente el riesgo de seguridad por encima de límites aceptables, la lista podrá entregarse bajo acuerdo de confidencialidad (NDA) o a petición del cliente; no obstante, la lista de países de transferencia debe estar disponible en todo caso.
+[^c6]: **Marco Marquez:** Las fórmulas usan sintaxis de Excel en español; adáptelas a inglés (`COUNTA`, `COUNTIF`, `COUNTIFS`, `IFERROR`) si su suite ofimática está configurada en inglés.

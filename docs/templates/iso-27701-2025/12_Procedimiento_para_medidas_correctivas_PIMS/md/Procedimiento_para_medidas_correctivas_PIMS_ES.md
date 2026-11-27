@@ -134,18 +134,23 @@ _________________________
 > *Plantilla PIMS adaptada a ISO/IEC 27701:2025 (2.ª edición).*
 
 ---
+
 ## Notas y comentarios de la plantilla
 
-[^c1]: Este procedimiento da cumplimiento a la cláusula `10.2` (No conformidad y acción correctiva) y se articula con la cláusula `10.1` (Mejora continua) de ISO/IEC 27701:2025.
-[^c2]: Se deben completar todos los campos marcados con corchetes `[ ]`.
-[^c3]: El sistema de codificación debe coincidir con el vigente en la organización; si no existe, puede eliminarse esta línea.
-[^c4]: **Nota normativa clave:** A diferencia de normas antiguas donde no conformidad figuraba en `10.1`, en ISO/IEC 27701:2025 (2.ª edición) la cláusula **`10.1` corresponde a Mejora continua** y la cláusula **`10.2` corresponde a No conformidad y acción correctiva**.
-[^c5]: Referenciar el procedimiento de respuesta a incidentes de seguridad y notificación de brechas de PII (`A.3.11`, `A.3.12`).
-[^c6]: Indicar el rol específico según el proceso de tratamiento de PII afectado (*PII Controller* o *PII Processor*).
-[^c7]: Puede designarse una persona fija (por ejemplo, el DPO o Gerente de Privacidad/Seguridad) o el auditor interno cuando la no conformidad provenga de una auditoría (`9.2`).
-[^c8]: Por ejemplo, el Delegado de Protección de Datos (DPO) o el Gerente del PIMS.
-[^c9]: También puede utilizarse un sistema de mesa de ayuda o gestión de hallazgos/tickets siempre que registre todos los campos obligatorios de `10.2`.
-[^c10]: Adaptar al soporte utilizado (físico, repositorio en Intranet o nombre de la aplicación de tickets).
-[^c11]: Ajustar la frecuencia de revisión según las necesidades de la organización.
-[^c12]: Si la organización gestiona las acciones correctivas íntegramente mediante una aplicación electrónica, adaptar esta referencia a los registros de dicha aplicación.
-[^c13]: Solo es necesario si el Procedimiento para control de documentos y registros del PIMS establece firma en documentos impresos.
+[^c1]: **Marco Marquez:** Este procedimiento da cumplimiento a la cláusula `10.2` (No conformidad y acción correctiva) y se articula con la cláusula `10.1` (Mejora continua) de ISO/IEC 27701:2025.
+[^c2]: **Marco Marquez:** Se deben completar todos los campos marcados con corchetes `[ ]`.
+[^c3]: **Marco Marquez:** El sistema de codificación debe coincidir con el vigente en la organización; si no existe, puede eliminarse esta línea.
+[^c4]: **Marco Marquez:** A diferencia de normas antiguas donde no conformidad figuraba en `10.1`, en ISO/IEC 27701:2025 (2.ª edición) la cláusula **`10.1` corresponde a Mejora continua** y la cláusula **`10.2` corresponde a No conformidad y acción correctiva**.
+[^c5]: **Marco Marquez:** Referenciar el procedimiento de respuesta a incidentes de seguridad y notificación de brechas de PII (`A.3.11`, `A.3.12`).
+[^c6]: **Marco Marquez:** Indicar el rol específico según el proceso de tratamiento de PII afectado (*PII Controller* o *PII Processor*).
+[^c7]: **Marco Marquez:** Puede designarse una persona fija (por ejemplo, el DPO o Gerente de Privacidad/Seguridad) o el auditor interno cuando la no conformidad provenga de una auditoría (`9.2`).
+[^c8]: **Marco Marquez:** Por ejemplo, el Delegado de Protección de Datos (DPO) o el Gerente del PIMS.
+[^c9]: **Marco Marquez:** También puede utilizarse un sistema de mesa de ayuda o gestión de hallazgos/tickets siempre que registre todos los campos obligatorios de `10.2`.
+[^c10]: **Marco Marquez:** Adaptar al soporte utilizado (físico, repositorio en Intranet o nombre de la aplicación de tickets).
+[^c11]: **Marco Marquez:** Ajustar la frecuencia de revisión según las necesidades de la organización.
+[^c12]: **Marco Marquez:** Si la organización gestiona las acciones correctivas íntegramente mediante una aplicación electrónica, adaptar esta referencia a los registros de dicha aplicación.
+[^c13]: **Marco Marquez:** Solo es necesario si el Procedimiento para control de documentos y registros del PIMS establece firma en documentos impresos.
+[^c14]: **Marco Marquez:** Indique el nombre oficial de la organización.
+[^c15]: **Marco Marquez:** El análisis de causa raíz es obligatorio en la cláusula 10.2 para evitar que la no conformidad o brecha de privacidad vuelva a ocurrir.
+[^c16]: **Marco Marquez:** Verifique la eficacia de las acciones correctivas implementadas antes de cerrar formalmente el caso.
+[^c17]: **Marco Marquez:** Conserve únicamente si su control documental exige firma en los procedimientos.

@@ -61,18 +61,41 @@ def contiene_prohibidas(texto: str) -> bool:
     """Checks if text contains forbidden certifying expressions."""
     return bool(PROHIBIDAS.search(texto or ""))
 
+RAG_NAMESPACE_NORMATIVA = "ns:normativa_plantillas"
+RAG_NAMESPACE_EVIDENCIA = "ns:evidencia_institucional"
+RAG_NAMESPACE_BORRADOR = "ns:instancias_borrador"
+
+
 def verificar_afirmacion(
     afirmacion: str,
     cita: Optional[str],
     doc_code: Optional[str],
-    docs_catalog: Dict[str, str]
+    docs_catalog: Dict[str, str],
+    rag_namespace: str = RAG_NAMESPACE_EVIDENCIA,
+    is_blank_template: bool = False,
 ) -> Dict[str, Any]:
     """
     Verifies an audit claim:
-    1. Checks for forbidden certifying language ('certifica', 'cumple con la norma').
-    2. Validates that the provided quotation is literal in the referenced document.
-    3. If invalid, strictly downgrades to 'Sin evidencia'.
+    1. Enforces strict 3-namespace RAG isolation: only ns:evidencia_institucional can substantiate compliance.
+    2. Checks for forbidden certifying language ('certifica', 'cumple con la norma').
+    3. Validates that the provided quotation is literal in the referenced document.
+    4. If invalid, strictly downgrades to 'Sin evidencia'.
     """
+    if rag_namespace != RAG_NAMESPACE_EVIDENCIA or is_blank_template:
+        return {
+            "resultado": "Sin evidencia",
+            "es_valida": False,
+            "clasificacion_cita": "rechazada_por_namespace",
+            "tiene_prohibidas": contiene_prohibidas(afirmacion),
+            "motivo": (
+                "Aislamiento RAG (G-05): solo 'ns:evidencia_institucional' puede sustentar cumplimiento. "
+                f"Namespace recibido: '{rag_namespace}' (plantilla en blanco={is_blank_template})."
+            ),
+            "cita": cita,
+            "doc_code": doc_code,
+            "rag_namespace": rag_namespace,
+        }
+
     prohibida = contiene_prohibidas(afirmacion)
     if cita:
         clasificacion = clasificar_cita(cita, doc_code, docs_catalog)
@@ -96,4 +119,5 @@ def verificar_afirmacion(
         "motivo": " ".join(motivo) if motivo else "Cita literal verificada.",
         "cita": cita,
         "doc_code": doc_code,
+        "rag_namespace": rag_namespace,
     }

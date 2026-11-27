@@ -134,10 +134,16 @@ _________________________
 > *Plantilla PIMS adaptada a ISO/IEC 27701:2025 (2.ª edición).*
 
 ---
+
 ## Notas y comentarios de la plantilla
 
-[^c1]: Inserte aquí el logotipo oficial de la organización.
-[^c2]: Esta plantilla documenta el **Programa de Seguridad de la Información** exigido por **ISO/IEC 27701:2025, cláusula 6.1.3 c)** y mapeado a los **29 controles de la Tabla A.3 (`A.3.3`–`A.3.31`)**.
-[^c3]: Asigne un código único conforme al procedimiento de control de información documentada (`7.5.2`).
-[^c4]: Los 15 dominios corresponden literalmente al listado mínimo de la cláusula `6.1.3 c)` de ISO/IEC 27701:2025. Si la organización cuenta con un SGSI conforme a ISO/IEC 27001, indique la referencia cruzada a los controles del Anexo A de ISO/IEC 27001:2022 / ISO/IEC 27002.
-[^c5]: En la Declaración de Aplicabilidad del PIMS (`6.1.3 e)`), toda exclusión de algún control de Tabla A.3 deberá justificarse formalmente con base en la evaluación de riesgos o excepciones legales.
+[^c1]: **Marco Marquez:** Inserte aquí el logotipo oficial de la organización.
+[^c2]: **Marco Marquez:** Esta plantilla documenta el **Programa de Seguridad de la Información** exigido por **ISO/IEC 27701:2025, cláusula 6.1.3 c)** y mapeado a los **29 controles de la Tabla A.3 (`A.3.3`–`A.3.31`)**.
+[^c3]: **Marco Marquez:** Asigne un código único conforme al procedimiento de control de información documentada (`7.5.2`).
+[^c4]: **Marco Marquez:** Los 15 dominios corresponden literalmente al listado mínimo de la cláusula `6.1.3 c)` de ISO/IEC 27701:2025. Si la organización cuenta con un SGSI conforme a ISO/IEC 27001, indique la referencia cruzada a los controles del Anexo A de ISO/IEC 27001:2022 / ISO/IEC 27002.
+[^c5]: **Marco Marquez:** En la Declaración de Aplicabilidad del PIMS (`6.1.3 e)`), toda exclusión de algún control de Tabla A.3 deberá justificarse formalmente con base en la evaluación de riesgos o excepciones legales.
+[^c6]: **Marco Marquez:** Personalice con el nombre oficial de la organización.
+[^c7]: **Marco Marquez:** La cláusula 6.1.3 c) de ISO/IEC 27701:2025 exige definir e implementar un programa de seguridad de la información alineado con los 15 dominios mínimos.
+[^c8]: **Marco Marquez:** Verifique que cada uno de los 15 dominios cuente con un estándar o procedimiento interno vigente y un responsable asignado.
+[^c9]: **Marco Marquez:** Documente medidas técnicas concretas (cifrado en tránsito/reposo A.3.19, respaldos A.3.24, control de acceso A.3.9) y su evidencia.
+[^c10]: **Marco Marquez:** Exija acuerdos de confidencialidad, DPAs y evaluaciones periódicas de seguridad a todos los proveedores con acceso a PII.

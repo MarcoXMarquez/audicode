@@ -166,3 +166,14 @@ _________________________
 ---
 > **Pie de página:** `Acuerdo de Encargo de Tratamiento (DPA) y Control de Subencargados — UNSA` | `ver. 2.0 del 24-11-2026` | `Página 1 de 1`
 > *Documento institucional adaptado a ISO/IEC 27701:2025 (2.ª edición), Ley N.º 29733 y D.S. N.º 016-2024-JUS.*
+
+---
+
+## Notas y comentarios de la plantilla
+
+[^c1]: **Marco Marquez:** Acuerdo marco DPA UNSA (A.1.2.7 / A.2.2.2–A.2.5.9). Referencia directa de la rúbrica de 10 cláusulas en AudiCode (document_auditor.py) y regla R-015.
+[^c2]: **Marco Marquez:** Cubre explícitamente A.2.2.4 de ISO/IEC 27701:2025: prohíbe al Encargado usar PII institucional para fines comerciales o de marketing sin consentimiento expreso.
+[^c3]: **Marco Marquez:** Incluye la obligación de notificación inmediata cuando una instrucción de la UNSA infrinja la Ley N.º 29733 o ISO 27701 (A.2.2.5).
+[^c4]: **Marco Marquez:** Exige autorización previa y plazo de objeción ante cambios de subencargados (A.2.5.7–A.2.5.9).
+[^c5]: **Marco Marquez:** Completar por cada proveedor crítico (Moodle cloud, mantenimiento biométrico TUPA 24, plataforma admisión) para cerrar brechas R-015.
+[^c6]: **Marco Marquez:** Pendiente de suscripción institucional para pasar el documento maestro a estado Vigente ('V').

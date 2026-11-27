@@ -146,8 +146,16 @@ _________________________
 > *Plantilla PIMS adaptada a ISO/IEC 27701:2025 (2.ª edición).*
 
 ---
+
 ## Notas y comentarios de la plantilla
 
-[^c1]: Inserte aquí el logotipo oficial de la organización.
-[^c2]: Esta plantilla cubre los controles de **ISO/IEC 27701:2025, Tabla A.2**: **A.2.2.2, A.2.2.3, A.2.2.4, A.2.2.5, A.2.2.6, A.2.4.2, A.2.4.3, A.2.5.7, A.2.5.8 y A.2.5.9**.
-[^c3]: Asigne un código único conforme al procedimiento de control de información documentada (`7.5.2`).
+[^c1]: **Marco Marquez:** Inserte aquí el logotipo oficial de la organización.
+[^c2]: **Marco Marquez:** Esta plantilla cubre los controles de **ISO/IEC 27701:2025, Tabla A.2**: **A.2.2.2, A.2.2.3, A.2.2.4, A.2.2.5, A.2.2.6, A.2.4.2, A.2.4.3, A.2.5.7, A.2.5.8 y A.2.5.9**.
+[^c3]: **Marco Marquez:** Asigne un código único conforme al procedimiento de control de información documentada (`7.5.2`).
+[^c4]: **Marco Marquez:** Complete con la razón social del Encargado del tratamiento (PII Processor) y los datos del Cliente Responsable.
+[^c5]: **Marco Marquez:** Especifique de forma taxativa objeto, duración, naturaleza, finalidad, tipos de PII y categorías de titulares cubiertos por el encargo.
+[^c6]: **Marco Marquez:** El Encargado solo puede tratar PII siguiendo instrucciones documentadas del Cliente Responsable (A.2.2.3).
+[^c7]: **Marco Marquez:** Prohibición expresa de usar los datos del Cliente para fines propios, marketing o publicidad sin consentimiento explícito del titular (A.2.2.4).
+[^c8]: **Marco Marquez:** Si una instrucción del Cliente infringe la normativa de privacidad, el Encargado debe notificarlo de inmediato (A.2.2.5).
+[^c9]: **Marco Marquez:** La contratación de subencargados requiere autorización previa (general o específica) del Cliente y traslado de las mismas obligaciones de privacidad (A.2.5.7–A.2.5.9).
+[^c10]: **Marco Marquez:** Al término del contrato, el Encargado debe devolver o eliminar de forma segura toda la PII salvo obligación legal de conservación (A.2.4.3).

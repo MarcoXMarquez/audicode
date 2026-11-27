@@ -136,13 +136,21 @@ _________________________
 > *Plantilla PIMS adaptada a ISO/IEC 27701:2025 (2.ª edición).*
 
 ---
+
 ## Notas y comentarios de la plantilla
 
-[^c1]: Este procedimiento cubre simultáneamente las cláusulas `4.1`, `4.2` y el control `A.3.13` de ISO/IEC 27701:2025 (2.ª edición).
-[^c2]: Se deben completar todos los campos marcados con corchetes `[ ]`.
-[^c3]: El sistema de codificación debe coincidir con el vigente en la organización; si no existe, puede eliminarse esta línea.
-[^c4]: Indicar cómo y dónde se publicarán las listas para que estén disponibles para el personal con responsabilidades en el PIMS.
-[^c5]: Ajustar la periodicidad según la volatilidad regulatoria del sector y jurisdicciones donde opera la organización.
-[^c6]: Esta evaluación periódica de cumplimiento también puede coordinarse con el equipo jurídico o realizarse como parte de la auditoría interna (`9.2`).
-[^c7]: Modificar la ubicación según la infraestructura documental de la organización.
-[^c8]: Solo es necesario si el Procedimiento para control de documentos y registros del PIMS establece firma en documentos impresos.
+[^c1]: **Marco Marquez:** Este procedimiento cubre simultáneamente las cláusulas `4.1`, `4.2` y el control `A.3.13` de ISO/IEC 27701:2025 (2.ª edición).
+[^c2]: **Marco Marquez:** Se deben completar todos los campos marcados con corchetes `[ ]`.
+[^c3]: **Marco Marquez:** El sistema de codificación debe coincidir con el vigente en la organización; si no existe, puede eliminarse esta línea.
+[^c4]: **Marco Marquez:** Indicar cómo y dónde se publicarán las listas para que estén disponibles para el personal con responsabilidades en el PIMS.
+[^c5]: **Marco Marquez:** Ajustar la periodicidad según la volatilidad regulatoria del sector y jurisdicciones donde opera la organización.
+[^c6]: **Marco Marquez:** Esta evaluación periódica de cumplimiento también puede coordinarse con el equipo jurídico o realizarse como parte de la auditoría interna (`9.2`).
+[^c7]: **Marco Marquez:** Modificar la ubicación según la infraestructura documental de la organización.
+[^c8]: **Marco Marquez:** Solo es necesario si el Procedimiento para control de documentos y registros del PIMS establece firma en documentos impresos.
+[^c9]: **Marco Marquez:** Reemplace por el nombre oficial de la organización.
+[^c10]: **Marco Marquez:** Generalmente el Oficial de Privacidad / DPO junto con el área legal y responsables de procesos.
+[^c11]: **Marco Marquez:** Requisito obligatorio incorporado en ISO/IEC 27701:2025 (4.1): determine si el cambio climático es una cuestión pertinente para su PIMS.
+[^c12]: **Marco Marquez:** La organización debe determinar si actúa como Responsable, Encargado o ambos; esta decisión define qué controles del Anexo A aplican.
+[^c13]: **Marco Marquez:** Incluya titulares de PII (clientes, empleados, estudiantes, pacientes), autoridades de supervisión, proveedores encargados y socios.
+[^c14]: **Marco Marquez:** Revise además ante cambios normativos relevantes, nuevos productos/servicios o incidentes de privacidad.
+[^c15]: **Marco Marquez:** Incluya firma únicamente si la política documental interna lo requiere.

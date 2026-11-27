@@ -94,13 +94,18 @@ _________________________
 > *Plantilla PIMS adaptada a ISO/IEC 27701:2025 (2.ª edición).*
 
 ---
+
 ## Notas y comentarios de la plantilla
 
-[^c1]: **Instrucción de llenado:** Reemplace todos los campos entre corchetes `[ ]` con la información propia de su organización.
-[^c2]: **Relación con la SoA y Objetivos (6.2):** Este plan unifica las acciones requeridas por la cláusula 6.1.3 f) (tratamiento de riesgos) y la cláusula 6.2 (planificación para lograr los objetivos de privacidad).
-[^c3]: **Actividades a incluir:** Incluya: 1) Todas las actividades para implementar controles cuya condición en la Declaración de aplicabilidad sea `"Planificado"` o `"Parcialmente implementado"`; 2) Acciones de mitigación no vinculadas directamente a un control único (p. ej., actualización de contratos DPA, EIPD/PIA pendientes o proyectos de anonimización).
-[^c4]: **Capacitación y concienciación:** Indique las sesiones de formación o sensibilización necesarias para que el personal involucrado ejecute correctamente el control implementado (cláusula 7.2 y 7.3).
-[^c5]: **Evaluación de resultados:** Indique cómo se verificará la eficacia (p. ej., aprobación documental, evidencia de configuración técnica, pruebas de restauración o revisión por auditoría interna).
-[^c6]: **Estado:** Indique `"No iniciado"`, `"En progreso"`, `"Completado"` y la fecha de cierre verificado.
-[^c7]: **Aprobación (6.1.3 g)):** Debe ser aprobado por los propietarios de los riesgos o por la alta dirección en nombre de los propietarios de riesgos.
-[^c8]: **Firma:** Requerida únicamente si el Procedimiento para control de documentos y registros establece firma formal.
+[^c1]: **Marco Marquez:** Reemplace todos los campos entre corchetes `[ ]` con la información propia de su organización.
+[^c2]: **Marco Marquez:** Este plan unifica las acciones requeridas por la cláusula 6.1.3 f) (tratamiento de riesgos) y la cláusula 6.2 (planificación para lograr los objetivos de privacidad).
+[^c3]: **Marco Marquez:** Incluya: 1) Todas las actividades para implementar controles cuya condición en la Declaración de aplicabilidad sea `"Planificado"` o `"Parcialmente implementado"`; 2) Acciones de mitigación no vinculadas directamente a un control único (p. ej., actualización de contratos DPA, EIPD/PIA pendientes o proyectos de anonimización).
+[^c4]: **Marco Marquez:** Indique las sesiones de formación o sensibilización necesarias para que el personal involucrado ejecute correctamente el control implementado (cláusula 7.2 y 7.3).
+[^c5]: **Marco Marquez:** Indique cómo se verificará la eficacia (p. ej., aprobación documental, evidencia de configuración técnica, pruebas de restauración o revisión por auditoría interna).
+[^c6]: **Marco Marquez:** Indique `"No iniciado"`, `"En progreso"`, `"Completado"` y la fecha de cierre verificado.
+[^c7]: **Marco Marquez:** Debe ser aprobado por los propietarios de los riesgos o por la alta dirección en nombre de los propietarios de riesgos.
+[^c8]: **Marco Marquez:** Requerida únicamente si el Procedimiento para control de documentos y registros establece firma formal.
+[^c9]: **Marco Marquez:** Reemplace por el nombre oficial de la organización.
+[^c10]: **Marco Marquez:** Designe un responsable nominal o cargo específico para cada acción de mitigación.
+[^c11]: **Marco Marquez:** Priorice los plazos según la criticidad del riesgo para los titulares de PII y la organización.
+[^c12]: **Marco Marquez:** Realice seguimiento periódico (Pendiente, En progreso, Implementado, Verificado) hasta el cierre eficaz y aprobación residual.

@@ -1,0 +1,10 @@
+{
+  "skill_name": "pims-internal-audit-companion",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Calcular nivel de avance de lista de verificación #25 de auditoría interna PIMS.",
+      "expected_output": "readiness_pct calculado determinísticamente"
+    }
+  ]
+}

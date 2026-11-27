@@ -14,3 +14,9 @@ Audita el inventario masivo de consentimientos (hoja 'Plantilla' de `consent_tem
 - **R-003**: Detección de estados 'Revocado' (R) sin fecha o motivo documentado.
 - **R-008**: Detección de duplicados contradictorios (mismo titular con estado 'O' y 'N' simultáneo para el mismo proceso).
 - **R-017**: Comprobación de que toda transición a 'N' o 'R' cuenta con entrada en la bitácora de Historial.
+
+## Plantillas ISO/IEC 27701:2025 Vinculadas
+
+- `#01` Política del PIMS
+- `#02` Plan de Proyecto e Implementación (15 pasos)
+- `#15` Declaración de Aplicabilidad (SoA ISO/IEC 27701:2025)

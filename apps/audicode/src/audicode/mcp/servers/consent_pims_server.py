@@ -142,14 +142,88 @@ async def list_tools() -> list[Tool]:
         ),
         Tool(
             name="privacy_rag_query",
-            description="Semantic/FTS5 text search over Privacy Notices and DPAs, strictly validated against the Zero Certification Rule and literal citations.",
+            description="Semantic/FTS5 text search over Privacy Notices and DPAs, strictly validated against the Zero Certification Rule, literal citations, and 3-namespace isolation.",
             inputSchema={
                 "type": "object",
                 "properties": {
                     "question": {"type": "string", "description": "Question or topic to consult in privacy policies"},
-                    "doc_code": {"type": "string", "description": "Optional specific document code to restrict search (e.g. POL-UNSA-BIEN-v2.0)"}
+                    "doc_code": {"type": "string", "description": "Optional specific document code to restrict search (e.g. POL-UNSA-BIEN-v2.0)"},
+                    "namespace": {"type": "string", "description": "RAG namespace (default: ns:evidencia_institucional)", "default": "ns:evidencia_institucional"}
                 },
                 "required": ["question"]
+            },
+        ),
+        Tool(
+            name="pims_template_catalog",
+            description="Lists the 39 ISO/IEC 27701:2025 master templates filtered by PIMS role (CONTROLLER, PROCESSOR, BOTH) or file_type.",
+            inputSchema={
+                "type": "object",
+                "properties": {
+                    "role": {"type": "string", "description": "Optional role filter: CONTROLLER, PROCESSOR, BOTH"},
+                    "file_type": {"type": "string", "description": "Optional file_type filter: docx, xlsx, md"}
+                },
+            },
+        ),
+        Tool(
+            name="pims_template_instantiate",
+            description="Instantiates an ISO/IEC 27701:2025 template into a draft ('B') document with organization context and comment/placeholder tracking.",
+            inputSchema={
+                "type": "object",
+                "properties": {
+                    "template_slug": {"type": "string", "description": "Slug of the template from template_manifest.json"},
+                    "context": {"type": "object", "description": "Key-value pairs for placeholder replacement"},
+                    "strip_template_notes": {"type": "boolean", "default": False}
+                },
+                "required": ["template_slug"]
+            },
+        ),
+        Tool(
+            name="pims_template_audit",
+            description="Runs forensic multi-rubric audit and R-023 placeholder/comment scan on a PIMS document path or raw content.",
+            inputSchema={
+                "type": "object",
+                "properties": {
+                    "file_path": {"type": "string", "description": "Path to .docx, .xlsx, .pdf, or .md file"},
+                    "doc_type": {"type": "string", "default": "auto"}
+                },
+                "required": ["file_path"]
+            },
+        ),
+        Tool(
+            name="pims_template_remediate",
+            description="Generates deterministic model clauses from ISO/IEC 27701:2025 templates (#30, #34, #31, #37) to remediate document gaps (0 tokens).",
+            inputSchema={
+                "type": "object",
+                "properties": {
+                    "template_slug": {"type": "string"},
+                    "gaps": {"type": "array", "items": {"type": "string"}}
+                },
+                "required": ["template_slug"]
+            },
+        ),
+        Tool(
+            name="pims_excel_sync",
+            description="Bilateral sync between GESTITEL/AudiCode JSON records and ISO/IEC 27701:2025 .xlsx workbooks (#15, #16, #28, #32, #33, #38) preserving 100% formulas.",
+            inputSchema={
+                "type": "object",
+                "properties": {
+                    "slug": {"type": "string", "description": "Excel template slug or order number"},
+                    "direction": {"type": "string", "enum": ["export", "import"], "default": "export"},
+                    "file_path": {"type": "string"},
+                    "records": {"type": "array", "items": {"type": "object"}}
+                },
+                "required": ["slug"]
+            },
+        ),
+        Tool(
+            name="pims_soa_generate",
+            description="Generates the ISO/IEC 27701:2025 Statement of Applicability (#15 SoA) applying role 4.1 (A.1 Controller / A.2 Processor / A.3 Common).",
+            inputSchema={
+                "type": "object",
+                "properties": {
+                    "role": {"type": "string", "enum": ["BOTH", "CONTROLLER", "PROCESSOR"], "default": "BOTH"},
+                    "output_path": {"type": "string"}
+                },
             },
         ),
     ]
@@ -374,6 +448,7 @@ async def call_tool(name: str, arguments: dict) -> list[TextContent]:
     elif name == "privacy_rag_query":
         q = arguments.get("question", "")
         doc_code = arguments.get("doc_code")
+        rag_ns = arguments.get("namespace") or "ns:evidencia_institucional"
 
         fragments = db.search_doc_fragments(q, doc_code=doc_code)
         all_docs = {d["code"]: d.get("content_md") or "" for d in db.get_all_documents() if d.get("code")}
@@ -381,7 +456,7 @@ async def call_tool(name: str, arguments: dict) -> list[TextContent]:
         # Build citation check
         best_fragment = fragments[0] if fragments else None
         citation_text = ""
-        verification = {"resultado": "Sin evidencia", "clasificacion_cita": "no_literal", "es_valida": False}
+        verification = {"resultado": "Sin evidencia", "clasificacion_cita": "no_literal", "es_valida": False, "rag_namespace": rag_ns}
 
         if best_fragment:
             citation_text = best_fragment.get("fragment_text", "").strip()[:200]
@@ -390,15 +465,111 @@ async def call_tool(name: str, arguments: dict) -> list[TextContent]:
                 afirmacion=f"El documento {target_doc} aborda la consulta planteada.",
                 cita=citation_text[:100],
                 doc_code=target_doc,
-                docs_catalog=all_docs
+                docs_catalog=all_docs,
+                rag_namespace=rag_ns,
             )
 
         return [TextContent(type="text", text=json.dumps({
             "question": q,
+            "namespace": rag_ns,
             "fragments_found": len(fragments),
             "top_match": best_fragment,
             "verification": verification
         }, indent=2, ensure_ascii=False))]
+
+    # 8. pims_template_catalog
+    elif name == "pims_template_catalog":
+        from audicode.features.consent_engine.pims_engine import get_templates_root, load_manifest
+        templates_root = str(get_templates_root())
+        manifest = load_manifest(templates_root)
+        items = manifest.get("templates", [])
+        role = (arguments.get("role") or "").upper()
+        ftype = (arguments.get("file_type") or "").lower()
+        role_map = {"CONTROLLER": ("A", "C", "BOTH", "CONTROLLER"), "PROCESSOR": ("A", "P", "BOTH", "PROCESSOR"), "BOTH": ("A", "C", "P", "BOTH", "CONTROLLER", "PROCESSOR")}
+        if role and role != "ALL":
+            allowed_r = role_map.get(role, (role, "A", "BOTH"))
+            items = [t for t in items if (t.get("pims_role") or t.get("role_scope") or "A") in allowed_r]
+        if ftype and ftype != "all":
+            items = [t for t in items if (t.get("file_format") or t.get("file_type")) == ftype]
+        return [TextContent(type="text", text=json.dumps({"total": len(items), "templates": items}, indent=2, ensure_ascii=False))]
+
+    # 9. pims_template_instantiate
+    elif name == "pims_template_instantiate":
+        from audicode.features.consent_engine.pims_engine import instantiate_template
+        templates_root = os.getenv(
+            "PIMS_TEMPLATES_ROOT",
+            os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", "..", "..", "..", "docs", "templates", "iso-27701-2025")),
+        )
+        out_dir = os.getenv("PIMS_INSTANCES_DIR", os.path.join(os.path.dirname(templates_root), "_instances_tmp"))
+        res = instantiate_template(
+            slug=arguments["template_slug"],
+            context=arguments.get("context") or {},
+            output_dir=out_dir,
+            templates_root=templates_root,
+            strip_template_notes=bool(arguments.get("strip_template_notes", False)),
+        )
+        return [TextContent(type="text", text=json.dumps(res, indent=2, ensure_ascii=False))]
+
+    # 10. pims_template_audit
+    elif name == "pims_template_audit":
+        from audicode.features.consent_engine.document_auditor import audit_document_bytes
+        fpath = arguments["file_path"]
+        if not os.path.isfile(fpath):
+            return [TextContent(type="text", text=json.dumps({"success": False, "error": f"Archivo no encontrado: {fpath}"}))]
+        with open(fpath, "rb") as f:
+            content = f.read()
+        res = audit_document_bytes(content, os.path.basename(fpath), doc_type=arguments.get("doc_type", "auto"))
+        return [TextContent(type="text", text=json.dumps(res, indent=2, ensure_ascii=False))]
+
+    # 11. pims_template_remediate
+    elif name == "pims_template_remediate":
+        from audicode.features.consent_engine.deterministic_handlers import remediate_template_gaps
+        res = remediate_template_gaps(arguments["template_slug"], arguments.get("gaps") or [])
+        return [TextContent(type="text", text=json.dumps(res, indent=2, ensure_ascii=False))]
+
+    # 12. pims_excel_sync
+    elif name == "pims_excel_sync":
+        from audicode.features.consent_engine.pims_engine import export_records_to_workbook, import_records_from_workbook, load_manifest
+        templates_root = os.getenv(
+            "PIMS_TEMPLATES_ROOT",
+            os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", "..", "..", "..", "docs", "templates", "iso-27701-2025")),
+        )
+        manifest = load_manifest(templates_root)
+        slug = arguments["slug"]
+        tpl = next((t for t in manifest.get("templates", []) if t.get("slug") == slug or str(t.get("id") or t.get("order_index")) == str(slug)), None)
+        fmt = (tpl.get("file_format") or tpl.get("file_type")) if tpl else None
+        if not tpl or fmt != "xlsx":
+            return [TextContent(type="text", text=json.dumps({"success": False, "error": f"Plantilla Excel no encontrada: {slug}"}))]
+        rel_path = tpl.get("source_office_path") or tpl.get("relative_path", "")
+        direction = arguments.get("direction", "export")
+        if direction == "import":
+            fpath = arguments.get("file_path") or os.path.join(templates_root, rel_path)
+            recs = import_records_from_workbook(fpath, tpl.get("excel_spec"))
+            return [TextContent(type="text", text=json.dumps({"success": True, "count": len(recs), "records": recs}, indent=2, ensure_ascii=False))]
+        else:
+            src_path = os.path.join(templates_root, rel_path)
+            out_path = arguments.get("file_path") or os.path.join(os.path.dirname(templates_root), "_instances_tmp", os.path.basename(src_path))
+            os.makedirs(os.path.dirname(out_path), exist_ok=True)
+            res = export_records_to_workbook(src_path, out_path, arguments.get("records") or [], tpl.get("excel_spec"))
+            return [TextContent(type="text", text=json.dumps(res, indent=2, ensure_ascii=False))]
+
+    # 13. pims_soa_generate
+    elif name == "pims_soa_generate":
+        from audicode.features.consent_engine.pims_engine import generate_soa_workbook, load_manifest
+        templates_root = os.getenv(
+            "PIMS_TEMPLATES_ROOT",
+            os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", "..", "..", "..", "docs", "templates", "iso-27701-2025")),
+        )
+        manifest = load_manifest(templates_root)
+        tpl15 = next((t for t in manifest.get("templates", []) if (t.get("id") or t.get("order_index")) == 15 or t.get("slug") == "tpl-soa-full"), None)
+        if not tpl15:
+            return [TextContent(type="text", text=json.dumps({"success": False, "error": "Plantilla #15 SoA no encontrada"}))]
+        rel_path = tpl15.get("source_office_path") or tpl15.get("relative_path", "")
+        src_path = os.path.join(templates_root, rel_path)
+        out_path = arguments.get("output_path") or os.path.join(os.path.dirname(templates_root), "_instances_tmp", "SoA_UNSA_Generated.xlsx")
+        os.makedirs(os.path.dirname(out_path), exist_ok=True)
+        res = generate_soa_workbook(src_path, out_path, role=arguments.get("role", "BOTH"))
+        return [TextContent(type="text", text=json.dumps(res, indent=2, ensure_ascii=False))]
 
     return [TextContent(type="text", text=f"Unknown tool: {name}")]
 

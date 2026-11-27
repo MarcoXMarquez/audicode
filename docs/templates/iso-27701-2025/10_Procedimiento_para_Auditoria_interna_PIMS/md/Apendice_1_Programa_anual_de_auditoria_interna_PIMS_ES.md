@@ -62,11 +62,16 @@ _________________________
 > *Plantilla PIMS adaptada a ISO/IEC 27701:2025 (2.ª edición).*
 
 ---
+
 ## Notas y comentarios de la plantilla
 
-[^c1]: **Instrucción de llenado:** Reemplace todos los campos entre corchetes `[ ]` y complete una fila por cada auditoría interna planificada en el año.
-[^c2]: **Codificación:** Ajuste al sistema documental vigente de la organización.
-[^c3]: **Objetivos de la auditoría (9.2.2 a)):** Obligatorio por ISO/IEC 27701:2025 cláusula 9.2.2 a). Indique qué busca verificar la auditoría (p. ej., conformidad inicial del PIMS, eficacia de controles A.1/A.2/A.3, seguimiento de no conformidades de 10.2).
-[^c4]: **Imparcialidad (9.2.2 b)):** Verifique que ningún auditor asignado audite su propio trabajo o área de responsabilidad.
-[^c5]: **Registro de implementación:** Indique fecha real de ejecución, fecha de emisión del Informe (Apéndice 2) y código de referencia.
-[^c6]: **Firma:** Requerida únicamente si el Procedimiento para control de documentos y registros establece firma formal.
+[^c1]: **Marco Marquez:** Reemplace todos los campos entre corchetes `[ ]` y complete una fila por cada auditoría interna planificada en el año.
+[^c2]: **Marco Marquez:** Ajuste al sistema documental vigente de la organización.
+[^c3]: **Marco Marquez:** Obligatorio por ISO/IEC 27701:2025 cláusula 9.2.2 a). Indique qué busca verificar la auditoría (p. ej., conformidad inicial del PIMS, eficacia de controles A.1/A.2/A.3, seguimiento de no conformidades de 10.2).
+[^c4]: **Marco Marquez:** Verifique que ningún auditor asignado audite su propio trabajo o área de responsabilidad.
+[^c5]: **Marco Marquez:** Indique fecha real de ejecución, fecha de emisión del Informe (Apéndice 2) y código de referencia.
+[^c6]: **Marco Marquez:** Requerida únicamente si el Procedimiento para control de documentos y registros establece firma formal.
+[^c7]: **Marco Marquez:** Indique el nombre oficial de la organización.
+[^c8]: **Marco Marquez:** Planifique la cobertura de todos los procesos y roles (Controller / Processor) dentro del alcance del PIMS durante el año.
+[^c9]: **Marco Marquez:** Incluya ISO/IEC 27701:2025, Política de Privacidad, SoA y legislación de protección de datos aplicable.
+[^c10]: **Marco Marquez:** Especifique entrevistas, muestreo de registros (ROPA, Consent Ledger, DPIA) y verificación técnica.

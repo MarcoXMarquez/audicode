@@ -143,8 +143,18 @@ _________________________
 > *Plantilla PIMS adaptada a ISO/IEC 27701:2025 (2.ª edición).*
 
 ---
+
 ## Notas y comentarios de la plantilla
 
-[^c1]: Inserte aquí el logotipo oficial de la organización.
-[^c2]: Esta plantilla implementa los controles **A.1.2.4**, **A.1.2.5**, **A.1.3.3**, **A.1.3.4** y **A.1.3.5** de **ISO/IEC 27701:2025** (Tabla A.1 y Anexo B).
-[^c3]: Asigne un código único conforme al procedimiento de control de información documentada (`7.5.2`).
+[^c1]: **Marco Marquez:** Inserte aquí el logotipo oficial de la organización.
+[^c2]: **Marco Marquez:** Esta plantilla implementa los controles **A.1.2.4**, **A.1.2.5**, **A.1.3.3**, **A.1.3.4** y **A.1.3.5** de **ISO/IEC 27701:2025** (Tabla A.1 y Anexo B).
+[^c3]: **Marco Marquez:** Asigne un código único conforme al procedimiento de control de información documentada (`7.5.2`).
+[^c4]: **Marco Marquez:** Indique la razón social completa de la organización Responsable del tratamiento.
+[^c5]: **Marco Marquez:** No solicite consentimiento cuando exista otra base legal aplicable (obligación legal o ejecución contractual), para evitar el sobre-consentimiento.
+[^c6]: **Marco Marquez:** Toda casilla de aceptación debe mostrarse desmarcada por defecto y requerir acción afirmativa explícita (opt-in).
+[^c7]: **Marco Marquez:** Verifique la edad mínima legal aplicable en su jurisdicción y recabe autorización verificable del padre o tutor cuando corresponda.
+[^c8]: **Marco Marquez:** Revocar el consentimiento debe ser igual de fácil y accesible que otorgarlo, usando el mismo canal o uno equivalente (A.1.3.5).
+[^c9]: **Marco Marquez:** Defina un plazo operativo breve (p. ej., 24 a 48 horas o máximo 5 días hábiles) para cesar el tratamiento tras la revocación.
+[^c10]: **Marco Marquez:** Adapte este texto base para cada proceso o formulario específico, asignando un código de versión único (p. ej., AVISO-WEB-v1.0).
+[^c11]: **Marco Marquez:** Conserve evidencia probatoria inmutable (timestamp, versión exacta del aviso aceptado, canal y hash SHA-256 o acta firmada).
+[^c12]: **Marco Marquez:** Registre aquí la fecha y evidencia de notificación a terceros cesionarios o encargados cuando un titular revoque su consentimiento (A.1.3.8).

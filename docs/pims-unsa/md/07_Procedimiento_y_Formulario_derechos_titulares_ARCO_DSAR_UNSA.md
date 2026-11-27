@@ -202,7 +202,12 @@ _________________________
 > *Plantilla PIMS adaptada a ISO/IEC 27701:2025 (2.ª edición) — UNSA (Agente de Consentimiento AudiCode + GESTITEL).*
 
 ---
+
 ## Notas y comentarios de la plantilla
 
-[^c2]: Este documento implementa los controles **A.1.3.2** y **A.1.3.5** a **A.1.3.11** de **ISO/IEC 27701:2025** (Tabla A.1 y Anexo B), en concordancia con la Ley N.º 29733 y el D.S. N.º 016-2024-JUS.
-[^c4]: No es necesario recabar firma manuscrita cuando la solicitud ingrese por medios electrónicos autenticados (`Portal GESTITEL`, botón de baja `AudiCode` o correo electrónico del titular) conforme a `A.1.3.2` y el principio de simetría (`R-013`).
+[^c2]: **Marco Marquez:** Este documento implementa los controles **A.1.3.2** y **A.1.3.5** a **A.1.3.11** de **ISO/IEC 27701:2025** (Tabla A.1 y Anexo B), en concordancia con la Ley N.º 29733 y el D.S. N.º 016-2024-JUS.
+[^c3]: **Marco Marquez:** No es necesario recabar firma manuscrita cuando la solicitud ingrese por medios electrónicos autenticados (Portal GESTITEL, botón de baja AudiCode o correo electrónico del titular) conforme a A.1.3.2 y el principio de simetría (R-013).
+[^c4]: **Marco Marquez:** Procedimiento oficial ARCO-P / DSAR UNSA conectado al módulo Solicitudes ARCO-P de GESTITEL (demo.core_arcorequest y core_arcohistory).
+[^c5]: **Marco Marquez:** Aplica estrictamente los plazos del D.S. N.º 016-2024-JUS: 20 días hábiles para Acceso y 10 días hábiles para Rectificación, Cancelación, Oposición y Revocación.
+[^c6]: **Marco Marquez:** Cumple el control A.1.3.8 garantizando trazabilidad cuando un titular rectifica, cancela o revoca su consentimiento.
+[^c7]: **Marco Marquez:** Formulario descargable pre-llenado por cada ticket ARCO-2026-XXXX en GESTITEL; conserva placeholders de llenado para el ciudadano.

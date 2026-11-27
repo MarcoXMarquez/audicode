@@ -18,3 +18,9 @@ Audita si un consentimiento recabado cumple con las condiciones de validez jurí
 - **R-011**: Prohibición de casillas premarcadas (opt-out).
 - **R-012**: Prohibición de consentimiento agrupado o atado a términos y condiciones.
 - **R-013**: Simetría en los canales de revocación.
+
+## Plantillas ISO/IEC 27701:2025 Vinculadas
+
+- `#01` Política del PIMS
+- `#02` Plan de Proyecto e Implementación (15 pasos)
+- `#15` Declaración de Aplicabilidad (SoA ISO/IEC 27701:2025)

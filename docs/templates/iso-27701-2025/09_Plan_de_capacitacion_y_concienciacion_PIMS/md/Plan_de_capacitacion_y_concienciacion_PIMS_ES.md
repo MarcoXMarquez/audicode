@@ -52,20 +52,25 @@ Responsabilidades y gestión del registro (`7.2`, `7.5.3`, `A.3.14`):
 > *Plantilla PIMS adaptada a ISO/IEC 27701:2025 (2.ª edición).*
 
 ---
+
 ## Notas y comentarios de la plantilla
 
-[^c1]: Este documento da cumplimiento a las cláusulas `7.2` (Competencia), `7.3` (Toma de conciencia) y al control `A.3.17` (Concienciación, educación y formación en seguridad de la información relacionada con el tratamiento de PII) de ISO/IEC 27701:2025.
-[^c2]: Aplica tanto a empleados internos como a contratistas, temporales y terceros que realicen trabajos bajo el control de la organización con acceso o impacto sobre PII.
-[^c3]: Indique el cargo (si las funciones son compartidas por varias personas) o el nombre (si la función es individual), especificando si el rol tiene acceso directo a PII, categorías especiales de PII o funciones de *PII Controller* / *PII Processor*.
-[^c4]: Diferenciar competencias generales de privacidad (para todo el personal), competencias específicas por rol (atención de derechos de titulares de PII, gestión de consentimientos, DPIA, contratos DPA, cifrado/anonimización) y competencias de gestión/auditoría del PIMS.
-[^c5]: Indicar cursos internos o externos, mentoría, reasignación o contratación de personal competente (`7.2`, Nota).
-[^c6]: Registrar fecha, modalidad, proveedor/instructor, lista de asistencia, certificados obtenidos y calificaciones de evaluación.
-[^c7]: La cláusula `7.2` exige evaluar obligatoriamente la eficacia de las acciones tomadas para adquirir la competencia necesaria (por ejemplo, examen, prueba práctica, auditoría de desempeño).
-[^c8]: Registrar el nivel de competencia verificado tras la formación o experiencia previa acreditada.
-[^c9]: Aprovechar hitos anuales (por ejemplo, Día de la Protección de Datos) o reuniones generales para reforzar la cultura de privacidad.
-[^c10]: Utilizar si la Intranet es un canal estándar de comunicación interna en la organización.
-[^c11]: Utilizar si la organización distribuye boletines periódicos al personal.
-[^c12]: Incorporar cápsulas breves sobre privacidad y manejo seguro de PII en reuniones operativas habituales.
-[^c13]: Emplear módulos interactivos propios o externos adaptados a las políticas y roles del PIMS de la organización.
-[^c14]: Los vídeos breves sobre escenarios reales (phishing, envío erróneo de PII, escritorio limpio `A.3.19`) facilitan la retención.
-[^c15]: Indicar en cada mes los temas y el público objetivo (todo el personal, áreas con acceso a PII sensible, equipo de desarrollo `A.3.27`, atención al cliente, etc.).
+[^c1]: **Marco Marquez:** Este documento da cumplimiento a las cláusulas `7.2` (Competencia), `7.3` (Toma de conciencia) y al control `A.3.17` (Concienciación, educación y formación en seguridad de la información relacionada con el tratamiento de PII) de ISO/IEC 27701:2025.
+[^c2]: **Marco Marquez:** Aplica tanto a empleados internos como a contratistas, temporales y terceros que realicen trabajos bajo el control de la organización con acceso o impacto sobre PII.
+[^c3]: **Marco Marquez:** Indique el cargo (si las funciones son compartidas por varias personas) o el nombre (si la función es individual), especificando si el rol tiene acceso directo a PII, categorías especiales de PII o funciones de *PII Controller* / *PII Processor*.
+[^c4]: **Marco Marquez:** Diferenciar competencias generales de privacidad (para todo el personal), competencias específicas por rol (atención de derechos de titulares de PII, gestión de consentimientos, DPIA, contratos DPA, cifrado/anonimización) y competencias de gestión/auditoría del PIMS.
+[^c5]: **Marco Marquez:** Indicar cursos internos o externos, mentoría, reasignación o contratación de personal competente (`7.2`, Nota).
+[^c6]: **Marco Marquez:** Registrar fecha, modalidad, proveedor/instructor, lista de asistencia, certificados obtenidos y calificaciones de evaluación.
+[^c7]: **Marco Marquez:** La cláusula `7.2` exige evaluar obligatoriamente la eficacia de las acciones tomadas para adquirir la competencia necesaria (por ejemplo, examen, prueba práctica, auditoría de desempeño).
+[^c8]: **Marco Marquez:** Registrar el nivel de competencia verificado tras la formación o experiencia previa acreditada.
+[^c9]: **Marco Marquez:** Aprovechar hitos anuales (por ejemplo, Día de la Protección de Datos) o reuniones generales para reforzar la cultura de privacidad.
+[^c10]: **Marco Marquez:** Utilizar si la Intranet es un canal estándar de comunicación interna en la organización.
+[^c11]: **Marco Marquez:** Utilizar si la organización distribuye boletines periódicos al personal.
+[^c12]: **Marco Marquez:** Incorporar cápsulas breves sobre privacidad y manejo seguro de PII en reuniones operativas habituales.
+[^c13]: **Marco Marquez:** Emplear módulos interactivos propios o externos adaptados a las políticas y roles del PIMS de la organización.
+[^c14]: **Marco Marquez:** Los vídeos breves sobre escenarios reales (phishing, envío erróneo de PII, escritorio limpio `A.3.19`) facilitan la retención.
+[^c15]: **Marco Marquez:** Indicar en cada mes los temas y el público objetivo (todo el personal, áreas con acceso a PII sensible, equipo de desarrollo `A.3.27`, atención al cliente, etc.).
+[^c16]: **Marco Marquez:** Complete con el nombre de la organización.
+[^c17]: **Marco Marquez:** Diferencie capacitaciones generales (todo el personal) de capacitaciones técnicas especializadas (TI, RRHH, Atención al Cliente, DPO).
+[^c18]: **Marco Marquez:** Alinee las acciones de capacitación con la política de privacidad, el manejo de PII y la respuesta ante brechas (7.2 y 7.3).
+[^c19]: **Marco Marquez:** Conserve listas de asistencia, evaluaciones y registros de finalización como evidencia obligatoria de competencia (7.2).

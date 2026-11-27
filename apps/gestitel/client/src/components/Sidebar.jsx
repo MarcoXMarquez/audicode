@@ -24,6 +24,7 @@ export default function Sidebar({ activeModule = 'consents', onSelectModule }) {
 
   const modules = [
     { id: 'documents', label: 'Gestión Documental', icon: FileText, path: '/documents' },
+    { id: 'pims-templates', label: 'Plantillas PIMS 27701', icon: FileText, path: '/pims-templates', badge: '39' },
     { id: 'processes', label: 'Procesos', icon: GitBranch, path: '/processes' },
     { id: 'gap-requirements', label: 'Análisis de brecha', icon: Target, path: '/gap-requirements' },
     { id: 'methodology', label: 'Metodología', icon: Sliders, path: '/methodology' },

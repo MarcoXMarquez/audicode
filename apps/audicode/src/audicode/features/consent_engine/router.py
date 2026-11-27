@@ -141,8 +141,8 @@ def route_request(
         if clause_res and clause_res.get("handled"):
             return clause_res
 
-    # 1.5.2 Rule Inspection & Remediation Explanation (R-001 ... R-018)
-    has_rule_code = bool(re.search(r"\b(R-0[0-1][0-9]|R-018)\b", message, re.IGNORECASE))
+    # 1.5.2 Rule Inspection & Remediation Explanation (R-001 ... R-026)
+    has_rule_code = bool(re.search(r"\b(R-0(?:0[1-9]|1[0-9]|2[0-6]))\b", message, re.IGNORECASE))
     is_rule_inquiry = has_rule_code and any(
         k in msg_lower for k in ("explica", "infraccion", "regla", "fundamenta", "base legal", "remediar", "acciones de remediacion", "subsanar el hallazgo", "observaciones", "medidas correctivas")
     )

@@ -10,6 +10,7 @@ from ..normalize import norm, strip_accents
 from .base import ConsentBackend, DEFAULT_DB_PATH
 
 logger = logging.getLogger("consent_engine.backends")
+_PG_REACHABLE: Optional[bool] = None
 
 
 class LocalSQLiteBackend(ConsentBackend):
@@ -147,6 +148,21 @@ class LocalSQLiteBackend(ConsentBackend):
                 """)
             except Exception as e:
                 logger.warning("FTS5 table creation fallback: %s", e)
+
+            # 6b. 3-Namespace Isolated RAG Documents
+            cur.execute("""
+            CREATE TABLE IF NOT EXISTS ce_rag_docs (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                namespace TEXT NOT NULL,
+                doc_code TEXT NOT NULL,
+                title TEXT,
+                content TEXT NOT NULL,
+                is_blank_template INTEGER DEFAULT 0,
+                metadata_json TEXT,
+                created_at TEXT DEFAULT CURRENT_TIMESTAMP,
+                UNIQUE(namespace, doc_code)
+            )
+            """)
 
             # 7. Findings
             cur.execute("""
@@ -349,10 +365,14 @@ class LocalSQLiteBackend(ConsentBackend):
             return self.get_consent_by_code(code)
 
     def _sync_consent_to_postgres(self, consent: Dict[str, Any]) -> None:
+        global _PG_REACHABLE
+        if os.getenv("SKIP_PG_SYNC") == "1" or _PG_REACHABLE is False:
+            return
         pg_dsn = os.getenv("DATABASE_URL", "postgresql://gestitel:gestitel_password@localhost:5433/gestitel_db")
         try:
             import psycopg2
-            with psycopg2.connect(pg_dsn, options="-c search_path=demo,public") as pg_conn:
+            with psycopg2.connect(pg_dsn, connect_timeout=1, options="-c search_path=demo,public") as pg_conn:
+                _PG_REACHABLE = True
                 with pg_conn.cursor() as pg_cur:
                     code = consent.get("consent_code")
                     status = str(consent.get("status") or "O")[:1].upper()
@@ -383,15 +403,19 @@ class LocalSQLiteBackend(ConsentBackend):
                             logger.warning(f"Error registrando historial PostgreSQL: {e_hist}")
                     pg_conn.commit()
         except Exception as e:
-            print(">>> EXCEPTION IN _sync_consent_to_postgres:", type(e), e)
+            _PG_REACHABLE = False
             logger.warning(f"Error sincronizando con PostgreSQL GESTITEL: {e}")
 
     def _pull_from_postgres_if_available(self) -> None:
+        global _PG_REACHABLE
+        if os.getenv("SKIP_PG_SYNC") == "1" or _PG_REACHABLE is False:
+            return
         pg_dsn = os.getenv("DATABASE_URL", "postgresql://gestitel:gestitel_password@localhost:5433/gestitel_db")
         try:
             import psycopg2
             from psycopg2.extras import RealDictCursor
-            with psycopg2.connect(pg_dsn, options="-c search_path=demo,public") as pg_conn:
+            with psycopg2.connect(pg_dsn, connect_timeout=1, options="-c search_path=demo,public") as pg_conn:
+                _PG_REACHABLE = True
                 with pg_conn.cursor(cursor_factory=RealDictCursor) as pg_cur:
                     pg_cur.execute("""
                         SELECT consent_code, data_subject_id, data_subject_name, email, phone,
@@ -787,4 +811,98 @@ class LocalSQLiteBackend(ConsentBackend):
             ON CONFLICT(key) DO UPDATE SET value = excluded.value, updated_at = CURRENT_TIMESTAMP
             """, (key, value))
             conn.commit()
+
+    def upsert_rag_doc(
+        self,
+        namespace: str,
+        doc_code: str,
+        title: str,
+        content: str,
+        is_blank_template: bool = False,
+        metadata: Optional[Dict[str, Any]] = None,
+    ) -> None:
+        allowed = {"ns:normativa_plantillas", "ns:evidencia_institucional", "ns:instancias_borrador"}
+        if namespace not in allowed:
+            raise ValueError(f"Namespace RAG inválido: {namespace}")
+        with self._get_connection() as conn:
+            cur = conn.cursor()
+            cur.execute(
+                """
+                INSERT INTO ce_rag_docs (namespace, doc_code, title, content, is_blank_template, metadata_json)
+                VALUES (?, ?, ?, ?, ?, ?)
+                ON CONFLICT(namespace, doc_code) DO UPDATE SET
+                    title = excluded.title,
+                    content = excluded.content,
+                    is_blank_template = excluded.is_blank_template,
+                    metadata_json = excluded.metadata_json
+                """,
+                (namespace, doc_code, title, content, 1 if is_blank_template else 0, json.dumps(metadata or {}, ensure_ascii=False)),
+            )
+            conn.commit()
+
+    def search_rag_namespace(
+        self,
+        query: str,
+        namespace: str = "ns:evidencia_institucional",
+        limit: int = 5,
+    ) -> List[Dict[str, Any]]:
+        allowed = {"ns:normativa_plantillas", "ns:evidencia_institucional", "ns:instancias_borrador"}
+        if namespace not in allowed:
+            raise ValueError(f"Namespace RAG inválido: {namespace}")
+        terms = [t for t in strip_accents(query or "").lower().split() if len(t) > 2]
+        with self._get_connection() as conn:
+            cur = conn.cursor()
+            cur.execute(
+                "SELECT namespace, doc_code, title, content, is_blank_template, metadata_json FROM ce_rag_docs WHERE namespace = ?",
+                (namespace,),
+            )
+            rows = [dict(r) for r in cur.fetchall()]
+        if not terms:
+            return rows[:limit]
+        scored = []
+        for r in rows:
+            hay = strip_accents(f"{r.get('title', '')} {r.get('content', '')}").lower()
+            score = sum(1 for t in terms if t in hay)
+            if score > 0:
+                r["match_score"] = score
+                scored.append(r)
+        scored.sort(key=lambda x: x["match_score"], reverse=True)
+        return scored[:limit]
+
+    def seed_pims_rag_namespaces(self, templates_root: str, unsa_dir: str) -> Dict[str, int]:
+        """Populates ns:normativa_plantillas (39 blank templates) and ns:instancias_borrador (pims-unsa) with strict isolation."""
+        counts = {"ns:normativa_plantillas": 0, "ns:instancias_borrador": 0}
+        try:
+            from ..pims_engine import load_manifest
+            manifest = load_manifest(templates_root)
+            for t in manifest.get("templates", []):
+                order_idx = t.get("id") or t.get("order_index")
+                folder_grp = t.get("folder_group") or t.get("folder")
+                ftype = t.get("file_format") or t.get("file_type")
+                rscope = t.get("pims_role") or t.get("role_scope")
+                self.upsert_rag_doc(
+                    namespace="ns:normativa_plantillas",
+                    doc_code=t["slug"],
+                    title=t.get("title", t["slug"]),
+                    content=f"Plantilla #{order_idx} {t.get('title')} ({folder_grp}) ISO/IEC 27701:2025",
+                    is_blank_template=True,
+                    metadata={"file_type": ftype, "role_scope": rscope},
+                )
+                counts["ns:normativa_plantillas"] += 1
+        except Exception:
+            pass
+        if os.path.isdir(unsa_dir):
+            for fname in sorted(os.listdir(unsa_dir)):
+                if fname.endswith((".docx", ".xlsx")) and not fname.startswith("~$"):
+                    stem = os.path.splitext(fname)[0]
+                    self.upsert_rag_doc(
+                        namespace="ns:instancias_borrador",
+                        doc_code=f"UNSA-{stem[:48]}",
+                        title=stem.replace("_", " "),
+                        content=f"Instancia UNSA en revisión ('R'): {fname}",
+                        is_blank_template=False,
+                        metadata={"status": "R", "filename": fname},
+                    )
+                    counts["ns:instancias_borrador"] += 1
+        return counts
 

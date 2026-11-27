@@ -189,11 +189,16 @@ _________________________
 > *Plantilla PIMS adaptada a ISO/IEC 27701:2025 (2.ª edición).*
 
 ---
+
 ## Notas y comentarios de la plantilla
 
-[^c1]: **Uso de la lista de apoyo:** Complete esta lista durante la ejecución de la auditoría interna para documentar la verificación sistemática del PIMS.
-[^c2]: **Codificación:** Ajuste el código al sistema documental vigente de la organización.
-[^c3]: **Requisitos adicionales:** Además de los requisitos de ISO/IEC 27701:2025 listados, incorpore los requisitos específicos de su documentación interna y de la legislación aplicable.
-[^c4]: **Cumplimiento:** Indique `"Sí"`, `"No"` (genera no conformidad conforme a cláusula 10.2) o `"N/A"` (solo cuando el control esté debidamente justificado como excluido en la Declaración de aplicabilidad).
-[^c5]: **Evidencia:** Registre códigos de documentos, actas, registros de sistema, entrevistas u observaciones directas del auditor que sustenten el resultado.
-[^c6]: **Firma:** Requerida únicamente si el Procedimiento para control de documentos y registros establece firma formal del auditor.
+[^c1]: **Marco Marquez:** Complete esta lista durante la ejecución de la auditoría interna para documentar la verificación sistemática del PIMS.
+[^c2]: **Marco Marquez:** Ajuste el código al sistema documental vigente de la organización.
+[^c3]: **Marco Marquez:** Además de los requisitos de ISO/IEC 27701:2025 listados, incorpore los requisitos específicos de su documentación interna y de la legislación aplicable.
+[^c4]: **Marco Marquez:** Indique `"Sí"`, `"No"` (genera no conformidad conforme a cláusula 10.2) o `"N/A"` (solo cuando el control esté debidamente justificado como excluido en la Declaración de aplicabilidad).
+[^c5]: **Marco Marquez:** Registre códigos de documentos, actas, registros de sistema, entrevistas u observaciones directas del auditor que sustenten el resultado.
+[^c6]: **Marco Marquez:** Requerida únicamente si el Procedimiento para control de documentos y registros establece firma formal del auditor.
+[^c7]: **Marco Marquez:** Indique la denominación oficial de la organización auditada.
+[^c8]: **Marco Marquez:** Checklist integral para organizaciones que actúan simultáneamente como Responsable (A.1) y Encargado (A.2), más seguridad (A.3).
+[^c9]: **Marco Marquez:** Verifique ROPA, DPIAs, Consent Ledger, avisos de privacidad y respuestas ARCO.
+[^c10]: **Marco Marquez:** Verifique DPAs firmados, autorizaciones de subencargados y devolución/eliminación al término del contrato.

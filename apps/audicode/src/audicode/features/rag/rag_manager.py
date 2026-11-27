@@ -20,6 +20,15 @@ except ImportError:
 
 logger = logging.getLogger(__name__)
 
+NS_NORMATIVA_PLANTILLAS = "ns:normativa_plantillas"
+NS_EVIDENCIA_INSTITUCIONAL = "ns:evidencia_institucional"
+NS_INSTANCIAS_BORRADOR = "ns:instancias_borrador"
+ALLOWED_RAG_NAMESPACES = {
+    NS_NORMATIVA_PLANTILLAS,
+    NS_EVIDENCIA_INSTITUCIONAL,
+    NS_INSTANCIAS_BORRADOR,
+}
+
 class RAGManager:
     """
     A manager class that wraps VectorRAG for backward compatibility.
@@ -68,3 +77,20 @@ class RAGManager:
     def add_documents_batch(self, docs: List[tuple]) -> Dict[str, Any]:
         """Add documents in batch - delegates to VectorRAG."""
         return self.vector_rag.add_documents_batch(docs)
+
+    def search_namespace(
+        self,
+        query: str,
+        namespace: str = NS_EVIDENCIA_INSTITUCIONAL,
+        k: int = 5,
+        owner: Optional[str] = None,
+    ) -> List[Dict[str, Any]]:
+        """Searches RAG results strictly filtered to the requested namespace."""
+        if namespace not in ALLOWED_RAG_NAMESPACES:
+            raise ValueError(f"Namespace RAG no permitido: {namespace}")
+        raw = self.search(query, k=max(k * 3, 15), owner=owner)
+        filtered = [
+            r for r in raw
+            if (r.get("metadata") or {}).get("namespace", NS_EVIDENCIA_INSTITUCIONAL) == namespace
+        ]
+        return filtered[:k]

@@ -90,10 +90,13 @@ _________________________
 > *Plantilla PIMS adaptada a ISO/IEC 27701:2025 (2.ª edición).*
 
 ---
+
 ## Notas y comentarios de la plantilla
 
-[^c1]: Utilice esta plantilla en blanco cuando confeccione documentos completamente nuevos para el Sistema de Gestión de Información de Privacidad (PIMS) conforme a ISO/IEC 27701:2025.
-[^c2]: Se deben completar todos los campos de este documento que estén marcados con corchetes `[ ]`, reemplazándolos por la información específica de la organización y eliminando los corchetes en la versión final.
-[^c3]: El sistema de codificación del documento debe coincidir con el sistema vigente de control de documentos de la organización (véase el Procedimiento para control de documentos y registros del PIMS). Si no existe un sistema de codificación, puede eliminarse esta fila.
-[^c4]: Actualice los enlaces y títulos de la Tabla de contenido una vez que haya redactado y finalizado todas las secciones del documento.
-[^c5]: Solo es necesario incluir la firma manuscrita o digital si el Procedimiento para control de documentos y registros del PIMS establece que este tipo de documento requiere firma formal.
+[^c1]: **Marco Marquez:** Utilice esta plantilla en blanco cuando confeccione documentos completamente nuevos para el Sistema de Gestión de Información de Privacidad (PIMS) conforme a ISO/IEC 27701:2025.
+[^c2]: **Marco Marquez:** Se deben completar todos los campos de este documento que estén marcados con corchetes `[ ]`, reemplazándolos por la información específica de la organización y eliminando los corchetes en la versión final.
+[^c3]: **Marco Marquez:** El sistema de codificación del documento debe coincidir con el sistema vigente de control de documentos de la organización (véase el Procedimiento para control de documentos y registros del PIMS). Si no existe un sistema de codificación, puede eliminarse esta fila.
+[^c4]: **Marco Marquez:** Actualice los enlaces y títulos de la Tabla de contenido una vez que haya redactado y finalizado todas las secciones del documento.
+[^c5]: **Marco Marquez:** Solo es necesario incluir la firma manuscrita o digital si el Procedimiento para control de documentos y registros del PIMS establece que este tipo de documento requiere firma formal.
+[^c6]: **Marco Marquez:** Reemplace por el título oficial del nuevo documento (en mayúsculas en la portada) y actualice el pie de página.
+[^c7]: **Marco Marquez:** Desarrolle aquí el contenido operativo del procedimiento o política y especifique el rol PIMS aplicable.

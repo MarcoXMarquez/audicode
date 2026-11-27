@@ -18,3 +18,9 @@ Audita contratos celebrados con proveedores que tratan datos personales por cuen
 6. Supresión o devolución de todos los datos personales a la finalización del servicio.
 7. Colaboración en auditorías e inspecciones promovidas por el responsable.
 8. Obligación de notificación inmediata de incidentes y brechas de seguridad.
+
+## Plantillas ISO/IEC 27701:2025 Vinculadas
+
+- `#01` Política del PIMS
+- `#02` Plan de Proyecto e Implementación (15 pasos)
+- `#15` Declaración de Aplicabilidad (SoA ISO/IEC 27701:2025)

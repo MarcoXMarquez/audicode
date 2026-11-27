@@ -126,13 +126,17 @@ _________________________
 > *Plantilla PIMS adaptada a ISO/IEC 27701:2025 (2.ª edición).*
 
 ---
+
 ## Notas y comentarios de la plantilla
 
-[^c1]: **Instrucción de llenado:** Este informe documenta la ejecución y los resultados de cada auditoría interna conforme a ISO/IEC 27701:2025 cláusulas 9.2.1 y 9.2.2.
-[^c2]: **Codificación:** Ajuste al sistema documental vigente de la organización.
-[^c3]: **Equipo auditor:** Indique nombre completo del auditor líder y de cada integrante del equipo auditor, confirmando su independencia (9.2.2 b)).
-[^c4]: **Rol PIMS auditado:** Especifique si el alcance cubrió *PII Controller* (Tabla A.1), *PII Processor* (Tabla A.2) o ambos roles, además de los controles de seguridad de la Tabla A.3.
-[^c5]: **Seguimiento de la auditoría:** Detalle los documentos, registros de tratamiento, contratos, sistemas, muestras y personas entrevistadas durante la auditoría.
-[^c6]: **Recomendaciones de mejora:** Registre observaciones preventivas y oportunidades de mejora continua (cláusula 10.1) que no constituyen no conformidades.
-[^c7]: **Referencia cruzada (Cláusula 10.2):** Indique el código o número del *Formulario para medidas correctivas* abierto para atender cada no conformidad conforme a la cláusula **10.2** (*No conformidad y acción correctiva*).
-[^c8]: **Firma:** Requerida únicamente si el Procedimiento para control de documentos y registros establece firma formal.
+[^c1]: **Marco Marquez:** Este informe documenta la ejecución y los resultados de cada auditoría interna conforme a ISO/IEC 27701:2025 cláusulas 9.2.1 y 9.2.2.
+[^c2]: **Marco Marquez:** Ajuste al sistema documental vigente de la organización.
+[^c8]: **Marco Marquez:** Requerida únicamente si el Procedimiento para control de documentos y registros establece firma formal.
+[^c9]: **Marco Marquez:** Nota guía c4.
+[^c10]: **Marco Marquez:** Nota guía c5.
+[^c11]: **Marco Marquez:** Nota guía c6.
+[^c12]: **Marco Marquez:** Nota guía c7.
+[^c13]: **Marco Marquez:** Marco Marquez: Requerida únicamente si el Procedimiento para control de documentos y registros establece firma formal.
+[^c14]: **Marco Marquez:** Indique el nombre oficial de la organización.
+[^c15]: **Marco Marquez:** Registre la fecha de emisión formal del informe y distribúyalo a la Alta Dirección y responsables auditados.
+[^c16]: **Marco Marquez:** Distinga claramente entre No Conformidades Mayores, Menores y Observaciones, citando evidencia objetiva verificada.

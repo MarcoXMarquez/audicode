@@ -7,8 +7,15 @@ from fastapi import APIRouter, HTTPException, Query, Request
 from fastapi.responses import StreamingResponse
 
 from app.core.state import state
+from app.repository.pims_ops_repo import arcop_store
 
 router = APIRouter()
+
+
+def _sync_arcop():
+    items = arcop_store.list_all(state.arcop_db)
+    state.arcop_db = items
+    return items
 
 
 # ==========================================
@@ -49,29 +56,36 @@ async def get_arcop_by_id(request_id: int):
 
 @router.post("/api/arcop-requests/")
 async def create_arcop(req: Request):
+    _sync_arcop()
     data = await req.json()
-    new_id = len(state.arcop_db) + 1
+    new_id = max([r.get("id", 0) for r in state.arcop_db] + [0]) + 1
     data["id"] = new_id
     if "code" not in data:
         data["code"] = f"ARCO-2026-{new_id:04d}"
     if "status" not in data:
         data["status"] = "Recibido"
+    arcop_store.upsert(data)
     state.arcop_db.append(data)
     return data
 
 @router.api_route("/api/arcop-requests/{request_id}/", methods=["PATCH", "PUT"])
 async def update_arcop(request_id: int, req: Request):
+    _sync_arcop()
     data = await req.json()
     for r in state.arcop_db:
         if r.get("id") == request_id:
             r.update(data)
+            arcop_store.upsert(r)
             return r
     data["id"] = request_id
+    arcop_store.upsert(data)
     state.arcop_db.append(data)
     return data
 
 @router.delete("/api/arcop-requests/{request_id}/")
 async def delete_arcop(request_id: int):
+    _sync_arcop()
+    arcop_store.delete(request_id)
     state.arcop_db = [r for r in state.arcop_db if r.get("id") != request_id]
     return {"success": True}
 

@@ -46,18 +46,23 @@ _________________________
 > *Plantilla PIMS adaptada a ISO/IEC 27701:2025 (2.ª edición).*
 
 ---
+
 ## Notas y comentarios de la plantilla
 
-[^c1]: Estas minutas constituyen la información documentada obligatoria exigida por la cláusula `9.3.3` de ISO/IEC 27701:2025 como evidencia de los resultados de la revisión por la dirección.
-[^c2]: Se deben completar todos los campos marcados con corchetes `[ ]`.
-[^c3]: Ingresar el nombre del órgano directivo supremo dentro del alcance del PIMS (directorio, gerencia general, comité directivo, consejo administrativo, etc.).
-[^c4]: Enumerar los nombres y cargos de todos los participantes (alta dirección, DPO, responsable de seguridad/TI, legal, propietarios de procesos clave).
-[^c5]: La revisión debe realizarse a intervalos planificados (por ejemplo, anualmente o semestralmente) para evaluar la conveniencia, adecuación y eficacia continuas del PIMS (`9.3.1`).
-[^c6]: Para cumplir estrictamente con `9.3.2`, todas las entradas enumeradas (`a)` a `e)`) deben tratarse y quedar documentadas en la revisión.
-[^c7]: Incluye cambios geográficos, tecnológicos, normativos, contractuales, nuevos tratamientos de PII y cualquier actualización en la evaluación del cambio climático (`4.1`).
-[^c8]: La cláusula `9.3.2 c)` exige explícitamente revisar los cambios en las necesidades y expectativas de las partes interesadas pertinentes (titulares de PII, autoridades de protección de datos, clientes, encargados y subencargados).
-[^c9]: Incluir el grado de cumplimiento de los objetivos de privacidad (`6.2`), resultados de pruebas de respuesta a brechas, tiempos de atención de solicitudes de titulares y estado del Plan de tratamiento de riesgos (`8.3`).
-[^c10]: Recoger recomendaciones derivadas de auditorías, lecciones aprendidas de incidentes o innovaciones en privacidad desde el diseño y por defecto.
-[^c11]: Documente únicamente las decisiones efectivamente acordadas en la sesión, indicando responsable y plazo de ejecución para cada una.
-[^c12]: Por ejemplo, incorporación de nuevos servicios con tratamiento de PII, cambio de subencargados, nuevas transferencias internacionales o actualización de la SoA.
-[^c13]: Solo es necesario si el Procedimiento para control de documentos y registros del PIMS establece firma en papel; en formato electrónico puede usarse aprobación digital.
+[^c1]: **Marco Marquez:** Estas minutas constituyen la información documentada obligatoria exigida por la cláusula `9.3.3` de ISO/IEC 27701:2025 como evidencia de los resultados de la revisión por la dirección.
+[^c2]: **Marco Marquez:** Se deben completar todos los campos marcados con corchetes `[ ]`.
+[^c3]: **Marco Marquez:** Ingresar el nombre del órgano directivo supremo dentro del alcance del PIMS (directorio, gerencia general, comité directivo, consejo administrativo, etc.).
+[^c4]: **Marco Marquez:** Enumerar los nombres y cargos de todos los participantes (alta dirección, DPO, responsable de seguridad/TI, legal, propietarios de procesos clave).
+[^c5]: **Marco Marquez:** La revisión debe realizarse a intervalos planificados (por ejemplo, anualmente o semestralmente) para evaluar la conveniencia, adecuación y eficacia continuas del PIMS (`9.3.1`).
+[^c6]: **Marco Marquez:** Para cumplir estrictamente con `9.3.2`, todas las entradas enumeradas (`a)` a `e)`) deben tratarse y quedar documentadas en la revisión.
+[^c7]: **Marco Marquez:** Incluye cambios geográficos, tecnológicos, normativos, contractuales, nuevos tratamientos de PII y cualquier actualización en la evaluación del cambio climático (`4.1`).
+[^c8]: **Marco Marquez:** La cláusula `9.3.2 c)` exige explícitamente revisar los cambios en las necesidades y expectativas de las partes interesadas pertinentes (titulares de PII, autoridades de protección de datos, clientes, encargados y subencargados).
+[^c9]: **Marco Marquez:** Incluir el grado de cumplimiento de los objetivos de privacidad (`6.2`), resultados de pruebas de respuesta a brechas, tiempos de atención de solicitudes de titulares y estado del Plan de tratamiento de riesgos (`8.3`).
+[^c10]: **Marco Marquez:** Recoger recomendaciones derivadas de auditorías, lecciones aprendidas de incidentes o innovaciones en privacidad desde el diseño y por defecto.
+[^c11]: **Marco Marquez:** Documente únicamente las decisiones efectivamente acordadas en la sesión, indicando responsable y plazo de ejecución para cada una.
+[^c12]: **Marco Marquez:** Por ejemplo, incorporación de nuevos servicios con tratamiento de PII, cambio de subencargados, nuevas transferencias internacionales o actualización de la SoA.
+[^c13]: **Marco Marquez:** Solo es necesario si el Procedimiento para control de documentos y registros del PIMS establece firma en papel; en formato electrónico puede usarse aprobación digital.
+[^c14]: **Marco Marquez:** Indique el nombre oficial de la organización.
+[^c15]: **Marco Marquez:** Asegúrese de revisar todas las entradas obligatorias a)–e) de la cláusula 9.3.2, incluida la retroalimentación de titulares y partes interesadas.
+[^c16]: **Marco Marquez:** Registre decisiones concretas de mejora, necesidades de cambio al PIMS y asignación de recursos (9.3.3).
+[^c17]: **Marco Marquez:** Debe participar la Alta Dirección junto con el Oficial de Privacidad / DPO y responsables clave del PIMS (9.3).

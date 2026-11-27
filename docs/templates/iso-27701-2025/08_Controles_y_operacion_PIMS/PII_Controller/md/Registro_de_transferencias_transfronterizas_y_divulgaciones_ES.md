@@ -142,10 +142,11 @@ _________________________
 > *Plantilla PIMS adaptada a ISO/IEC 27701:2025 (2.ª edición).*
 
 ---
+
 ## Notas y comentarios de la plantilla
 
-[^c1]: Inserte aquí el logotipo oficial de la organización.
-[^c2]: Esta plantilla implementa **ISO/IEC 27701:2025, Tabla A.1, controles A.1.2.7, A.1.5.2, A.1.5.3, A.1.5.4 y A.1.5.5** y sus respectivas guías en el Anexo B.
-[^c3]: Asigne un código único conforme al procedimiento de control de información documentada (`7.5.2`).
-[^c4]: De acuerdo con `B.1.5.5`, deben registrarse tanto las divulgaciones operativas como las derivadas de investigaciones legales o auditorías externas, indicando quién divulgó y qué autoridad autorizó la entrega.
-[^c5]: Según `B.1.2.7`, por defecto se asumen aplicables todos los controles de la Tabla A.2; cualquier exclusión debe quedar justificada (`6.1.3`).
+[^c1]: **Marco Marquez:** Inserte aquí el logotipo oficial de la organización.
+[^c2]: **Marco Marquez:** Esta plantilla implementa **ISO/IEC 27701:2025, Tabla A.1, controles A.1.2.7, A.1.5.2, A.1.5.3, A.1.5.4 y A.1.5.5** y sus respectivas guías en el Anexo B.
+[^c3]: **Marco Marquez:** Asigne un código único conforme al procedimiento de control de información documentada (`7.5.2`).
+[^c4]: **Marco Marquez:** De acuerdo con `B.1.5.5`, deben registrarse tanto las divulgaciones operativas como las derivadas de investigaciones legales o auditorías externas, indicando quién divulgó y qué autoridad autorizó la entrega.
+[^c5]: **Marco Marquez:** Según `B.1.2.7`, por defecto se asumen aplicables todos los controles de la Tabla A.2; cualquier exclusión debe quedar justificada (`6.1.3`).

@@ -187,19 +187,27 @@ _________________________
 > *Plantilla PIMS adaptada a ISO/IEC 27701:2025 (2.ª edición).*
 
 ---
+
 ## Notas y comentarios de la plantilla
 
-[^c1]: Este Plan del proyecto es una buena práctica de apoyo para estructurar la implementación del PIMS (`5.1`, `5.3`, `7.1`, `7.5.1 b)` de ISO/IEC 27701:2025); la norma no exige un documento con este título exacto si la organización gestiona el proyecto mediante otra documentación equivalente.
-[^c2]: Se deben completar todos los campos marcados con corchetes `[ ]`.
-[^c3]: El código del documento debe coincidir con el sistema vigente de control documental; puede eliminarse esta fila si no aplica.
-[^c4]: Incluir solo si existe un mandato o acta formal de inicio emitida por la dirección.
-[^c5]: Incluir solo si la organización cuenta con una metodología propia de gestión de proyectos.
-[^c6]: Ajuste los entregables y filas de la tabla según el rol PIMS de la organización (*Controller*, *Processor* o ambos).
-[^c7]: Se recomienda que el promotor pertenezca a la alta dirección con autoridad para asignar presupuesto y recursos.
-[^c8]: Suele designarse al Delegado de Protección de Datos (DPO), Oficial de Privacidad o Responsable de Cumplimiento/Seguridad.
-[^c9]: En organizaciones pequeñas donde una sola persona coordine el proyecto, esta sección puede simplificarse.
-[^c10]: Adaptar a los riesgos específicos del proyecto de la organización.
-[^c11]: Ajustar según la experiencia previa de la organización en proyectos de cumplimiento o seguridad.
-[^c12]: Adaptar al flujo de trabajo y herramientas colaborativas utilizadas por la organización.
-[^c13]: Ajustar la periodicidad de reporte o eliminar si el seguimiento se realiza directamente en comités semanales/mensuales.
-[^c14]: Solo es necesario si el Procedimiento para control de documentos y registros del PIMS establece firma en papel.
+[^c1]: **Marco Marquez:** Este Plan del proyecto es una buena práctica de apoyo para estructurar la implementación del PIMS (`5.1`, `5.3`, `7.1`, `7.5.1 b)` de ISO/IEC 27701:2025); la norma no exige un documento con este título exacto si la organización gestiona el proyecto mediante otra documentación equivalente.
+[^c2]: **Marco Marquez:** Se deben completar todos los campos marcados con corchetes `[ ]`.
+[^c3]: **Marco Marquez:** El código del documento debe coincidir con el sistema vigente de control documental; puede eliminarse esta fila si no aplica.
+[^c4]: **Marco Marquez:** Incluir solo si existe un mandato o acta formal de inicio emitida por la dirección.
+[^c5]: **Marco Marquez:** Incluir solo si la organización cuenta con una metodología propia de gestión de proyectos.
+[^c6]: **Marco Marquez:** Ajuste los entregables y filas de la tabla según el rol PIMS de la organización (*Controller*, *Processor* o ambos).
+[^c7]: **Marco Marquez:** Se recomienda que el promotor pertenezca a la alta dirección con autoridad para asignar presupuesto y recursos.
+[^c8]: **Marco Marquez:** Suele designarse al Delegado de Protección de Datos (DPO), Oficial de Privacidad o Responsable de Cumplimiento/Seguridad.
+[^c9]: **Marco Marquez:** En organizaciones pequeñas donde una sola persona coordine el proyecto, esta sección puede simplificarse.
+[^c10]: **Marco Marquez:** Adaptar a los riesgos específicos del proyecto de la organización.
+[^c11]: **Marco Marquez:** Ajustar según la experiencia previa de la organización en proyectos de cumplimiento o seguridad.
+[^c12]: **Marco Marquez:** Adaptar al flujo de trabajo y herramientas colaborativas utilizadas por la organización.
+[^c13]: **Marco Marquez:** Ajustar la periodicidad de reporte o eliminar si el seguimiento se realiza directamente en comités semanales/mensuales.
+[^c14]: **Marco Marquez:** Solo es necesario si el Procedimiento para control de documentos y registros del PIMS establece firma en papel.
+[^c15]: **Marco Marquez:** Complete todos los campos entre corchetes [ ] con la información real de su organización.
+[^c16]: **Marco Marquez:** Defina el objetivo alineado con el rol PIMS (Responsable, Encargado o ambos) determinado en la cláusula 4.1.
+[^c17]: **Marco Marquez:** El patrocinador suele ser un miembro de la Alta Dirección con autoridad para asignar presupuesto y recursos (5.1 y 7.1).
+[^c18]: **Marco Marquez:** Establezca fechas realistas considerando la complejidad de los tratamientos de PII y la disponibilidad del equipo.
+[^c19]: **Marco Marquez:** Asigne un único responsable y plazo de aceptación por cada entregable para facilitar el seguimiento.
+[^c20]: **Marco Marquez:** Especifique el rol dentro del equipo de proyecto (Patrocinador, Líder PIMS, DPO, TI, Legal, Seguridad).
+[^c21]: **Marco Marquez:** Solo es necesario si su procedimiento de control documental exige firma física o electrónica en el plan de proyecto.

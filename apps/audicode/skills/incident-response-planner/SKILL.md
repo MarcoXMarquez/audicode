@@ -175,3 +175,9 @@ AudiCode procesa todos los archivos adjuntos de forma **100% local en tu CPU** a
 - **Presentaciones y Diapositivas (.pptx)**: Planes de contingencia y presentaciones de gestión de crisis se extraen diapositiva por diapositiva (### Diapositiva N) mediante markitdown.
 - **Informes Forenses y Protocolos (.pdf, .docx)**: Informes de análisis forense y procedimientos de notificación 72h se traducen a Markdown vía pymupdf4llm y markitdown.
 - **Logs y Evidencias de Brecha**: Timelines y volcados de logs extensos se gestionan mediante snippets adjuntos o archivos de texto plano procesados localmente.
+
+## Plantillas ISO/IEC 27701:2025 Vinculadas
+
+- `#01` Política del PIMS
+- `#02` Plan de Proyecto e Implementación (15 pasos)
+- `#15` Declaración de Aplicabilidad (SoA ISO/IEC 27701:2025)

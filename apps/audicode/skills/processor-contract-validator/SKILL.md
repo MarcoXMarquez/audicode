@@ -126,3 +126,9 @@ AudiCode procesa todos los archivos adjuntos de forma **100% local en tu CPU** a
 - **Contratos DPA y Acuerdos de Encargo (.pdf, .docx)**: Acuerdos comerciales y cláusulas RGPD Art. 28 / Tabla A.2 ISO 27701 se extraen fielmente a Markdown con pymupdf4llm y markitdown.
 - **Anexos de Subencargados y Medidas Técnicas (.xlsx, .docx)**: Matrices de subprocesadores y catálogos de medidas TOMs se entregan como tablas Markdown legibles.
 - **Términos de Servicio Web Pegados**: Fragmentos contractuales extensos pegados al chat se encapsulan como snippets para revisión exhaustiva.
+
+## Plantillas ISO/IEC 27701:2025 Vinculadas
+
+- `#01` Política del PIMS
+- `#02` Plan de Proyecto e Implementación (15 pasos)
+- `#15` Declaración de Aplicabilidad (SoA ISO/IEC 27701:2025)

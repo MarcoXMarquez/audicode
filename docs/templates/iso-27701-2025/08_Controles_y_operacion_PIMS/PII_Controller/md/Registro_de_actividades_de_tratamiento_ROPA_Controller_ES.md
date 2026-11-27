@@ -155,11 +155,12 @@ _________________________
 > *Plantilla PIMS adaptada a ISO/IEC 27701:2025 (2.ª edición).*
 
 ---
+
 ## Notas y comentarios de la plantilla
 
-[^c1]: Inserte aquí el logotipo oficial de la organización. En documentos electrónicos de uso interno puede omitirse si el encabezado corporativo ya lo incluye.
-[^c2]: Esta plantilla responde a **ISO/IEC 27701:2025, Tabla A.1, control A.1.2.9** (*Records related to processing PII*) y guía **B.1.2.9**. Debe mantenerse actualizada cada vez que se incorpore un nuevo tratamiento o se modifique uno existente.
-[^c3]: Asigne un código único conforme al procedimiento de control de información documentada (cláusula `7.5.2`).
-[^c4]: De acuerdo con la guía `B.1.2.9`, el inventario debe contar con un propietario designado responsable de su exactitud e integridad.
-[^c5]: Adapte los códigos y referencias legales de esta hoja a la jurisdicción o jurisdicciones aplicables a la organización (cláusula `4.2` y control `A.3.13`).
-[^c6]: Las fórmulas mostradas utilizan sintaxis de Excel en español (`CONTARA`, `CONTAR.SI`, `SI.ERROR`). En entornos en inglés utilice `COUNTA`, `COUNTIF`, `COUNTIFS` e `IFERROR`.
+[^c1]: **Marco Marquez:** Inserte aquí el logotipo oficial de la organización. En documentos electrónicos de uso interno puede omitirse si el encabezado corporativo ya lo incluye.
+[^c2]: **Marco Marquez:** Esta plantilla responde a **ISO/IEC 27701:2025, Tabla A.1, control A.1.2.9** (*Records related to processing PII*) y guía **B.1.2.9**. Debe mantenerse actualizada cada vez que se incorpore un nuevo tratamiento o se modifique uno existente.
+[^c3]: **Marco Marquez:** Asigne un código único conforme al procedimiento de control de información documentada (cláusula `7.5.2`).
+[^c4]: **Marco Marquez:** De acuerdo con la guía `B.1.2.9`, el inventario debe contar con un propietario designado responsable de su exactitud e integridad.
+[^c5]: **Marco Marquez:** Adapte los códigos y referencias legales de esta hoja a la jurisdicción o jurisdicciones aplicables a la organización (cláusula `4.2` y control `A.3.13`).
+[^c6]: **Marco Marquez:** Las fórmulas mostradas utilizan sintaxis de Excel en español (`CONTARA`, `CONTAR.SI`, `SI.ERROR`). En entornos en inglés utilice `COUNTA`, `COUNTIF`, `COUNTIFS` e `IFERROR`.

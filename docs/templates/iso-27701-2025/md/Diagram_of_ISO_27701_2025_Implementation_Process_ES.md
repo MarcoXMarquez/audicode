@@ -200,3 +200,14 @@ flowchart TD
 ---
 > **Pie de página:** `Diagrama del proceso de implementación de la norma ISO/IEC 27701:2025` | `ver. [versión] del [fecha]` | `Página X de Y`  
 > *Plantilla PIMS adaptada a ISO/IEC 27701:2025 (2.ª edición).*
+
+---
+
+## Notas y comentarios de la plantilla
+
+[^c1]: **Marco Marquez:** Esta guía visual resume la secuencia recomendada de implementación del PIMS según ISO/IEC 27701:2025 (2.ª edición).
+[^c2]: **Marco Marquez:** Paso crítico de arranque: definir si la organización actúa como PII Controller, PII Processor o ambos roles.
+[^c3]: **Marco Marquez:** Incluye la metodología y evaluación de riesgos (doble impacto: organización y titulares), programa de seguridad y Declaración de Aplicabilidad (SoA).
+[^c4]: **Marco Marquez:** Cada paso del diagrama se corresponde directamente con las carpetas 00_ a 12_ del paquete de plantillas PIMS.
+[^c5]: **Marco Marquez:** La auditoría interna y la revisión por la dirección son requisitos obligatorios previos a cualquier auditoría de certificación.
+[^c6]: **Marco Marquez:** Las actividades de esta fase aplican únicamente cuando la organización busca la certificación acreditada ISO/IEC 27701:2025.

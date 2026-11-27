@@ -59,7 +59,11 @@
 > *Plantilla PIMS adaptada a ISO/IEC 27701:2025 (2.ª edición).*
 
 ---
+
 ## Notas y comentarios de la plantilla
 
-[^c1]: Este formulario sirve como evidencia documentada obligatoria de la naturaleza de las no conformidades, las acciones posteriores y los resultados de cualquier acción correctiva conforme a la **Cláusula `10.2` (No conformidad y acción correctiva)** y su enlace con la **Cláusula `10.1` (Mejora continua)** de ISO/IEC 27701:2025.
-[^c2]: No es necesario incluir firma manuscrita si el formulario se gestiona mediante un flujo electrónico con trazabilidad de usuario y fecha.
+[^c1]: **Marco Marquez:** Este formulario sirve como evidencia documentada obligatoria de la naturaleza de las no conformidades, las acciones posteriores y los resultados de cualquier acción correctiva conforme a la **Cláusula `10.2` (No conformidad y acción correctiva)** y su enlace con la **Cláusula `10.1` (Mejora continua)** de ISO/IEC 27701:2025.
+[^c2]: **Marco Marquez:** Marco Marquez: Marco Marquez: Describa el hecho objetivo, la cláusula o control incumplido y si hubo afectación a PII.
+[^c3]: **Marco Marquez:** Asigne un código correlativo único para cada no conformidad o brecha que requiera acción correctiva (10.2).
+[^c4]: **Marco Marquez:** Describa el hecho objetivo, la cláusula o control incumplido y si hubo afectación a PII.
+[^c5]: **Marco Marquez:** Documente la causa fundamental identificada (p. ej., mediante técnica de los 5 porqués) y verifique posteriormente la eficacia.

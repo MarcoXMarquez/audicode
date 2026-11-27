@@ -705,3 +705,133 @@ async def gestitel_chat_options(response: Response):
     response.headers["Access-Control-Allow-Methods"] = "POST, GET, OPTIONS"
     response.headers["Access-Control-Allow-Headers"] = "*"
     return {"ok": True}
+
+
+# -----------------------------------------------------------------------------
+# 9. ISO/IEC 27701:2025 39-Template PIMS Endpoints (/api/ce/pims-templates/*)
+# -----------------------------------------------------------------------------
+def _pims_templates_root() -> str:
+    from audicode.features.consent_engine.pims_engine import get_templates_root
+    return str(get_templates_root())
+
+
+@ce_router.get("/pims-templates")
+async def list_pims_templates_ce(role: Optional[str] = None, file_type: Optional[str] = None):
+    from audicode.features.consent_engine.pims_engine import load_manifest
+    manifest = load_manifest(_pims_templates_root())
+    items = manifest.get("templates", [])
+    role_map = {"CONTROLLER": ("A", "C", "BOTH", "CONTROLLER"), "PROCESSOR": ("A", "P", "BOTH", "PROCESSOR"), "BOTH": ("A", "C", "P", "BOTH", "CONTROLLER", "PROCESSOR")}
+    if role and role.upper() != "ALL":
+        allowed_r = role_map.get(role.upper(), (role.upper(), "A", "BOTH"))
+        items = [t for t in items if (t.get("pims_role") or t.get("role_scope") or "A") in allowed_r]
+    if file_type and file_type.lower() != "all":
+        items = [t for t in items if (t.get("file_format") or t.get("file_type")) == file_type.lower()]
+    return {"total": len(items), "templates": items}
+
+
+@ce_router.get("/pims-templates/readiness")
+async def pims_readiness_ce():
+    from audicode.features.consent_engine.pims_engine import load_manifest
+    manifest = load_manifest(_pims_templates_root())
+    tpls = manifest.get("templates", [])
+    total = manifest.get("total_templates", len(tpls))
+    return {
+        "total_templates": total,
+        "by_type": {
+            "docx": sum(1 for t in tpls if (t.get("file_format") or t.get("file_type")) == "docx"),
+            "xlsx": sum(1 for t in tpls if (t.get("file_format") or t.get("file_type")) == "xlsx"),
+            "md": sum(1 for t in tpls if (t.get("file_format") or t.get("file_type")) == "md"),
+        },
+        "rules_active": 26,
+        "mcp_tools": 13,
+        "status": "READY",
+    }
+
+
+@ce_router.get("/pims-templates/roadmap")
+async def pims_roadmap_ce():
+    steps = [
+        {"step": i, "title": title, "status": "pending"}
+        for i, title in enumerate([
+            "Definir alcance PIMS (4.1-4.3)",
+            "Designar ODP / DPO y roles (5.3)",
+            "Aprobar Política PIMS (5.2)",
+            "Inventario RAT / ROPA (#28/#18-#20)",
+            "Evaluación de riesgos de privacidad (#10/#16)",
+            "Declaración de Aplicabilidad SoA (#15)",
+            "Avisos de privacidad y consentimiento (#30/#09)",
+            "Contratos DPA con encargados (#34/#32)",
+            "Procedimiento ARCO-P (#29/#31)",
+            "EIPD / DPIA para alto riesgo (#31)",
+            "Transferencias internacionales",
+            "Gestión de brechas de PII (#37/#38)",
+            "Concientización y capacitación (#14)",
+            "Auditoría interna PIMS (#25-#27)",
+            "Revisión por la dirección (#13)",
+        ], start=1)
+    ]
+    return {"total_steps": 15, "steps": steps}
+
+
+@ce_router.post("/pims-templates/{slug}/instantiate")
+async def instantiate_pims_template_ce(slug: str, request: Request):
+    from audicode.features.consent_engine.pims_engine import instantiate_template
+    payload = {}
+    try:
+        payload = await request.json()
+    except Exception:
+        pass
+    out_dir = os.getenv("PIMS_INSTANCES_DIR", os.path.join(os.path.dirname(_pims_templates_root()), "_instances_tmp"))
+    return instantiate_template(
+        slug=slug,
+        context=payload.get("context") or {},
+        output_dir=out_dir,
+        templates_root=_pims_templates_root(),
+        strip_template_notes=bool(payload.get("strip_template_notes", False)),
+    )
+
+
+@ce_router.post("/pims-templates/audit")
+async def audit_pims_template_ce(request: Request):
+    from audicode.features.consent_engine.document_auditor import audit_document_bytes
+    payload = await request.json()
+    fpath = payload.get("file_path")
+    if fpath and os.path.isfile(fpath):
+        with open(fpath, "rb") as f:
+            content = f.read()
+        fn = os.path.basename(fpath)
+    else:
+        raw = str(payload.get("raw_text") or "")
+        if not raw:
+            raise HTTPException(status_code=400, detail="Se requiere file_path válido o raw_text.")
+        content = raw.encode("utf-8")
+        fn = payload.get("filename") or "documento_pims.txt"
+    return audit_document_bytes(content, fn, doc_type=payload.get("doc_type", "auto"))
+
+
+@ce_router.post("/pims-templates/remediate")
+async def remediate_pims_template_ce(request: Request):
+    from audicode.features.consent_engine.deterministic_handlers import remediate_template_gaps
+    payload = await request.json()
+    return remediate_template_gaps(payload.get("template_slug", ""), payload.get("gaps") or [])
+
+
+@ce_router.post("/pims-templates/excel/{slug}/sync")
+async def sync_pims_excel_ce(slug: str, request: Request):
+    from audicode.features.consent_engine.pims_engine import export_records_to_workbook, import_records_from_workbook, load_manifest
+    payload = await request.json()
+    manifest = load_manifest(_pims_templates_root())
+    tpl = next((t for t in manifest.get("templates", []) if t.get("slug") == slug or str(t.get("id") or t.get("order_index")) == str(slug)), None)
+    fmt = (tpl.get("file_format") or tpl.get("file_type")) if tpl else None
+    if not tpl or fmt != "xlsx":
+        raise HTTPException(status_code=404, detail=f"Plantilla Excel no encontrada: {slug}")
+    rel_path = tpl.get("source_office_path") or tpl.get("relative_path", "")
+    direction = payload.get("direction", "export")
+    if direction == "import":
+        fpath = payload.get("file_path") or os.path.join(_pims_templates_root(), rel_path)
+        recs = import_records_from_workbook(fpath, tpl.get("excel_spec"))
+        return {"success": True, "count": len(recs), "records": recs}
+    src_path = os.path.join(_pims_templates_root(), rel_path)
+    out_path = payload.get("file_path") or os.path.join(os.path.dirname(_pims_templates_root()), "_instances_tmp", os.path.basename(src_path))
+    os.makedirs(os.path.dirname(out_path), exist_ok=True)
+    return export_records_to_workbook(src_path, out_path, payload.get("records") or [], tpl.get("excel_spec"))

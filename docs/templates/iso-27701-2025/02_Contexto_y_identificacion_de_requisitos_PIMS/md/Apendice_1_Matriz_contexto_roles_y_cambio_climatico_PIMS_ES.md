@@ -95,11 +95,16 @@ _________________________
 > *Plantilla PIMS adaptada a ISO/IEC 27701:2025 (2.ª edición).*
 
 ---
+
 ## Notas y comentarios de la plantilla
 
-[^c1]: Se deben completar todos los campos marcados con corchetes `[ ]`.
-[^c2]: El código del documento debe coincidir con el sistema vigente de control documental; puede eliminarse esta fila si no existe.
-[^c3]: Considere las notas de la cláusula `4.1` de ISO/IEC 27701:2025: legislación de privacidad, regulaciones, decisiones judiciales/administrativas, gobernanza interna, políticas y requisitos contractuales.
-[^c4]: Aunque la organización concluya que el cambio climático no es relevante para su PIMS, debe quedar documentada la justificación objetiva de dicha determinación para evidenciar cumplimiento ante auditorías (`4.1`).
-[^c5]: Recuerde que el rol puede variar según cada instancia de tratamiento de PII (`4.1`, Nota 2). Por ejemplo, una organización puede ser *PII Controller* respecto a los datos de sus empleados y *PII Processor* respecto a los datos tratados en un servicio SaaS para sus clientes.
-[^c6]: Solo es necesario si el Procedimiento para control de documentos y registros del PIMS establece firma en documentos impresos.
+[^c1]: **Marco Marquez:** Se deben completar todos los campos marcados con corchetes `[ ]`.
+[^c2]: **Marco Marquez:** El código del documento debe coincidir con el sistema vigente de control documental; puede eliminarse esta fila si no existe.
+[^c3]: **Marco Marquez:** Considere las notas de la cláusula `4.1` de ISO/IEC 27701:2025: legislación de privacidad, regulaciones, decisiones judiciales/administrativas, gobernanza interna, políticas y requisitos contractuales.
+[^c4]: **Marco Marquez:** Aunque la organización concluya que el cambio climático no es relevante para su PIMS, debe quedar documentada la justificación objetiva de dicha determinación para evidenciar cumplimiento ante auditorías (`4.1`).
+[^c5]: **Marco Marquez:** Recuerde que el rol puede variar según cada instancia de tratamiento de PII (`4.1`, Nota 2). Por ejemplo, una organización puede ser *PII Controller* respecto a los datos de sus empleados y *PII Processor* respecto a los datos tratados en un servicio SaaS para sus clientes.
+[^c6]: **Marco Marquez:** Solo es necesario si el Procedimiento para control de documentos y registros del PIMS establece firma en documentos impresos.
+[^c7]: **Marco Marquez:** Indique el nombre oficial de la organización evaluada.
+[^c8]: **Marco Marquez:** Considere cultura de privacidad, madurez tecnológica, leyes locales/extraterritoriales, criterios de la autoridad de control y expectativas de titulares.
+[^c9]: **Marco Marquez:** Evalúe si eventos climáticos extremos afectan la continuidad, disponibilidad o seguridad de los repositorios que contienen PII.
+[^c10]: **Marco Marquez:** Documente el sustento de por qué la organización decide los fines y medios del tratamiento (PII Controller) o trata datos por cuenta de un tercero (PII Processor).

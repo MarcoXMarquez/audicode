@@ -184,8 +184,11 @@ _________________________
 > *Plantilla PIMS adaptada a ISO/IEC 27701:2025 (2.ª edición).*
 
 ---
+
 ## Notas y comentarios de la plantilla
 
-[^c1]: **Uso del Apéndice 1:** Este documento refleja en Markdown la estructura de 4 hojas del libro Excel `Apendice_1_Cuadro_de_evaluacion_de_riesgos_PIMS_ES.xlsx`.
-[^c2]: **Codificación:** Mantenga la codificación coherente con el procedimiento de control de documentos de la organización.
-[^c3]: **Fórmulas de doble impacto:** En la implementación Excel, valide que `Consecuencia Máxima` (columna `I`) tome el mayor valor entre `Consecuencia Organización` (`G`) y `Consecuencia Titulares PII` (`H`), y que `Nivel de Riesgo` (`K`) sume `I + J`.
+[^c1]: **Marco Marquez:** Este documento refleja en Markdown la estructura de 4 hojas del libro Excel `Apendice_1_Cuadro_de_evaluacion_de_riesgos_PIMS_ES.xlsx`.
+[^c2]: **Marco Marquez:** Mantenga la codificación coherente con el procedimiento de control de documentos de la organización.
+[^c3]: **Marco Marquez:** En la implementación Excel, valide que `Consecuencia Máxima` (columna `I`) tome el mayor valor entre `Consecuencia Organización` (`G`) y `Consecuencia Titulares PII` (`H`), y que `Nivel de Riesgo` (`K`) sume `I + J`.
+[^c4]: **Marco Marquez:** Asigne la probabilidad de ocurrencia de 0 (Baja) a 2 (Alta) considerando las vulnerabilidades y controles existentes.
+[^c5]: **Marco Marquez:** Liste aquí los controles técnicos y organizativos ya implementados antes del tratamiento del riesgo.

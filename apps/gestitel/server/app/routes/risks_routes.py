@@ -7,8 +7,21 @@ from fastapi import APIRouter, Query, Request
 from fastapi.responses import StreamingResponse
 
 from app.core.state import state
+from app.repository.pims_ops_repo import risk_evals_store, risk_periods_store
 
 router = APIRouter()
+
+
+def _sync_risk_periods():
+    items = risk_periods_store.list_all(state.risk_periods_db)
+    state.risk_periods_db = items
+    return items
+
+
+def _sync_risk_evals():
+    items = risk_evals_store.list_all(state.risk_evaluations_db)
+    state.risk_evaluations_db = items
+    return items
 
 
 # ==========================================
@@ -17,29 +30,36 @@ router = APIRouter()
 
 @router.get("/api/risk-periods/")
 async def get_risk_periods():
-    return state.risk_periods_db
+    return _sync_risk_periods()
 
 @router.post("/api/risk-periods/")
 async def create_risk_period(req: Request):
+    _sync_risk_periods()
     data = await req.json()
-    new_id = len(state.risk_periods_db) + 1
+    new_id = max([p.get("id", 0) for p in state.risk_periods_db] + [0]) + 1
     data["id"] = new_id
+    risk_periods_store.upsert(data)
     state.risk_periods_db.append(data)
     return data
 
 @router.api_route("/api/risk-periods/{period_id}/", methods=["PATCH", "PUT"])
 async def update_risk_period(period_id: int, req: Request):
+    _sync_risk_periods()
     data = await req.json()
     for p in state.risk_periods_db:
         if p.get("id") == period_id:
             p.update(data)
+            risk_periods_store.upsert(p)
             return p
     data["id"] = period_id
+    risk_periods_store.upsert(data)
     state.risk_periods_db.append(data)
     return data
 
 @router.delete("/api/risk-periods/{period_id}/")
 async def delete_risk_period(period_id: int):
+    _sync_risk_periods()
+    risk_periods_store.delete(period_id)
     state.risk_periods_db = [p for p in state.risk_periods_db if p.get("id") != period_id]
     return {"success": True}
 
@@ -85,6 +105,7 @@ async def get_risk_stats(tab: str = Query("evaluation"), period: int = Query(1))
 
 @router.get("/api/risk-evaluations/")
 async def get_risk_evaluations(period: int = Query(1)):
+    _sync_risk_evals()
     return {
         "count": len(state.risk_evaluations_db),
         "next": None,
@@ -94,6 +115,7 @@ async def get_risk_evaluations(period: int = Query(1)):
 
 @router.get("/api/risk-evaluations/{risk_id}/")
 async def get_risk_evaluation_by_id(risk_id: int):
+    _sync_risk_evals()
     for r in state.risk_evaluations_db:
         if r.get("id") == risk_id:
             return r
@@ -101,25 +123,32 @@ async def get_risk_evaluation_by_id(risk_id: int):
 
 @router.post("/api/risk-evaluations/")
 async def create_risk_evaluation(req: Request):
+    _sync_risk_evals()
     data = await req.json()
-    new_id = len(state.risk_evaluations_db) + 1
+    new_id = max([r.get("id", 0) for r in state.risk_evaluations_db] + [0]) + 1
     data["id"] = new_id
+    risk_evals_store.upsert(data)
     state.risk_evaluations_db.append(data)
     return data
 
 @router.api_route("/api/risk-evaluations/{risk_id}/", methods=["PATCH", "PUT"])
 async def update_risk_evaluation(risk_id: int, req: Request):
+    _sync_risk_evals()
     data = await req.json()
     for r in state.risk_evaluations_db:
         if r.get("id") == risk_id:
             r.update(data)
+            risk_evals_store.upsert(r)
             return r
     data["id"] = risk_id
+    risk_evals_store.upsert(data)
     state.risk_evaluations_db.append(data)
     return data
 
 @router.delete("/api/risk-evaluations/{risk_id}/")
 async def delete_risk_evaluation(risk_id: int):
+    _sync_risk_evals()
+    risk_evals_store.delete(risk_id)
     state.risk_evaluations_db = [r for r in state.risk_evaluations_db if r.get("id") != risk_id]
     return {"success": True}
 

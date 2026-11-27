@@ -153,3 +153,9 @@ AudiCode procesa todos los archivos adjuntos de forma **100% local en tu CPU** a
 - **Registros y Trackers DSAR (.xlsx, .csv)**: Libros de control de solicitudes de derechos ARCO se convierten automáticamente a tablas Markdown con fechas de vencimiento y plazos legales calculados.
 - **Formularios de Solicitud y Respuestas Tipo (.pdf, .docx)**: Formatos de solicitud de supresión, acceso o portabilidad se procesan con pymupdf4llm y markitdown.
 - **Comprobantes y Solicitudes Pegadas**: Correos o textos extensos de ejercicio de derechos pegados en el chat se compactan en snippets limpios para análisis.
+
+## Plantillas ISO/IEC 27701:2025 Vinculadas
+
+- `#01` Política del PIMS
+- `#02` Plan de Proyecto e Implementación (15 pasos)
+- `#15` Declaración de Aplicabilidad (SoA ISO/IEC 27701:2025)

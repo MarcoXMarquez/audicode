@@ -23,6 +23,15 @@ export function getReportHtml(data) {
   }
 
   const items = data.elements || data.clauses || [];
+  const illicitHtml = (data.illicit_clauses && data.illicit_clauses.length)
+    ? `<div class="pims-audit-banner bloqueado" style="margin-bottom:12px;"><strong>Cláusulas Ilícitas Detectadas (R-019):</strong> ${data.illicit_clauses.map(c => c.title).join(" · ")}</div>`
+    : "";
+  const r023Html = (data.r023_scan && !data.r023_scan.clean)
+    ? `<div class="pims-audit-banner observado" style="margin-bottom:12px;"><strong>R-023 Notas/Placeholders:</strong> ${data.r023_scan.count || 0} placeholders y ${data.r023_scan.comment_count || 0} comentarios sin limpiar.</div>`
+    : "";
+  const a133Html = (typeof data.a133_compliant === "number")
+    ? `<div style="margin-bottom:12px;font-size:12px;color:#38bdf8;"><strong>ISO/IEC 27701:2025 B.1.3.3:</strong> ${data.a133_compliant}/${data.a133_total || 13} elementos cubiertos.</div>`
+    : "";
   return `
     <div class="pims-audit-banner ${data.verdict.toLowerCase()}" style="margin-bottom:16px;">
       <div style="display:flex;justify-content:space-between;align-items:center;">
@@ -31,6 +40,9 @@ export function getReportHtml(data) {
       </div>
       <span>${data.summary}</span>
     </div>
+    ${illicitHtml}
+    ${r023Html}
+    ${a133Html}
 
     <div class="pims-doc-report">
       ${items.map(item => `
@@ -317,6 +329,54 @@ export function openMcpToolsModal() {
       legal: "Inventario de Tratamientos",
       desc: "Devuelve el catálogo consolidado de macroprocesos UNSA con sus bases jurídicas, finalidades legítimas y nivel de criticidad para la privacidad.",
       params: ["filtro_categoria (str, opcional): 'Académico', 'Bienestar', 'Investigación', 'Administrativo'"]
+    },
+    {
+      name: "pims_template_catalog",
+      category: "BIBLIOTECA ISO 27701",
+      badge: "39 Plantillas",
+      legal: "ISO/IEC 27701:2025",
+      desc: "Lista las 39 plantillas maestras ISO/IEC 27701:2025 filtradas por rol (4.1) y formato (.docx/.xlsx/.md).",
+      params: ["role (str, opcional)", "file_type (str, opcional)"]
+    },
+    {
+      name: "pims_template_instantiate",
+      category: "INSTANCIACIÓN PIMS",
+      badge: "Cláusula 7.5.2",
+      legal: "R-023",
+      desc: "Instancia una plantilla oficial en estado Borrador ('B') reemplazando variables y rastreando comentarios.",
+      params: ["template_slug (str)", "context (object)"]
+    },
+    {
+      name: "pims_template_audit",
+      category: "AUDITORÍA MULTI-RÚBRICA",
+      badge: "B.1.3.3 / Tabla A.2",
+      legal: "R-019..R-026",
+      desc: "Ejecuta auditoría forense multi-rúbrica y escaneo R-023 sobre archivos .docx, .xlsx, .pdf o .md.",
+      params: ["file_path (str)", "doc_type (str)"]
+    },
+    {
+      name: "pims_template_remediate",
+      category: "REMEDIACIÓN 0-TOKENS",
+      badge: "Plantillas #30/#34/#31/#37",
+      legal: "0 Tokens",
+      desc: "Extrae cláusulas modelo oficiales para subsanar brechas detectadas sin consumo de tokens.",
+      params: ["template_slug (str)", "gaps (array)"]
+    },
+    {
+      name: "pims_excel_sync",
+      category: "SYNC BILATERAL EXCEL",
+      badge: "6 Libros .xlsx",
+      legal: "100% Fórmulas",
+      desc: "Sincroniza registros JSON ↔ libros Excel PIMS (#15, #16, #28, #32, #33, #38) preservando fórmulas.",
+      params: ["slug (str)", "direction (export|import)"]
+    },
+    {
+      name: "pims_soa_generate",
+      category: "DECLARACIÓN APLICABILIDAD",
+      badge: "SoA #15",
+      legal: "Cláusula 6.1.3",
+      desc: "Genera el libro #15 SoA aplicando rol 4.1 (A.1 Controller / A.2 Processor / A.3 Comunes).",
+      params: ["role (BOTH|CONTROLLER|PROCESSOR)"]
     }
   ];
 
@@ -326,7 +386,7 @@ export function openMcpToolsModal() {
         <div class="pims-modal-header">
           <div>
             <div class="pims-modal-title">Capacidades Técnicas · Servidor MCP consent_pims</div>
-            <div class="pims-modal-subtitle">7 Herramientas Estándar Model Context Protocol (ISO/IEC 27701:2025 & Ley N.° 29733)</div>
+            <div class="pims-modal-subtitle">13 Herramientas Estándar Model Context Protocol (ISO/IEC 27701:2025 & Ley N.° 29733)</div>
           </div>
           <button class="pims-btn pims-btn-secondary pims-modal-close" data-close-modal="true" style="padding:4px 8px;">${svgIcon("close")}</button>
         </div>

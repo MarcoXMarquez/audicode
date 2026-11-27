@@ -149,11 +149,12 @@ _________________________
 > *Plantilla PIMS adaptada a ISO/IEC 27701:2025 (2.ª edición).*
 
 ---
+
 ## Notas y comentarios de la plantilla
 
-[^c1]: Inserte aquí el logotipo oficial de la organización.
-[^c2]: Esta plantilla implementa **ISO/IEC 27701:2025, cláusula 6.2** (*Privacy objectives and planning to achieve them*) y **cláusula 9.1** (*Monitoring, measurement, analysis and evaluation*).
-[^c3]: Asigne un código único conforme al procedimiento de control de información documentada (`7.5.2`).
-[^c4]: Todos los objetivos de privacidad deben ser coherentes con la Política de Privacidad (`5.2`) y revisarse en la Revisión por la Dirección (`9.3`).
-[^c5]: Asegúrese de que los métodos elegidos aseguren resultados válidos y comparables entre periodos (`9.1`).
-[^c6]: Conserve las evidencias subyacentes (reportes de tickets DSAR, actas de capacitación, informes de vulnerabilidades, auditorías) referenciadas en la hoja `Seguimiento y KPIs 9.1`.
+[^c1]: **Marco Marquez:** Inserte aquí el logotipo oficial de la organización.
+[^c2]: **Marco Marquez:** Esta plantilla implementa **ISO/IEC 27701:2025, cláusula 6.2** (*Privacy objectives and planning to achieve them*) y **cláusula 9.1** (*Monitoring, measurement, analysis and evaluation*).
+[^c3]: **Marco Marquez:** Asigne un código único conforme al procedimiento de control de información documentada (`7.5.2`).
+[^c4]: **Marco Marquez:** Todos los objetivos de privacidad deben ser coherentes con la Política de Privacidad (`5.2`) y revisarse en la Revisión por la Dirección (`9.3`).
+[^c5]: **Marco Marquez:** Asegúrese de que los métodos elegidos aseguren resultados válidos y comparables entre periodos (`9.1`).
+[^c6]: **Marco Marquez:** Conserve las evidencias subyacentes (reportes de tickets DSAR, actas de capacitación, informes de vulnerabilidades, auditorías) referenciadas en la hoja `Seguimiento y KPIs 9.1`.

@@ -126,10 +126,16 @@ _________________________
 > *Plantilla PIMS adaptada a ISO/IEC 27701:2025 (2.ª edición).*
 
 ---
+
 ## Notas y comentarios de la plantilla
 
-[^c1]: Inserte aquí el logotipo oficial de la organización.
-[^c2]: Esta plantilla implementa las cláusulas **6.3** (*Planning of changes*), **7.4** (*Communication*) y **8.1** (*Operational planning and control*, incluido el control de procesos/servicios provistos externamente) de **ISO/IEC 27701:2025**.
-[^c3]: Asigne un código único conforme al procedimiento de control de información documentada (`7.5.2`).
-[^c4]: Adapte y amplíe las filas de esta matriz de acuerdo con las partes interesadas identificadas en la cláusula `4.2`.
-[^c5]: Incluya tanto proveedores que procesan PII directamente (encargados/subencargados) como proveedores críticos de infraestructura, nube o desarrollo externalizado (`A.3.30`) que afecten al PIMS.
+[^c1]: **Marco Marquez:** Inserte aquí el logotipo oficial de la organización.
+[^c2]: **Marco Marquez:** Esta plantilla implementa las cláusulas **6.3** (*Planning of changes*), **7.4** (*Communication*) y **8.1** (*Operational planning and control*, incluido el control de procesos/servicios provistos externamente) de **ISO/IEC 27701:2025**.
+[^c3]: **Marco Marquez:** Asigne un código único conforme al procedimiento de control de información documentada (`7.5.2`).
+[^c4]: **Marco Marquez:** Adapte y amplíe las filas de esta matriz de acuerdo con las partes interesadas identificadas en la cláusula `4.2`.
+[^c5]: **Marco Marquez:** Incluya tanto proveedores que procesan PII directamente (encargados/subencargados) como proveedores críticos de infraestructura, nube o desarrollo externalizado (`A.3.30`) que afecten al PIMS.
+[^c6]: **Marco Marquez:** Complete con la denominación oficial de la organización.
+[^c7]: **Marco Marquez:** Incluya comunicaciones internas (políticas, roles, brechas) y externas (avisos a titulares, notificaciones a autoridades o clientes).
+[^c8]: **Marco Marquez:** Requisito nuevo de ISO/IEC 27701:2025: todo cambio planificado al PIMS debe evaluar consecuencias potenciales, recursos y reasignación de responsabilidades.
+[^c9]: **Marco Marquez:** Documente cada cambio relevante (nuevo sistema, transferencia internacional, cambio normativo o de subencargado) antes de su despliegue.
+[^c10]: **Marco Marquez:** Verifique criterios de control operacional y DPA vigentes para todo proveedor que trate PII o soporte procesos críticos del PIMS (8.1).

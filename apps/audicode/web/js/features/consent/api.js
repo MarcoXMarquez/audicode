@@ -182,3 +182,41 @@ export async function auditUploadedFile(file) {
     alert("Error al auditar el archivo: " + e.message);
   }
 }
+
+export const api = {
+  async listPimsTemplates(role = "", fileType = "") {
+    const params = new URLSearchParams();
+    if (role) params.set("role", role);
+    if (fileType) params.set("file_type", fileType);
+    const res = await fetch(`/api/ce/pims-templates?${params.toString()}`);
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    return await res.json();
+  },
+  async instantiatePimsTemplate(slug, context = {}, stripNotes = false) {
+    const res = await fetch(`/api/ce/pims-templates/${encodeURIComponent(slug)}/instantiate`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ context, strip_template_notes: stripNotes }),
+    });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    return await res.json();
+  },
+  async remediatePimsTemplate(templateSlug, gaps = []) {
+    const res = await fetch("/api/ce/pims-templates/remediate", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ template_slug: templateSlug, gaps }),
+    });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    return await res.json();
+  },
+  async auditPimsTemplate(payload) {
+    const res = await fetch("/api/ce/pims-templates/audit", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload),
+    });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    return await res.json();
+  },
+};

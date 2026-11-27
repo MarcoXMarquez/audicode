@@ -39,3 +39,9 @@ Esta skill determina de manera inequívoca y fundamentada si un proceso específ
   "conclusion": "El tratamiento requiere consentimiento expreso por tratarse de datos biométricos dactilares."
 }
 ```
+
+## Plantillas ISO/IEC 27701:2025 Vinculadas
+
+- `#01` Política del PIMS
+- `#02` Plan de Proyecto e Implementación (15 pasos)
+- `#15` Declaración de Aplicabilidad (SoA ISO/IEC 27701:2025)
